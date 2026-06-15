@@ -1,0 +1,729 @@
+\documentclass[11pt]{report}
+\usepackage[english]{babel}
+\usepackage{svg}
+\usepackage{spectral}
+
+\usepackage{talbot-notes}
+\usetikzlibrary{decorations.pathreplacing}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{50\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 40\p@
+  }}
+\makeatother
+
+\begin{document}
+\title{Talbot-2026}
+\author{Various Authors}
+\maketitle
+\chapter{Day 1}
+\section{Corey Jones: Introduction to the Workshop}
+\subsection{Algebraic Quantum Field Theory}
+\begin{itemize}
+    \item Associative \(*\)-algebra (a \(C^*\)-algebra or a von Neumann algebra)
+    \item Its self-adjoint elements are observables/alternatively you can think of them as ``knobs'' you can turn.
+    \item States are positive linear functionals on the algebra:
+    \[
+        \varphi \colon \Ac \to \CC,
+        \qquad
+        \varphi(a^*a) \geq 0.
+    \]
+    \item For \(a\in \Ac_{\sa}\) the value \(\vp(a)\) is the expected value of the observable \(a\).
+
+    \item For \(b\in\Ac\) we have the ``conjugation action'' given by
+    \[
+    \vp(-)\mapsto \vp(b\cd(-)\cd b^*)
+    \]
+\end{itemize}
+\begin{definition}
+    An \emph{algebraic quantum field theory} (AQFT) consists of the following data:
+    \begin{enumerate}
+        \item \(\Ac\) a quasilocal algebra (specified by data below) of observables
+        \item Space \(X\) up to coarse equivalence (e.g. \(\RR^n\simeq_\coarse\ZZ^n\))
+        \item For each metric ball \(B\) we have a subalgebra\(\Ac_B\sse \Ac\) satisfying the following properties:
+            \begin{itemize}
+                \item for an inclusion of metric balls \(B_1 \sse B_2\), we have an inclusion of subalgebras \(\Ac_{B_1} \sse \Ac_{B_2}\)
+                \item For a pair of disjoint balls the inclusions of algebras commute inside of the larger ball containing both.
+                \item We have a ``density'' property \[\bigvee_{B}\Ac_B\txt{ ``\(=\)'' }\Ac\] for local observables (it either is dense or straight up equal).
+            \end{itemize}
+    \end{enumerate}
+\end{definition}
+\subsection{What is a topological quantum field theory?}
+\begin{definition}[\(\Phi\)]
+    A topological quantum field theory (TQFT) has no local degrees of freedom. That is \(\Ac_B=\CC\cdot \bbm{1}\) for all metric balls \(B\).
+\end{definition}
+\begin{definition}[Nets of projections]
+    For every ball \(B\rightsquigarrow \Pc_B\in \Ac_B\) be a distinguished idempotent\footnote{I.e. an element such that \(P=P^*=P^2.\)} in \(\Ac_B\) (a projection). Such that \(B\sse B'\) then \(\Pc_{B}\Pc_{B'}=\Pc_{B'}.\)
+\end{definition}
+\begin{question}
+    How do we interpret the ``no local degrees of freedom'' slogan?
+\end{question}
+\begin{answer}
+    For \(B_R(x)\) and \(R>>0\) if \(a\in \Ac_{B_{R-S}(x)}\) then there exists an \(S\) such that we have an identity as follows:
+    \[
+    \Pc_{B_R(x)}a \Pc_{B_R(x)}=\lambda \Pc_{B_R(x)},\quad \lambda\in\CC.
+    \]
+\end{answer}
+\begin{figure}[H]
+    \begin{center}
+    \scalebox{0.5}{
+    \begin{tikzpicture}[
+        scale=1.15,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \coordinate (x) at (0,0);
+        \def\outerR{3.1}
+        \def\innerR{1.9}
+
+        \fill[gray!10, even odd rule] (x) circle (\outerR) (x) circle (\innerR);
+        \draw[very thick] (x) circle (\outerR);
+        \draw[very thick] (x) circle (\innerR);
+
+        \fill (x) circle (1.4pt);
+        \node[diagram label, below right=5pt] at (x) {\(x\)};
+        \draw[very thick] (x) -- (82:\outerR);
+        \node[diagram label, right=7pt] at (82:2.0) {\(R\)};
+        \draw[very thick] (x) -- (140:\innerR);
+        \node[diagram label, below left=7pt] at (140:1.0) {\(R-S\)};
+
+        \draw[very thick, decorate, decoration={brace, amplitude=5pt}]
+            (140:\outerR) -- (140:\innerR);
+        \node[diagram label, left=14pt] at (140:2.5) {\(S\)};
+
+        \node[diagram label, above=7pt] at (90:\outerR) {\(B_R(x)\)};
+        \node[diagram label] at (0,-1.05) {\(B_{R-S}(x)\)};
+    \end{tikzpicture}
+    }
+    \end{center}
+    \caption{Metric balls in the mathematical definition of ``no local degrees of freedom'' statement}
+\end{figure}
+
+\begin{question}
+    So where did the local degrees of freedom go?
+\end{question}
+\begin{answer}
+    They are at the boundary of the region!
+\end{answer}
+
+\begin{idea}
+    If \(H\) is a half-space and \(I\) is a small interval transverse to \(\partial H\), then the local algebra near the boundary should be compressed by the relevant topological projections:
+    \[
+        \Pc_{H+I}\Ac_I\Pc_{H+I}\rightsquigarrow \txt{algebra}.
+    \]
+    Under nice conditions (LTO hypotheses), these algebras assemble into a \(1\)-dimension-lower net of algebras along \(\partial H\).
+\end{idea}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.95,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \fill[gray!10] (-3.1,-2.4) rectangle (0,2.35);
+        \draw[very thick] (0,-2.65) -- (0,2.6);
+        \node[diagram label, above=5pt] at (0,2.6) {\(\partial H\)};
+        \node[diagram label] at (-2.6,2.0) {\(H\)};
+
+        \draw[thick] (-3.0,1.55) -- (-0.1,1.95);
+        \draw[thick] (-3.0,1.00) -- (-0.1,1.28);
+        \node[diagram label] at (-1.6,0.35) {\(\Pc_H\)};
+
+        \fill[gray!18] (-1.75,-1.95) rectangle (0.95,-0.55);
+        \draw[thick] (-1.75,-1.95) rectangle (0.95,-0.55);
+        \draw[thick] (-0.75,-1.95) -- (-0.75,-0.55);
+        \draw[thick] (0.20,-1.95) -- (0.20,-0.55);
+        \node[diagram label] at (-0.25,-1.25) {\(\Ac_I\)};
+        \draw[very thick, decorate, decoration={brace, amplitude=5pt}]
+            (1.15,-0.55) -- (1.15,-1.95);
+        \node[diagram label, right=9pt] at (1.15,-1.25) {\(I\)};
+
+        \node[diagram label, align=center] at (3.6,1.05)
+            {\(\Pc_{H+I}\Ac_I\Pc_{H+I}\rightsquigarrow \txt{algebra}\)};
+        \node[diagram label, align=center] at (3.6,-0.45)
+            {under nice conditions};
+        \node[diagram label, align=center] at (3.6,-1.35)
+            {\(\rightsquigarrow\) \(1\)-dimension-lower\\net of algebras};
+    \end{tikzpicture}
+    \caption{Compressing local observables near a boundary half-space.}
+\end{figure}
+
+So we get a boundary quasilocal algebra
+
+\subsection{Topological Holography Part I}
+\begin{idea}
+    The boundary quasilocal algebra should remember/define TQFT defined by \(\Pc\)'s. 
+\end{idea}
+If bulk is 2D then we get a correspondence between modular tensor categories and \(3-2-1\) TQFTs with anomaly. (In one direction you do this by taking DHR bimodules).
+\subsection{Topological Holography Part II}
+\begin{idea}
+    Any net of algebras canonically ``lives on the boundary'' of a canonical TQFT of one dimension higher.
+\end{idea}
+This is useful in the following situations:
+\begin{itemize}
+    \item If \(\Ac\) is an AQFT, \(G\lacts \Ac.\) Passing to invariants \(\Ac^G\) we get an emergent TQFT and thus a symmetric topological field theory.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.92,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \node[diagram label] at (-4.1,0.3) {\(\Ac\)};
+        \draw[very thick] (-3.55,0.3) -- (-0.8,0.3);
+        \node[diagram label] at (-0.15,0.3) {\(\cong\)};
+
+        \draw[very thick] (1.0,1.25) -- (5.1,1.25);
+        \node[diagram label, below=8pt] at (1.35,1.25) {\(\Bc_{\mathrm{top}}\)};
+        \node at (3,0.2) {\LARGE \(\Tc\)};
+        \fill (2.8,1.25) circle (2.2pt);
+        \fill (3.35,1.25) circle (2.2pt);
+        \node[diagram label, align=center] at (2.65,2.35) {topological \(\pd\)};
+        \draw[->, thick] (2.45,2.10) -- (2.2,1.38);
+
+        \draw[->, thick] (5.20,2.32) to[out=180,in=35] (4.10,1.34);
+        \node[diagram label, align=center] at (5.85,2.65) {symmetry\\category};
+        \node[diagram label, right=7pt] at (5.10,1.25) {top. defects};
+
+        \draw[very thick, ->] (1.0,-1.05) -- (5.1,-1.05);
+        \node[diagram label, below=7pt] at (3.05,-1.05)
+            {\(\Bc_{\mathrm{phys}}=\Ac^G\)};
+    \end{tikzpicture}
+    \caption{The emergent symmetric topological theory from passing to invariants.}
+\end{figure}
+
+
+
+So the goal of topological holography is to build a dictionary between these pictures and algebraic data on quasilocal algebras \(\Ac\) and \(\Ac^G\sse \Ac.\)
+
+If a fusion category on a boundary is anomalous (does not have a fibre functor) then the system has to either be gapless or ...
+
+\section{Dave Penneys: Topological Holography I story and examples}
+
+We have a copy of \(\CC^2\) on each edge of the square lattice:
+\[
+    \CC^2=\CC|0\rangle\oplus \CC|1\rangle,
+\]
+where \(|0\rangle\) and \(|1\rangle\) denote the ``off'' and ``on'' edge states. For a rectangle \(R\),
+\[
+    R\longmapsto A_R=\bigotimes_{e\in R} M_2(\CC).
+\]
+The Pauli operators on each edge are
+\[
+    X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix},
+    \qquad
+    Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.
+\]
+For a star \(s\) and a plaquette \(p\), the stabilizer terms are
+\[
+    A_s=\bigotimes_{\ell\ni s} Z_\ell,
+    \qquad
+    B_p=\bigotimes_{\ell\in \partial p} X_\ell.
+\]
+For a finite rectangle \(R\), define the local projections
+\[
+    P_R^A:=\prod_{s\subset R}\frac{I+A_s}{2},
+    \qquad
+    P_R^B:=\prod_{p\subset R}\frac{I+B_p}{2}.
+\]
+The toric-code projection on \(R\) is
+\[
+    P_R:=P_R^A P_R^B,
+    \qquad
+    R\subset R'\Longrightarrow P_RP_{R'}=P_{R'}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        star op/.style={blue!65!black, line width=1.6pt},
+        plaq op/.style={red!70!black, line width=1.6pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt},
+        formula/.style={anchor=west, align=left, inner sep=2pt}
+    ]
+
+        \begin{scope}[shift={(-6.4,-0.65)}]
+            \foreach \x in {0,...,5} {
+                \draw[lattice] (\x,0) -- (\x,4.2);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (5.35,\y);
+            }
+
+            \draw[star op] (1.5,2) -- (2.5,2);
+            \draw[star op] (2,1.5) -- (2,2.5);
+            \fill[blue!65!black] (2,2) circle (2.6pt);
+            \foreach \pt in {(1.5,2),(2.5,2),(2,1.5),(2,2.5)} {
+                \fill[blue!65!black] \pt circle (1.9pt);
+            }
+            \node[blue!65!black, clean label, anchor=east] at (-0.35,2.0) {star \(s\)};
+            \draw[blue!65!black, ->] (-0.25,2.0) -- (1.40,2.0);
+            \node[blue!65!black, clean label, font=\scriptsize, anchor=south] at (1.5,2.28) {\(Z_\ell\)};
+            \node[blue!65!black, clean label, font=\scriptsize, anchor=west] at (2.15,1.5) {\(Z_\ell\)};
+
+            \draw[plaq op] (3,0) rectangle (4,1);
+            \foreach \pt in {(3.5,0),(4,0.5),(3.5,1),(3,0.5)} {
+                \fill[red!70!black] \pt circle (2pt);
+            }
+            \node[red!70!black, clean label, anchor=north] at (3.5,-0.28) {plaquette \(p\)};
+
+            \draw[very thick] (3,1) rectangle (5,4);
+            \node[clean label] at (4.72,3.72) {\(R\)};
+
+            \foreach \pt in {(4,3.5),(4,2.5),(4,1.5),(4.5,3),(4.5,2),(4.5,1)} {
+                \fill \pt circle (2.6pt);
+            }
+
+            \draw[->, very thick] (5.05,3) -- (6.05,3);
+            \node[clean label, anchor=south] at (5.55,3.10) {\(\CC^2\)};
+        \end{scope}
+
+        \node[formula] at (0.20,2.10)
+            {\(\CC^2=\CC|0\rangle\oplus \CC|1\rangle\)};
+        \node at (1.47,2.95) {\(\txt{off}\)};
+        \node at (3.00,2.95) {\(\txt{on}\)};
+        \draw[->, thick] (1.47,2.75) -- (1.47,2.28);
+        \draw[->, thick] (3.00,2.75) -- (3.00,2.28);
+
+        \node[red!70!black, anchor=west] at (4.30,2.95)
+            {\(X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}\)};
+        \node[red!70!black, anchor=west] at (4.30,1.75)
+            {\(Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}\)};
+
+        \node[formula] at (0.20,0.75)
+            {\(\txt{Rectangle }R\longmapsto A_R=\displaystyle\bigotimes_{e\in R} M_2(\CC)\)};
+        \node[blue!65!black, formula] at (0.20,-0.15)
+            {\(A_s=\displaystyle\bigotimes_{\ell\ni s} Z_\ell\)};
+        \node[red!70!black, formula] at (0.20,-1.05)
+            {\(B_p=\displaystyle\bigotimes_{\ell\in \partial p} X_\ell\)};
+        \node[formula] at (0.20,-2.05)
+            {\(\displaystyle P_R^A:=\prod_{s\subset R}\frac{I+A_s}{2},\quad
+              P_R^B:=\prod_{p\subset R}\frac{I+B_p}{2}\)};
+        \node[formula] at (0.20,-3.00)
+            {\(\displaystyle P_R=P_R^AP_R^B,\qquad
+              R\subset R'\Rightarrow P_RP_{R'}=P_{R'}\)};
+    \end{tikzpicture}
+    }
+    \caption{The local algebra assignment, stabilizer terms, and local projections for the toric code.}
+\end{figure}
+
+Equivalently, write a simple tensor in the edge basis as
+\[
+    v_w=\bigotimes_{\ell\in E(R)} |w_\ell\rangle,
+    \qquad
+    w_\ell\in\{0,1\}.
+\]
+Since \(Z_\ell|w_\ell\rangle=(-1)^{w_\ell}|w_\ell\rangle\), the star projection has
+the parity interpretation
+\[
+    v_w\in \operatorname{im} P_R^A
+    \quad\Longleftrightarrow\quad
+    \sum_{\ell\ni s} w_\ell\equiv 0\pmod 2
+    \quad\text{for every star }s\subset R.
+\]
+In other words, every star sees an even number of ``on'' edges. Along the boundary,
+local ground states are labeled by even boundary words:
+\[
+    w=(w_1,\ldots,w_n)\in\{0,1\}^{\partial R},
+    \qquad
+    \sum_{\ell\in\partial R} w_\ell\equiv 0\pmod 2.
+\]
+Such a boundary word determines a local ground state
+\[
+    \psi_w\in \operatorname{im}(P_R).
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        star op/.style={blue!65!black, line width=1.6pt},
+        plaq op/.style={red!70!black, line width=1.4pt},
+        boundary/.style={black, very thick},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt},
+        note/.style={align=center, inner sep=2pt}
+    ]
+        \begin{scope}[shift={(-6.1,0)}]
+            \foreach \x in {0,...,3} {
+                \draw[lattice] (\x,0) -- (\x,3);
+            }
+            \foreach \y in {0,...,3} {
+                \draw[lattice] (0,\y) -- (3,\y);
+            }
+            \draw[boundary] (0,1) -- (3,1);
+            \draw[star op] (1.5,1) -- (2.5,1);
+            \draw[star op] (2,0.5) -- (2,1.5);
+            \fill[blue!65!black] (2,1) circle (2.6pt);
+            \foreach \pt in {(1.5,1),(2.5,1),(2,0.5),(2,1.5)} {
+                \fill[blue!65!black] \pt circle (1.9pt);
+            }
+            \node[blue!65!black, clean label, anchor=south west] at (2.10,1.48) {\(s\)};
+            \draw[plaq op] (2,1) rectangle (3,2);
+            \node[red!70!black, clean label] at (2.5,1.5) {\(B_p\)};
+            \node[note, anchor=north] at (1.5,-0.35)
+                {\(v_w\in\operatorname{im}P_R^A\)\\[2pt]
+                 \(\Longleftrightarrow\) every star has\\
+                 an even number of \(1\)'s};
+        \end{scope}
+
+        \draw[red!70!black, very thick, ->] (-2.2,1.6) -- (-0.55,1.6);
+
+        \begin{scope}[shift={(0.25,0)}]
+            \draw[boundary] (0,0) rectangle (4,2.65);
+            \draw[thick] (0.5,2.65) -- (0.5,3.12);
+            \node[clean label, anchor=south] at (0.5,3.12) {\(w_1\)};
+            \draw[thick] (1.5,2.65) -- (1.5,3.12);
+            \node[clean label, anchor=south] at (1.5,3.12) {\(w_2\)};
+            \draw[thick] (2.5,2.65) -- (2.5,3.12);
+            \node[clean label, anchor=south] at (2.5,3.12) {\(\cdots\)};
+            \draw[thick] (3.5,2.65) -- (3.5,3.12);
+            \node[clean label, anchor=south] at (3.5,3.12) {\(w_n\)};
+
+            \foreach \x in {0.5,1.5,2.5,3.5} {
+                \draw[thick] (\x,0) -- (\x,-0.38);
+            }
+            \foreach \y in {0.45,1.15,1.85} {
+                \draw[thick] (0,\y) -- (-0.38,\y);
+                \draw[thick] (4,\y) -- (4.38,\y);
+            }
+            \node[clean label, anchor=west] at (4.65,2.70) {\(\cdots\)};
+            \node[clean label, anchor=west] at (4.65,1.35) {\(\partial R\)};
+            \node[note, anchor=north] at (2,-0.80)
+                {boundary word \(w\in\{0,1\}^{\partial R}\)\\[2pt]
+                 with \(\sum_{\ell\in\partial R}w_\ell\equiv 0\pmod 2\)\\[2pt]
+                 determines \(\psi_w\in\operatorname{im}(P_R)\)};
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The star constraints impose even parity locally, while even boundary words label local ground states.}
+\end{figure}
+
+\subsection{Local Topological Orders (1)}
+The first local topological order (LTO) condition says that if \(R\ll R'\), then
+for every \(a\in\Ac_R\),
+\[
+    P_{R'}aP_{R'}\in\CC P_{R'}.
+\]
+Here \(R\ll R'\) means that \(R\) sits inside \(R'\) with a collar. The point is
+that compression by the larger local ground-state projection makes any observable
+from the smaller region scalar. Note that \(R'\) has rough boundary and \(R\) has smooth boundary.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,6} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (6,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,6} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (1,1) rectangle (5,3);
+            \node[red!70!black, clean label, anchor=south west] at (4.85,3.00) {\(R\)};
+            \node[clean label, anchor=north east] at (0.15,-0.10) {\(R'\)};
+        \end{scope}
+
+        \draw[region, ->] (5.05,2.85) .. controls (6.00,2.85) and (6.70,2.90) .. (7.45,2.45);
+
+        \begin{scope}[shift={(7.75,1.00)}]
+            \draw[lattice] (0,0) rectangle (2.80,2.10);
+            \draw[lattice] (0.95,0) -- (0.95,2.10);
+            \draw[lattice] (1.90,0) -- (1.90,2.10);
+            \draw[lattice] (0,1.05) -- (2.80,1.05);
+            \foreach \pt in {
+                (0.47,0),(1.42,0),(2.35,0),
+                (0.47,2.10),(1.42,2.10),(2.35,2.10),
+                (0,0.52),(0,1.57),(2.80,0.52),(2.80,1.57),
+                (0.95,0.52),(0.95,1.57),(1.90,0.52),(1.90,1.57),
+                (0.47,1.05),(1.42,1.05),(2.35,1.05)
+            } {
+                \fill[dot] \pt circle (1.6pt);
+            }
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The LTO condition tests an observable supported in \(R\) using the
+    larger local ground-state projection \(P_{R'}\).}
+\end{figure}
+
+The proof is reduced to the following steps.
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*]
+    \item By linearity, it is enough to assume that \(a\) is a simple tensor of
+    Pauli matrices,
+    \[
+        a=\bigotimes_{\ell\in E(R)} \sigma_\ell,
+        \qquad
+        \sigma_\ell\in\{I,X,Y,Z\}.
+    \]
+    \item Two simple tensors of Pauli matrices either commute or anticommute.
+    \item If a stabilizer \(A_s\) or \(B_p\) contained in \(R'\) anticommutes
+    with \(a\), then
+    \[
+        P_{R'}aP_{R'}=0.
+    \]
+    \begin{itemize}
+        \item \(A_s a=-a A_s\) for some \(s\sse R'\).
+        \item Observe that
+        \[
+            \left(\frac{I+A_s}{2}\right)A_s=\frac{I+A_s}{2}.
+        \]
+        Hence \(P_{R'}A_s=P_{R'}\), and we have
+        \[
+        \begin{aligned}
+            P_{R'}aP_{R'}
+            &=P_{R'}A_s a P_{R'} \\
+            &=-P_{R'}a A_s P_{R'} \\
+            &=-P_{R'}aP_{R'}.
+        \end{aligned}
+        \]
+    \end{itemize}
+    \item If \(a\) commutes with every \(A_s\) and \(B_p\), then \(a\) is a
+    product of stabilizers supported in \(R\):
+    \[
+        a=
+        \prod_{s\sse R} A_s^{\epsilon_s}
+        \prod_{p\sse R} B_p^{\delta_p},
+        \qquad
+        \epsilon_s,\delta_p\in\{0,1\}.
+    \]
+    Therefore
+    \[
+        P_{R'}aP_{R'}=P_{R'}.
+    \]
+    For instance,
+    \[
+        aB_pB_q=I
+        \qquad\Longleftrightarrow\qquad
+        a=B_pB_q.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.75,
+        line cap=round,
+        line join=round,
+        plaquette/.style={red!70!black, line width=1.3pt},
+        dot/.style={red!70!black},
+        lab/.style={red!70!black, fill=white, inner sep=1.5pt}
+    ]
+        \draw[plaquette] (0,0) rectangle (1.2,1.2);
+        \draw[plaquette] (1.2,0) rectangle (2.4,1.2);
+        \node[lab] at (0.6,0.6) {\(p\)};
+        \node[lab] at (1.8,0.6) {\(q\)};
+        \foreach \pt in {
+            (0.6,0),(1.8,0),(0.6,1.2),(1.8,1.2),
+            (0,0.6),(1.2,0.6),(2.4,0.6)
+        } {
+            \fill[dot] \pt circle (2pt);
+        }
+        \node[lab, anchor=west] at (2.65,0.60) {\(a=B_pB_q\)};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\subsection{Local Topological Orders (2,3,4)}
+
+Let \(J\subset \partial R'\) be a boundary component, and let
+\(\widetilde J\subset R'\) be a collar of \(J\). Taking \(R=\widetilde J\), the
+second local topological order condition says
+\[
+    P_{R'}\Ac_RP_{R'}=\Bc_J P_{R'}.
+\]
+Here \(\Bc_J\) is the codimension-one boundary algebra supported near
+\[
+    J\subset \partial R'.
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.88\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        boundary interval/.style={blue!65!black, line width=2pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,6} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (6,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,6} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (0.55,1) rectangle (4.2,3);
+            \draw[boundary interval] (-0.18,1) -- (-0.18,3);
+            \draw[boundary interval] (-0.18,1) -- (0.10,1);
+            \draw[boundary interval] (-0.18,3) -- (0.10,3);
+            \node[blue!65!black, clean label, anchor=east] at (-0.28,2) {\(\widetilde J\)};
+            \node[clean label, anchor=north east] at (0,-0.15) {\(R'\)};
+            \node[red!70!black, clean label, anchor=south west] at (4.00,3.00) {\(R\)};
+            \draw[region, ->] (4.25,2.65) .. controls (5.05,3.05) and (5.55,2.60) .. (6.25,2.15);
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{After compression by \(P_{R'}\), observables in the collar
+    \(R=\widetilde J\) are represented by a boundary algebra supported near
+    \(J\subset \partial R'\).}
+\end{figure}
+
+For a string \(\gamma\) of edges, write
+\[
+    X_\gamma:=\prod_{\ell\in\gamma}X_\ell,
+    \qquad
+    Z_\gamma:=\prod_{\ell\in\gamma}Z_\ell .
+\]
+Equivalently, the boundary algebra is generated by strings supported in the
+collar \(\widetilde J\):
+\[
+    \Bc_J:=
+    \left\langle
+        X_\gamma,\ Z_\eta
+        \ \middle|\ 
+        \gamma,\eta\subset \widetilde J
+    \right\rangle .
+\]
+
+The boundary version of Step 4 is the following reduction.  Let
+\(a\in\Ac_R\) be a Pauli word.  If \(a\) anticommutes with some \(A_s\) or
+\(B_p\) with \(s,p\subset R'\), then \(P_{R'}aP_{R'}=0\), just as above.
+Otherwise \(a\) commutes with every such stabilizer.  The part of \(a\)
+supported away from the boundary component is then a product of local
+stabilizers:
+\[
+    c=
+    \prod_{s\subset R} A_s^{\epsilon_s}
+    \prod_{p\subset R} B_p^{\delta_p},
+    \qquad
+    \epsilon_s,\delta_p\in\{0,1\},
+\]
+chosen so that \(\operatorname{supp}(ac)\subset \widetilde J\).  Since each
+factor of \(c\) acts as the identity on \(P_{R'}\),
+\[
+    P_{R'}aP_{R'}=P_{R'}(ac)P_{R'}.
+\]
+Thus, after replacing \(a\) by \(ac\), we may assume that the support of
+\(a\) is contained in the collar \(\widetilde J\).
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.82\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        boundary interval/.style={blue!65!black, line width=2.4pt},
+        support/.style={blue!65!black, line width=1.8pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,5} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (5,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,5} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (0.45,0.75) rectangle (3.75,3.25);
+            \draw[boundary interval] (-0.16,0.75) -- (-0.16,3.25);
+            \node[blue!65!black, clean label, anchor=east] at (-0.30,2.00) {\(\widetilde J\)};
+            \node[clean label, anchor=north east] at (0,-0.20) {\(R'\)};
+            \node[red!70!black, clean label, anchor=south west] at (3.55,3.25) {\(R\)};
+            \draw[region, ->] (3.75,2.80) .. controls (4.55,3.10) and (5.10,2.60) .. (5.72,2.15);
+        \end{scope}
+
+        \begin{scope}[shift={(7.05,0.75)}]
+            \draw[lattice] (0,0) -- (0,3.10);
+            \foreach \y in {0.35,0.95,1.55,2.15,2.75} {
+                \draw[lattice] (0,\y) -- (0.70,\y);
+                \fill[dot] (0,\y) circle (1.5pt);
+                \fill[dot] (0.70,\y) circle (1.5pt);
+            }
+            \draw[support] (-0.20,0.30) -- (-0.20,2.80);
+            \node[blue!65!black, clean label, anchor=west] at (0.92,1.55)
+                {support on \(J\)};
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The boundary algebra \(\Bc_J\) is generated by operators whose
+    support lies on the boundary component \(J\).}
+\end{figure}
+
+\begin{claim}
+    If \(\operatorname{supp}(a)\subset \widetilde J\) and \(a\) commutes with
+    every \(A_s\) and \(B_p\) contained in \(R'\), then \(a\in \Bc_J\).
+\end{claim}
+
+\begin{proof}
+    Multiplying by local stabilizers near the boundary does not change the
+    compressed operator \(P_{R'}aP_{R'}\). These stabilizers are
+    \(C_i\in\{A_s,B_p\}\). Use them to move the remaining support in the collar
+    onto the boundary component \(J\). The resulting representative is a
+    product of the boundary string generators, hence lies in \(\Bc_J\).
+\end{proof}
+
+\end{document}
