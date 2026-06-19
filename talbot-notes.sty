@@ -13,8 +13,49 @@
 \RequirePackage{bbm}
 \RequirePackage{eucal}
 \RequirePackage{mathrsfs}
+\RequirePackage{braket}
 
-\usetikzlibrary{matrix,arrows,patterns}
+\usetikzlibrary{matrix,arrows,patterns,tqft}
+
+\tikzset{
+  talbot tqft surface/.style={
+    transform shape,
+    tqft/cobordism/.style={
+      draw=black,
+      very thick,
+      fill=gray!12,
+      line cap=round,
+      line join=round
+    },
+    tqft/cobordism edge/.style={
+      draw=black,
+      very thick,
+      line cap=round,
+      line join=round
+    },
+    tqft/every boundary component/.style={
+      draw=black,
+      very thick,
+      fill=white
+    },
+    tqft/every lower boundary component/.style={draw=black, very thick},
+    tqft/every upper boundary component/.style={draw=black, very thick}
+  },
+  talbot tqft tiny/.style={
+    tqft/cobordism height=0.96cm,
+    tqft/boundary separation=0.78cm,
+    tqft/circle x radius=0.19cm,
+    tqft/circle y radius=0.065cm,
+    every tqft/.style={talbot tqft surface}
+  },
+  talbot tqft small/.style={
+    tqft/cobordism height=1.05cm,
+    tqft/boundary separation=0.86cm,
+    tqft/circle x radius=0.23cm,
+    tqft/circle y radius=0.075cm,
+    every tqft/.style={talbot tqft surface}
+  }
+}
 
 \setitemize[1]{leftmargin=2em}
 \setenumerate[1]{leftmargin=*}
@@ -26,6 +67,7 @@
 \newtheorem{lemma}[theorem]{\ul{Lemma}}
 \newtheorem{proposition}[theorem]{\ul{Pro}p\ul{osition}}
 \newtheorem{corollary}[theorem]{\ul{Corollar}y}
+\newtheorem{axiom}[theorem]{\ul{Axiom}}
 \newtheorem{pretheorem}[theorem]{\ul{Pretheorem}}
 \newtheorem{conjecture}[theorem]{\ul{Conjecture}}
 \newtheorem*{theorem*}{\ul{Theorem}}
@@ -272,7 +314,7 @@
 \def\mfY{\mathfrak{Y}}
 \def\mfZ{\mathfrak{Z}}
 
-\newcommand{\Set}{\catname{Set}}
+\renewcommand{\Set}{\catname{Set}}
 \newcommand{\Cat}{\catname{Cat}}
 \newcommand{\CatI}{\catname{Cat}_\infty}
 \newcommand{\Ab}{\catname{Ab}}
@@ -284,6 +326,7 @@
 \newcommand{\Hom}{\txt{Hom}}
 \newcommand{\Aut}{\txt{Aut}}
 \newcommand{\End}{\txt{End}}
+\newcommand{\Mat}{\txt{Mat}}
 
 \DeclareMathOperator{\colimP}{colim}
 \DeclareMathOperator{\fib}{fib}
@@ -295,6 +338,8 @@
 \newcommand{\holim}{\mathop{\holimP}}
 \DeclareMathOperator{\Ob}{Ob}
 \DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Tot}{Tot}
 
 \newcommand{\isoto}{\xrightarrow{\sim}}
 \newcommand{\isofrom}{\xleftarrow{\sim}}
@@ -316,6 +361,8 @@
 \newcommand{\sa}{\textrm{sa}}
 \newcommand{\coarse}{\textrm{coarse}}
 \def\sse{\subseteq}
+\newcommand{\Bord}{\txt{Bord}}
+\newcommand{\dom}{\txt{dom}}
 \newcommand{\triv}{\txt{triv}}
 \newcommand{\op}{\txt{op}}
 \newcommand{\univ}{\txt{univ}}

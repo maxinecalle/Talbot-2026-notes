@@ -1,0 +1,277 @@
+\documentclass{article}
+
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{parskip}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+
+% commands
+\DeclareMathOperator{\VecCat}{Vec}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\coev}{coev}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+
+\newcommand{\catC}{\mathcal{C}}
+\newcommand{\unit}{1_{\catC}}
+\newcommand{\dual}{\vee}
+\newcommand{\CC}{\mathbb{C}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{Talk 3} \\
+  Unitary Fusion Categories by Brian Morris\\
+  Notes by Sergio Lenis
+\end{center}
+
+Unitary fusion categories are fundamental in TQFT.
+
+\textbf{Ref.} Penneys' notes in Higher Linear Algebra.
+
+The outline is the following:
+\begin{enumerate}
+\item Monoidal categories basics
+\item Fusion categories (and Fibonacci fusion category example)
+\item Unitary fusion categories
+\end{enumerate}
+
+\subsection*{1 Monoidal categories}
+
+\textbf{Defn.}
+A monoidal category is a category \(\catC\)
+equipped with a functor
+\[
+  - \otimes -\colon \catC \times \catC \to \catC,
+\]
+a unit \(\unit \in \catC\), an associator isomorphism
+\[
+  a \otimes (b \otimes c) \stackrel{\cong}{\to} (a \otimes b) \otimes c
+\]
+and left/right unitor isomorphisms
+\[
+  \unit \otimes a \stackrel{\cong}{\to} a \qquad
+  a \otimes \unit \stackrel{\cong}{\to} a
+\]
+and natural satisfying the following axioms:
+\begin{itemize}
+\item (Pentagon axiom) The diagram
+  \[
+    \begin{tikzcd}
+      a \otimes (b \otimes (c \otimes d)) \ar[r] \ar[dd] &
+      (a \otimes b) \otimes (c \otimes d) \ar[rd] \\
+      && ((a \otimes b) \otimes c) \otimes d \\
+      a \otimes ((b \otimes c) \otimes d) \rar
+      & (a \otimes (b \otimes c)) \otimes d \ar[ru]
+    \end{tikzcd}
+  \]
+  commutes for all \(a, b, c, d \in \catC\).
+\item (Triangle axiom) The diagram
+  \[
+    \begin{tikzcd}
+      a \otimes (\unit \otimes b) \ar[rd] \ar[rr] && a \otimes b \\
+      & (a \otimes \unit) \otimes b \ar[ru]
+    \end{tikzcd}
+  \]
+  commutes for all \(a, b \in \catC\).
+\end{itemize}
+
+\textbf{Rmk.}
+Any monoidal category is equivalent to a strict monoidal category (where we ask for \(=\) instead of \(\cong\)).
+
+\textbf{Example.}
+Let \(G\) be a finite group.
+Let \(\VecCat(G)\) be the category of \(G\)-graded vector spaces.
+Given \(V, W \in \VecCat(G)\), we define
+\[
+  (V \otimes W)_g = \bigoplus_{hk=g} V_h \otimes V_k.
+\]
+
+\textbf{Example.}
+Let \(G\) be a finite group.
+A 3-cocycle \(\omega \in Z^3(G; \CC^\times)\) is a function \(\omega\) such that
+\[
+  \omega(h,k,\ell)
+  \omega(gh,k,\ell)^{-1}
+  \omega(g,hk,\ell)
+  \omega(g,h,k\ell)^{-1}
+  \omega(g,h,k) = 1
+\]
+for all \(g, h, k, \ell \in G\).
+The category \(\VecCat(G, \omega)\)
+has the same underlying category and monoidal product as \(\VecCat(G)\),
+but we use \(\omega\) to twist the associator and left/right unitors.
+
+\textbf{Example.}
+The category of representations of \(G\), denoted by \(\Rep(G)\),
+can be equipped with a monoidal structure:
+\[
+  (V, \pi) \otimes (W, \rho)
+  = (V \otimes W, \pi \otimes \rho).
+\]
+
+% TODO Graphical calculus
+
+\textbf{Defn.}
+A dual of an object \(c\) in a monoidal category \(\catC\) consists of:
+\begin{itemize}
+\item an object \(c^\dual \in \catC\) (called a dual of \(c\))
+\item evaluation and coevaluation maps
+  \[
+    \ev_c\colon c^\dual \otimes c \to \unit \qquad
+    \coev_c\colon \unit \to c \otimes c^\dual
+  \]
+  satisfying the zig-zag equations
+  \[
+    \begin{tikzcd}[column sep=large]
+      c \cong \unit \otimes c \ar[r, "\coev_c \otimes \id_c"] \ar[rr, bend left, "\id_c"]
+      & c \otimes c^\dual \otimes c \ar[r, "\id_c \otimes \ev_c"]
+      & c \otimes \unit \cong c \\
+      c^\dual \cong c^\dual \otimes \unit \ar[r, "\id_{c^\dual} \otimes \coev_c"] \ar[rr, bend right, "\id_{c^\dual}"]
+      & c^\dual \otimes c \otimes c^\dual \ar[r, "\ev_c \otimes \id_{c^\dual}"]
+      & \unit \otimes c^\dual \cong c^\dual
+    \end{tikzcd}
+  \]
+\end{itemize}
+
+An object \(c \in \catC\) is called dualizable if it has a dual and
+there is a predual object \(c_\dual \in \catC\) which has a dual \((c_\dual)^\dual\) isomorphic to \(c\).
+
+We say that \(\catC\) is rigid if all objects are dualizable.
+
+\subsection*{2 Fusion categories}
+
+\textbf{Defn.}
+A category \(\catC\) is linear if it is enriched in finite dimensional complex vector spaces.
+
+\textbf{Defn.}
+A linear category \(\catC\) is Cauchy complete if
+\begin{itemize}
+\item it has finite direct sums,
+\item it is idempotent complete (that is, every idempotent has a splitting).
+\end{itemize}
+
+\textbf{Defn.}
+Let \(\catC\) be a Cauchy complete linear category.
+An object \(c \in \catC\) is called simple if \(\End_C(c) = \CC \cdot \id_c\).
+
+\textbf{Defn.}
+A Cauchy complete linear category \(\catC\) is semisimple if
+there is a set \(\Irr(\catC)\) of (pairwise distinct) simple objects such that the map
+\[
+  \begin{tikzcd}[column sep=large]
+    \displaystyle\bigoplus_{s \in \Irr(\catC)} \catC(a \to s) \otimes \catC(s \to b) \ar[r]
+    & \catC(a \to b)
+  \end{tikzcd}
+\]
+is an isomorphism for all \(a, b \in \catC\).
+
+\textbf{Rmk.}
+\(\catC\) semisimple implies that \(\catC \simeq \VecCat(\Irr(\catC))\) (equivalent categories).
+
+\textbf{Defn.}
+A multitensor category is a semisimple monoidal category in which all objects are dualizable (rigid?).
+
+The following table describes the various possibilities.
+\begin{center}
+  \begin{tabular}[h]{l|ll}
+    & finite & infinite \\ \hline
+    \(\unit\) is simple & fusion & tensor \\
+    \(\unit\) is not simple & multifusion & multitensor
+  \end{tabular}
+\end{center}
+
+\subsection*{2.5 Fibonacci fusion category}
+
+\textbf{Example.}
+We are interested in a fusion category \(\catC\) with simple objects \(\unit\) and \(\tau\)
+satisfying the Fibonacci fusion rule
+\[ \tau \otimes \tau \cong 1 \oplus \tau \]
+(remember that the golden ratio and its conjugate are the solutions of the equation \(x^2 = x + 1\)).
+Notice that \(\tau\) is not like a vector space, meaning there is no monoidal functor from \(\catC\) to \(\VecCat\).
+Suppose there is such a functor and let \(V_\tau = F(\tau)\).
+We would have
+\[
+  V_\tau \otimes V_\tau \cong \CC \oplus V_\tau \implies \dim(V_\tau)^2 = 1 + \dim(V_\tau)
+\]
+showing that \(\dim(V_\tau) = \frac{1}{2}(1 + \sqrt{5})\), not an integer.
+
+\textbf{Lemma.}
+Suppose \(\catC\) is semisimple and \(c \in \catC\).
+There is a canonical isomorphism
+\[ v_c\colon c \cong \bigoplus_{s \in \Irr(\catC)} \underbrace{\catC(s \to c) \otimes s}_{\substack{\text{categorification of} \\ \text{scalar product}}}. \]
+
+We can use the previous lemma to prove the following property about semisimple multitensor categories.
+
+\textbf{Fact.}
+For all \(a, b, c, d \in \Irr(\catC)\),
+the associator \(\alpha\) gives an isomorphism between the following two decompositions (obtained using \(v\)):
+\begin{align*}
+  a \otimes (b \otimes c)
+  &\cong \bigoplus_{d, f \in \Irr(\catC)} \catC(f \to b \otimes c) \otimes \catC(d \to a \otimes f) \otimes d \\
+  (a \otimes b) \otimes c
+  &\cong \bigoplus_{d, e \in \Irr(\catC)} \catC(e \to a \otimes b) \otimes \catC(d \to c \otimes e) \otimes d.
+\end{align*}
+
+It follows that
+\begin{align*}
+  \bigoplus_{f \in \Irr(\catC)} \catC(f \to b \otimes c) \otimes \catC(d \to a \otimes f)
+  &\cong \catC(d \to a \otimes (b \otimes c)) \\
+  &\stackrel{\alpha}{\to} \catC(d \to (a \otimes b) \otimes c) \\
+  &\cong \bigoplus_{e \in \Irr(\catC)} \catC(e \to a \otimes b) \otimes \catC(d \to c \otimes e).
+\end{align*}
+
+\textbf{Upshot.}
+There are exactly 2 fusion categories (up to equivalence) satisfying the Fibonacci rule:
+\begin{enumerate}
+\item the Fibonacci category and
+\item its Galois conjugate, the Yang-Lee category.
+\end{enumerate}
+
+\subsection*{3 Unitary fusion categories}
+
+\textbf{Defn.}
+A dagger structure on a linera category \(\catC\) is a family of anti-linear maps
+\(\dagger\colon \catC(a \to b) \to \catC(b \to a)\) for all \(a, b \in \catC\) such that
+for all \(f \in \catC(a \to b)\) and \(g \in \catC(b \to c)\) we have
+\begin{itemize}
+\item \((g \circ f)^\dagger = f^\dagger \circ g^\dagger\) and
+\item \((f^\dagger)^\dagger = f\).
+\end{itemize}
+In particular, we have that \(\id_a^\dagger = \id_a\) for all \(a \in \catC\).
+
+A dagger category is a linear category \(\catC\) equipped with a dagger structure.
+
+\textbf{Defn.}
+Given \(a, b \in \catC\), the linking algebra
+\[
+  L(a, b) = \begin{pmatrix} \catC(a \to a) & \catC(b \to a) \\ \catC(a \to b) & \catC(b \to b) \end{pmatrix}
+\]
+is a unital \(*\)-algebra where the \(*\) is given by the dagger transpose operation.
+Similarly, the \(n\)-fold linking algebras \(L(a_1, \dotsc, a_n)\) are unital \(*\)-algebras.
+
+\textbf{Defn.}
+A unitary category is a a dagger category \((\catC, \dagger)\) such that every linking algebra
+\(L(a_1, \dotsc, a_n)\) is a unitary algebra (finite dimensional \(C^*\)-algebra).
+
+\textbf{Defn.}
+A dagger monoidal category is a dagger category \((\catC, \dagger)\)
+equipped with a monoidal product \(\otimes\colon \catC \times \catC \to \catC\) such that
+\(\otimes\) is a linear \(\dagger\)-functor (that is, a \(\dagger\)-preserving linear functor).
+
+\textbf{Defn.}
+A unitary fusion category is a dagger monoidal category \((\catC, \otimes, \dagger)\) such that
+\begin{itemize}
+\item \((\catC, \dagger)\) is unitary and
+\item \((\catC, \otimes)\) is fusion.
+\end{itemize}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
