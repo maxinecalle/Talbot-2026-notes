@@ -1,0 +1,546 @@
+\section{DHR Bomodules (Jack Rom\"{o})}
+
+The main reference for this talk is ~\cite{Jon24};  the example of fusion spin chain, is discussed in~\cite{JL24,GHK24}.
+
+Up to this point we have built a fairly precise picture of a \emph{bulk} system together with the \emph{boundary} system it induces one spatial dimension lower, and we have seen many examples of this bulk-to-boundary passage (Levin--Wen models, fusion spin chains, Walker--Wang models). Today we reverse the arrow. Given a system---which we now think of as living on a boundary---we want to manufacture a \emph{topological} system of one dimension higher hovering over it. The algebraic gadget that does this is the category of \emph{DHR bimodules}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.95,
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        % bulk over boundary on the left
+        \fill[gray!10] (-6.4,0.1) rectangle (-2.2,2.5);
+        \foreach \x in {-6.1,-5.5,-4.9,-4.3,-3.7,-3.1,-2.5}{
+            \draw[very thick] (\x,0.35) -- (\x+0.7,2.25);
+        }
+        \draw[very thick] (-6.6,0.1) -- (-2.0,0.1);
+        \node[diagram label] at (-4.3,1.65) {bulk structure};
+        \node[diagram label, below=4pt] at (-4.3,0.1) {boundary structure};
+
+        % the formal "one dimension up" arrow on the right
+        \node[diagram label] at (0.7,0.0) {\(\Ac\)};
+        \node[diagram label] at (0.7,2.35) {\(\DHR(\Ac)\)};
+        \draw[->, very thick] (0.7,0.45) -- (0.7,1.95);
+        \node[diagram label, right=8pt] at (0.7,1.2) {one dimension up};
+        \draw[->, thick] (-1.95,1.25) to[out=20,in=160] (0.0,1.25);
+    \end{tikzpicture}
+    \caption{The goal: starting from the (boundary) quasi-local algebra
+    \(\Ac\), build the bulk category \(\DHR(\Ac)\) one dimension higher.}
+\end{figure}
+
+\subsection{Discrete nets of \texorpdfstring{$C^*$}{C*}-algebras}
+
+We want algebras of \emph{local} operators---observables and ``knobs we can turn''---attached to regions of space. To keep ``local'' meaningful we first restrict the geometry of the underlying space.
+
+\begin{definition}[Bounded geometry]
+    Let \(L\) be a countably infinite metric space. We say that \(L\) has \emph{bounded geometry} if for every \(R\geq 0\) there exists \(S\geq 0\) such that
+    \[
+        |B_R(x)|\leq S\qquad\text{for all }x\in L,
+    \]
+    where \(B_R(x)=\{y\in L: d(x,y)\leq R\}\) is the closed ball of radius \(R\) about \(x\). The point is that the bound \(S=S(R)\) is \emph{uniform} in \(x\).
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=1.0,
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        dot/.style={black},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \foreach \x in {-1.6,-0.8,0,0.8,1.6}{
+            \foreach \y in {-1.6,-0.8,0,0.8,1.6}{
+                \fill[dot] (\x,\y) circle (1.4pt);
+            }
+        }
+        \draw[very thick] (0,0) circle (1.25);
+        \fill (0,0) circle (1.8pt);
+        \node[diagram label, below right=2pt] at (0,0) {\(x\)};
+        \draw[very thick] (0,0) -- (35:1.25);
+        \node[diagram label, above] at (18:0.9) {\(R\)};
+        \node[diagram label, above=4pt] at (90:1.25) {\(B_R(x)\)};
+        \node[diagram label, align=left] at (4.0,0)
+            {\(|B_R(x)|\leq S\)\\[2pt] uniformly in \(x\)};
+    \end{tikzpicture}
+    \caption{Bounded geometry forbids points from clustering or escaping: every ball of a fixed radius contains uniformly boundedly many points.}
+\end{figure}
+
+\noindent The standard examples are \(L=\ZZ^n\) (or any lattice \(L\subseteq\RR^n\)) with the Euclidean metric. Bounded geometry rules out pathologies such as points accumulating, or escaping to infinity at ever-increasing density.
+
+\begin{definition}
+    Write \(F(L)\) for the poset of \emph{finite} subsets of \(L\), ordered by inclusion.
+\end{definition}
+
+\begin{definition}[Discrete net of \(C^*\)-algebras]
+    A \emph{discrete net of \(C^*\)-algebras} over a bounded-geometry metric space \(L\) consists of:
+    \begin{itemize}
+        \item a unital \(C^*\)-algebra \(\Ac\), the \emph{quasi-local
+            algebra}; and
+        \item an order-preserving map (a poset homomorphism)
+        \[
+            F(L)\longrightarrow
+            \{\text{unital }C^*\text{-subalgebras of }\Ac,\ \sse\},
+            \qquad F\longmapsto \Ac_F,
+        \]
+    \end{itemize}
+    subject to the two conditions
+    \begin{enumerate}
+        \item[(1)] \emph{Locality}: if \(F\cap G=\varnothing\) then
+            \([\Ac_F,\Ac_G]=0\) (operators supported in disjoint regions
+            commute);
+        \item[(2)] \emph{Density}: \(\displaystyle\bigcup_{F\in F(L)}\Ac_F\)
+            is norm-dense in \(\Ac\).
+    \end{enumerate}
+\end{definition}
+
+\begin{exs}\label{exs:nets}
+    We have already met several such systems.
+    \begin{enumerate}
+        \item \emph{Spin systems.} Fix \(d\geq 1\) and let
+            \(L\subseteq\RR^n\) be a lattice. Put
+            \[
+                \Ac=\bigotimes_{x\in L}M_d(\CC),
+                \qquad
+                \Ac_F=\bigotimes_{x\in F}M_d(\CC)\otimes\bbm{1},
+            \]
+            the (UHF) \(C^*\)-completion of the local tensor products. For
+            \(d=2\) this is a grid of spin-\(\tfrac12\) particles: each site
+            carries a qubit with operators that flip or measure the spin.
+        \item \emph{Fusion spin chains} (the running \(n=1\) example). Let
+            \(\Cc\) be a unitary fusion category and fix an object
+            \(X\in\Cc\). To a finite interval \(I\) of \(\ZZ\) with
+            \(|I|\) sites assign
+            \[
+                \Ac_I=\End_{\Cc}\bigl(X^{\otimes |I|}\bigr),
+            \]
+            with the inclusion \(\Ac_I\hookrightarrow\Ac_{I'}\) (for
+            \(I\sse I'\)) given by tensoring with the identity on the new
+            sites. The quasi-local algebra is the resulting inductive
+            limit, an AF \(C^*\)-algebra. When \(\Cc=\Vect\) (so
+            \(X=\CC^d\)) one recovers the spin chain above; see
+            \cite{Jon24,JL24,GHK24}.
+    \end{enumerate}
+\end{exs}
+
+\begin{definition}[Neighborhoods]
+    For \emph{any} subset \(F\sse L\) (not necessarily finite) and any
+    \(R\geq 0\), set
+    \[
+        N_R(F)=\{x\in L: d(x,F)\leq R\}.
+    \]
+    For an infinite subset \(S\sse L\) we also write \(\Ac_S\) for the
+    \(C^*\)-subalgebra generated by \(\bigcup_{G\in F(L),\,G\sse S}\Ac_G\);
+    this is the quasi-local algebra ``localized in \(S\).'' In particular,
+    for a finite region \(F\) we write \(F^c:=L\setminus F\) and
+    \(\Ac_{F^c}\) for the algebra generated by all \(\Ac_G\) with
+    \(G\in F(L)\) and \(G\cap F=\varnothing\).
+\end{definition}
+
+\subsection{Bounded-spread isomorphisms and the groupoid
+\texorpdfstring{$\Net_L$}{Net\_L}}
+
+\begin{definition}[Bounded spread]
+    Let \(\Ac\) and \(\Bc\) be discrete nets over the same bounded-geometry metric space \(L\). A \(*\)-isomorphism \(\alpha\colon\Ac\to\Bc\) has \emph{bounded spread} if there exists \(R\geq 0\) such that for every \(F\in F(L)\)
+    \[
+        \alpha(\Ac_F)\sse \Bc_{N_R(F)}
+        \qquad\text{and}\qquad
+        \alpha^{-1}(\Bc_F)\sse \Ac_{N_R(F)}.
+    \]
+    Thus an operator localized in \(F\) is sent to one localized in the slightly larger region \(N_R(F)\); the number \(R\) (the \emph{spread}) bounds how far localization can blur. Taking the larger of the two radii, one constant \(R\) works for both conditions.
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        dot/.style={black},
+        reg/.style={red!70!black, line width=1.4pt},
+        nbhd/.style={blue!60!black, line width=1.4pt, densely dashed},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        % source net A
+        \begin{scope}
+            \foreach \x in {0,...,4}\foreach \y in {0,...,3}
+                {\fill[dot] (\x*0.7,\y*0.7) circle (1.3pt);}
+            \draw[reg] (0.9,0.55) rectangle (1.95,1.65);
+            \node[reg, diagram label, anchor=south west] at (1.0,1.62) {\(F\)};
+            \node[diagram label, anchor=north] at (1.4,-0.15) {\(\Ac\)};
+        \end{scope}
+        % arrow
+        \draw[->, very thick] (3.15,1.05) -- (4.55,1.05);
+        \node[diagram label, above=2pt] at (3.85,1.1) {\(\alpha\)};
+        % target net B with thickened region
+        \begin{scope}[shift={(5.0,0)}]
+            \foreach \x in {0,...,4}\foreach \y in {0,...,3}
+                {\fill[dot] (\x*0.7,\y*0.7) circle (1.3pt);}
+            \draw[nbhd] (0.55,0.2) rectangle (2.3,2.0);
+            \draw[reg] (0.9,0.55) rectangle (1.95,1.65);
+            \node[nbhd, diagram label, anchor=south west] at (1.45,1.95) {\(N_R(F)\)};
+            \node[diagram label, anchor=north] at (1.4,-0.15) {\(\Bc\)};
+        \end{scope}
+        \node[red!70!black, diagram label, align=center] at (3.85,-0.55)
+            {only local information};
+    \end{tikzpicture}
+    \caption{A bounded-spread isomorphism sends operators localized in \(F\) into operators localized in the thickened region \(N_R(F)\) (and similarly for \(\alpha^{-1}\)).}
+\end{figure}
+
+\begin{definition}[The groupoid \(\Net_L\)]
+    Fix a discrete, bounded-geometry metric space \(L\). Let \(\Net_L\) be the groupoid whose
+    \begin{itemize}
+        \item \textbf{objects} are discrete nets of \(C^*\)-algebras over \(L\), and whose
+        \item \textbf{morphisms} \(\Net_L(\Ac,\Bc)\) are \(*\)-isomorphisms \(\alpha\colon\Ac\to\Bc\) of bounded spread.
+    \end{itemize}
+    This is a groupoid: the inverse of a bounded-spread isomorphism again has bounded spread.
+\end{definition}
+
+\begin{definition}[Quantum cellular automata]
+    For a discrete net \(\Ac\), the \emph{quantum cellular automata} on
+    \(\Ac\) are
+    \[
+        \QCA(\Ac):=\Net_L(\Ac,\Ac),
+    \]
+    the bounded-spread \(*\)-automorphisms of \(\Ac\).
+\end{definition}
+
+There are two complementary interpretations of a QCA.
+\begin{enumerate}
+    \item \emph{Locality-respecting symmetries.} The systems so far are pure kinematics---there are knobs but no dynamics. The symmetries one should allow are those preserving \emph{local} Hamiltonians, and bounded spread is exactly the condition that enforces this.
+    \item \emph{One-step discrete dynamics.} Equivalently, a QCA is one tick of a discrete unitary time evolution---a single layer of a quantum circuit, in the language of quantum computing.
+\end{enumerate}
+
+\subsection{Finite-depth quantum circuits}
+\begin{definition}[Depth-one quantum circuit]
+    Let \(\Ac\) be a discrete net. A \emph{depth-one quantum circuit} is built from the following data:
+    \begin{enumerate}
+        \item[(1)] a partition \(\{F_i\}_{i\in I}\) of \(L\) into finite sets of uniformly bounded diameter; and
+        \item[(2)] for each \(i\), a unitary \(u_i\in\Ac_{F_i}\) (so \(u_i^*=u_i^{-1}\)).
+    \end{enumerate}
+    Fix any ordering \(I\cong\NN\) of the (countable) index set and set
+    \[
+        G_n=\bigcup_{i=1}^{n}F_i,
+        \qquad
+        V_n=\prod_{i=1}^{n}u_i\in\Ac_{G_n}.
+    \]
+    The associated automorphism is
+    \[
+        \alpha(x)=\Ad(V)(x):=\lim_{n\to\infty}V_n\,x\,V_n^*,
+        \qquad x\in\Ac,
+    \]
+    where ``\(V=\prod_{i\in I}u_i\)''.
+\end{definition}
+
+\begin{remark}
+    The infinite product is only formal, but the automorphism is perfectly well defined. The cells \(F_i\) are pairwise disjoint, so by locality the unitaries \(u_i\) pairwise commute; in particular the order chosen on \(I\) is irrelevant. Moreover, for a local operator \(x\in\Ac_F\), all but finitely many \(u_i\) commute with \(x\), so the sequence \(V_n x V_n^*\) is eventually constant and the limit exists. A depth-one circuit has bounded spread, so \(\alpha\in\QCA(\Ac)\).
+\end{remark}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=1.0, line cap=round, line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        % growing regions as nested rounded rectangles
+        \draw[very thick, rounded corners=10pt] (-2.7,-1.7) rectangle (2.7,1.7);
+        \draw[very thick, rounded corners=8pt] (-2.0,-1.25) rectangle (2.0,1.25);
+        \draw[very thick, rounded corners=6pt] (-1.3,-0.8) rectangle (1.3,0.8);
+        \draw[very thick, rounded corners=4pt] (-0.6,-0.4) rectangle (0.6,0.4);
+        \node at (0,0) {\(u_1\)};
+        \node at (0.95,0) {\(u_2\)};
+        \node at (1.65,0) {\(u_3\)};
+        \node at (2.35,0) {\(\cdots\)};
+        \node[diagram label, anchor=west] at (3.0,1.15) {\(G_1\sse G_2\sse\cdots\)};
+        \node[diagram label, anchor=west] at (3.0,0.25)
+            {\(V_n=u_1\cdots u_n\)};
+        \node[diagram label, anchor=west] at (3.0,-0.65)
+            {\(\alpha=\lim_n\Ad(V_n)\)};
+    \end{tikzpicture}
+    \caption{A depth-one circuit. The partition cells \(F_i\) carry commuting unitaries \(u_i\); the growing regions \(G_n\) exhaust \(L\), and \(\alpha\) is conjugation by the (formal) product.}
+\end{figure}
+
+\begin{definition}[Finite-depth quantum circuits]
+    Let \(\FDQC(\Ac)\) be the subgroup of \(\QCA(\Ac)\) consisting of all finite compositions of depth-one circuits.
+\end{definition}
+
+\begin{proposition}\label{prop:fdqc-normal}
+    If \(\alpha\in\Net_L(\Ac,\Bc)\) and \(\beta\in\FDQC(\Ac)\), then
+    \[
+        \alpha\circ\beta\circ\alpha^{-1}\in\FDQC(\Bc).
+    \]
+\end{proposition}
+
+\begin{proof}[Sketch]
+    It suffices to treat a depth-one \(\beta=\Ad(\prod_i u_i)\), the general case following by composing. Conjugating, \(\alpha\beta \alpha^{-1}=\Ad\bigl(\prod_i\alpha(u_i)\bigr)\). Since \(\alpha\) has bounded spread, each \(\alpha(u_i)\) is a unitary localized in \(N_R(F_i)\); regrouping these slightly enlarged, still uniformly bounded, regions into finitely many disjoint families exhibits \(\alpha\beta\alpha^{-1}\) as a finite-depth circuit on \(\Bc\).
+\end{proof}
+
+Thus the \(\FDQC\) form a \emph{normal subgroupoid} of \(\Net_L\) (for the endomorphisms of a single object, \(\FDQC(\Ac)\trianglelefteq\QCA(\Ac)\) is an honest normal subgroup). We may therefore quotient.
+
+\begin{definition}[\(\Net_L/\FDQC\)]
+    Let \(\Net_L/\FDQC\) be the groupoid with the same objects as \(\Net_L\) and morphisms
+    \[
+        \bigl(\Net_L/\FDQC\bigr)(\Ac,\Bc)
+        =\Net_L(\Ac,\Bc)\big/\!\sim,
+    \]
+    where \(\alpha\sim_{\FDQC}\beta\) iff
+    \(\alpha\circ\beta^{-1}\in\FDQC(\Bc)\).
+    Proposition~\ref{prop:fdqc-normal} guarantees this is well defined.
+\end{definition}
+
+\begin{remark}
+    Not every QCA is a finite-depth circuit. The prototype is the lattice translation (shift) on \(L=\ZZ\): it is a quantum cellular automaton but \emph{not} a finite-depth circuit. Detecting this distinction is precisely what an index theory for QCA accomplishes; see \cite{JL24}. Finite-depth circuits are the ``local moves'' our topological invariant should ignore.
+\end{remark}
+
+\subsection{From states and channels to bimodules}
+
+\begin{goal}
+    Construct a functor
+    \[
+        \DHR\colon \Net_L/\FDQC \longrightarrow
+        \{\,C^*\text{-tensor categories}\,\}
+    \]
+    (eventually landing in \emph{braided} \(C^*\)-tensor categories). In this talk we reach a \(C^*\)-tensor category; the braiding is built in the next talk.
+\end{goal}
+
+\begin{remark}
+    A \emph{\(C^*\)-tensor category} is like a unitary (monoidal) category,
+    except that the tensor unit need not be simple and objects need not be
+    dualizable. For the categories we produce these extra properties will
+    in fact hold.
+\end{remark}
+
+\medskip
+\noindent\textbf{States and the GNS construction.} 
+A \emph{state} on \(\Ac\) is a positive linear functional \(\vp\colon\Ac\to\CC\) with \(\vp(\bbm 1)=1\); think of it as a state of the whole system at large (thermodynamic) scale. We are interested in such states only up to small, local perturbations. 
+The GNS construction packages this: introduce a formal cyclic vector \(\Omega_\vp\), endow the space \(\{a\Omega_\vp : a\in\Ac\}\) with the pre-inner product
+\[
+    \ip{a\Omega_\vp}{b\Omega_\vp}=\vp(a^*b),
+\]
+and then \emph{quotient} by the null vectors and \emph{complete} to obtain a Hilbert space \(L^2(\Ac,\vp)\), the GNS space. The formula \(a\cd(b\Omega_\vp)=(ab)\Omega_\vp\) makes \(L^2(\Ac,\vp)\) a \(*\)-representation of \(\Ac\) with cyclic vector \(\Omega_\vp\). 
+In short, large-scale states up to perturbation become objects of \(\Rep(\Ac)\).
+
+\medskip
+\noindent\textbf{Channels and bimodules.} 
+In the DHR world we replace states (maps to \(\CC\)) by \emph{quantum channels}: unital completely positive (ucp) maps \(\Ec\colon\Ac\to\Ac\). 
+A channel is the most general way to transmit/process quantum information---``a wire'' in a quantum computer. Running the GNS construction ``with beads on both ends'' turns a channel into a bimodule.
+
+\begin{idea}[A channel produces an \(\Ac\)-\(\Ac\) bimodule]
+    Given a ucp map \(\Ec\colon\Ac\to\Ac\), form the formal vectors \(a\,\Omega_\Ec\,b\) with \(a,b\in\Ac\) and the \(\Ac\)-valued pre-inner product
+    \[
+        \ip{a_1\Omega_\Ec b_1}{a_2\Omega_\Ec b_2}
+        = b_1^*\,\Ec(a_1^*a_2)\,b_2 .
+    \]
+    Complete positivity of \(\Ec\) makes this positive; quotienting by the null vectors and completing yields a right Hilbert \(\Ac\)-module \(X_\Ec\) carrying a commuting left action \(a'\cd(a\,\Omega_\Ec\,b)=(a'a)\,\Omega_\Ec\,b\). Thus \(X_\Ec\) is an \(\Ac\)-\(\Ac\) bimodule (a \emph{correspondence}). 
+    A state is the special case \(\Ac\to\CC\), which returns the GNS representation; the identity channel \(\Ec=\id_\Ac\) returns the trivial bimodule. The DHR objects will be exactly the perturbations of the identity channel that can be confined near a region. See~\cite{Jon24}.
+\end{idea}
+
+This is the structure we now make precise: a category of (special) bimodules over \(\Ac\).
+
+\subsection{Hilbert modules and the category
+\texorpdfstring{$\Bim(\Ac)$}{Bim(A)}}
+
+\begin{definition}[Right Hilbert module]
+    Let \(\Ac\) be a unital \(C^*\)-algebra. A \emph{right Hilbert \(\Ac\)-module} is a (complex) vector space \(X\) that is a right \(\Ac\)-module, together with a sesquilinear map
+    \[
+        \ip{\cd}{\cd}\colon X\times X\to\Ac,
+    \]
+    conjugate-linear in the first variable and linear in the second, such that:
+    \begin{enumerate}
+        \item[(1)] \(\ip{x}{y\,a}=\ip{x}{y}\,a\) for all \(a\in\Ac\) (\(\Ac\)-linearity in the second variable);
+        \item[(2)] \(\ip{x}{x}\geq 0\) in \(\Ac\), with equality iff \(x=0\);
+        \item[(3)] \(\ip{x}{y}^*=\ip{y}{x}\);
+        \item[(4)] \(\|x\|:=\bigl\|\ip{x}{x}\bigr\|^{1/2}\) is a complete norm on \(X\).
+    \end{enumerate}
+    (Condition (4) asserts completeness; that \(\|\cd\|\) is a norm is automatic.)
+\end{definition}
+
+\begin{definition}[Adjointable operators]
+    Let \(X,Y\) be right Hilbert \(\Ac\)-modules. A map \(T\colon X\to Y\) is \emph{adjointable} if it is right \(\Ac\)-linear and admits an adjoint \(T^*\colon Y\to X\) with
+    \[
+        \ip{T(x)}{y}_Y=\ip{x}{T^*(y)}_X
+        \qquad(x\in X,\ y\in Y).
+    \]
+    Write \(\Lc(X,Y)\) for the space of adjointable maps and \(\Lc(X):=\Lc(X,X)\). Each \(\Lc(X)\) is a unital \(C^*\)-algebra.
+    % (Adjointability forces boundedness and \(\Ac\)-linearity, so these are the right notion of morphism.)
+\end{definition}
+
+\begin{definition}[\(\Ac\)-\(\Ac\) bimodules and \(\Bim(\Ac)\)]
+    Let \(\Ac\) be a unital \(C^*\)-algebra. An \emph{\(\Ac\)-\(\Ac\) bimodule} is a right Hilbert \(\Ac\)-module \(X\) together with a unital \(*\)-homomorphism
+    \[
+        \rho\colon\Ac\to\Lc(X),
+        \qquad a\cd x:=\rho(a)(x),
+    \]
+    providing the left action. Let \(\Bim(\Ac)\) be the category of \(\Ac\)-\(\Ac\) bimodules with adjointable bimodule maps as morphisms
+    (these intertwine both actions).
+\end{definition}
+
+\begin{remark}
+    With the relative (Connes) tensor product \(X\otimes_\Ac Y\) together with the inner product and the two actions, and unit the trivial bimodule \(\Ac\), the category \(\Bim(\Ac)\) is a
+    \(C^*\)-tensor category. 
+\end{remark}
+
+\subsection{Right finiteness}
+
+We isolate the bimodules that behave like finite-dimensional objects;
+this is finite generation plus projectivity.
+
+\begin{definition}[Projective basis; right finiteness]
+    Let \(X\) be a right Hilbert \(\Ac\)-module. A \emph{projective basis}
+    is a finite subset \(\{b_i\}_{i=1}^{n}\sse X\) such that
+    \[
+        \sum_{i=1}^{n} b_i\,\ip{b_i}{x}=x
+        \qquad\text{for all }x\in X.
+    \]
+    We call \(X\) \emph{right finite} if it admits a projective basis.
+\end{definition}
+
+\begin{proposition}
+    Right finiteness is closed under \(\otimes_\Ac\) in \(\Bim(\Ac)\).
+    Hence the right-finite \(\Ac\)-\(\Ac\) bimodules form a full \(C^*\)-tensor subcategory of \(\Bim(\Ac)\).
+\end{proposition}
+
+\begin{proof}[Idea]
+    If \(\{b_i\}\) is a projective basis of \(X\) and \(\{c_j\}\) one of \(Y\), then \(\{b_i\otimes c_j\}\) is a projective basis of \(X\otimes_\Ac Y\).
+\end{proof}
+
+% \begin{remark}
+%     In \(\Bim(\Ac)\) the right-finite objects are precisely the \emph{dualizable} ones.
+% \end{remark}
+
+\subsection{Localizability and the DHR category}
+
+\begin{definition}[Localizability]
+    Fix a discrete net \(\Ac\) over a countable bounded-geometry metric space \(L\). 
+    For a finite region \(F\in F(L)\) and a right-finite \(\Ac\)-\(\Ac\) bimodule \(X\), say that \(X\) is \emph{localizable in \(F\)} if it admits a projective basis \(\{b_i\}_{i=1}^{n}\) lying in
+    \[
+        X_F:=\{x\in X:\ a\cd x=x\cd a\ \text{ for all }a\in\Ac_{F^c}\},
+        \qquad F^c:=L\setminus F,
+    \]
+    i.e.\ a projective basis with \([a,b_i]=0\) for all \(a\in\Ac_{F^c}\).\footnote{Equivalently: a projective basis every element of which commutes with all operators supported \emph{away} from \(F\). It is the complement \(\Ac_{F^c}\), the quasi-local algebra of \(F^c\), that must commute with the basis.}
+    We say \(X\) is \emph{localizable} if there exists \(R\geq 0\) such that \(X\) is localizable in \(B_u(x)\) for all \(u\geq R\) and all \(x\in L\); any such \(R\) is a \emph{localization radius}.
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=1.0, line cap=round, line join=round,
+        every node/.style={font=\large},
+        dot/.style={black},
+        ball/.style={red!70!black, line width=1.4pt},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \foreach \x in {-2.4,-1.8,...,2.4}\foreach \y in {-1.5,-0.9,...,1.6}
+            {\fill[dot] (\x,\y) circle (1.2pt);}
+        \draw[ball] (0,0.05) circle (0.95);
+        \node[ball, diagram label] at (0,0.05) {\(\{b_i\}\sse X_{B_u(x)}\)};
+        \fill (0,0.05) circle (1.6pt);
+        \node[ball, diagram label, below=2pt] at (0,-0.95) {\(B_u(x)\)};
+        \node[diagram label, align=left] at (3.9,0.4)
+            {basis confined to the ball;};
+        \node[diagram label, align=left] at (3.9,-0.25)
+            {everything in \(\Ac_{B_u(x)^c}\)};
+        \node[diagram label, align=left] at (3.9,-0.8)
+            {commutes with it};
+    \end{tikzpicture}
+    \caption{Localizability: the bimodule admits a projective basis
+    supported in an arbitrarily placed ball \(B_u(x)\) of radius
+    \(u\geq R\); operators outside commute with the basis.}
+\end{figure}
+
+\begin{definition}[The DHR category]
+    For a discrete net \(\Ac\) over \(L\), let
+    \[
+        \DHR(\Ac):=
+        \left\{
+        \begin{array}{c}
+        \text{full }C^*\text{-tensor subcategory of }\Bim(\Ac)\\
+        \text{on the localizable, right-finite }\Ac\text{-}\Ac\text{ bimodules}
+        \end{array}
+        \right\}.
+    \]
+    Its objects are the localizable right-finite bimodules; its morphisms are adjointable bimodule maps; the tensor product is \(\otimes_\Ac\).
+    This is the bulk theory ``hovering one dimension above'' \(\Ac\).
+\end{definition}
+
+\begin{remark}
+    DHR stands for \emph{Doplicher--Haag--Roberts}. The construction is a
+    bimodule incarnation of the classical DHR theory in algebraic quantum
+    field theory \cite{DHR71}; objects of \(\DHR(\Ac)\) play the role of
+    (localizable, transportable) charges.
+\end{remark}
+
+\subsection{Functoriality}
+
+It remains to see that \(\Ac\mapsto\DHR(\Ac)\) is functorial. First we fix
+the target.
+
+\begin{definition}[The target \(C^*\)-tensor categories]
+    Let \(C^*\mathsf{Cat}\) be the category whose objects are
+    \(C^*\)-tensor categories and whose morphisms are unitary monoidal
+    equivalences, taken up to unitary monoidal natural isomorphism. (The
+    \(C^*\)-tensor categories naturally form a \(2\)-category; we take its
+    invertible part and then ``lop off the top''---truncate, by identifying
+    \(1\)-morphisms related by a unitary monoidal natural isomorphism---to
+    land in an honest category, i.e.\ a \((2,1)\)-category.)
+\end{definition}
+
+\begin{theorem}\label{thm:dhr-functor}
+    There is a functor
+    \[
+        \DHR\colon \Net_L/\FDQC \longrightarrow C^*\mathsf{Cat},
+        \qquad \Ac\longmapsto \DHR(\Ac),
+    \]
+    defined on morphisms by pushforward: a bounded-spread isomorphism
+    \(\alpha\colon\Ac\to\Bc\) sends a bimodule \(X\) to \(\alpha_*X\), the
+    same underlying space with module structures and inner product
+    transported through \(\alpha\). Each \(\alpha_*\) is a unitary monoidal
+    equivalence \(\DHR(\Ac)\isoto\DHR(\Bc)\), and finite-depth circuits act
+    trivially, so the assignment descends to \(\Net_L/\FDQC\).
+\end{theorem}
+
+% \begin{lemma}[Covariance]\label{lem:covariance}
+%     Let \(\Ac,\Bc\) be nets over \(L\), let \(X\) be a localizable
+%     \(\Ac\)-\(\Ac\) bimodule with localization radius \(R\), and let
+%     \(\alpha\in\Net_L(\Ac,\Bc)\) be such that \(\alpha^{-1}\) has spread at
+%     most \(T\). Then \(\alpha_*X\) is localizable, with localization radius
+%     \(R+T\). Right finiteness is preserved as well.
+% \end{lemma}
+
+% \begin{proof}[Sketch]
+%     Suppose \(F\) is a ball of radius \(\geq R+T\) and let \(\{b_i\}\) be a
+%     projective basis of \(X\) localizing in the concentric ball of radius
+%     \(R\). Applying \(\alpha\) takes \(\{b_i\}\) to a projective basis of
+%     \(\alpha_*X\). If \(a\in\Bc_{F^c}\) then \(\alpha^{-1}(a)\in
+%     \Ac_{N_T(F^c)}\sse\Ac_{(\text{radius-}R\text{ ball})^c}\), so
+%     \(\alpha^{-1}(a)\) commutes with the original basis; transporting back,
+%     \(a\) commutes with \(\alpha(b_i)\). Hence \(\alpha_*X\) localizes in
+%     \(F\). Since right finiteness only involves the projective-basis
+%     equation, it is transported verbatim.
+% \end{proof}
+
+% Lemma~\ref{lem:covariance} is the technical heart of Theorem~\ref{thm:dhr-functor}: it is exactly the statement that \(\alpha_*\) preserves objects of \(\DHR\), and (run on \(\FDQC\)) that local circuits induce equivalences naturally isomorphic to the identity.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \node (A) at (0,1.1) {\(\Ac\)};
+        \node (B) at (0,-1.1) {\(\Bc\)};
+        \draw[->, thick] (A) -- node[left]{\([\alpha]\)} (B);
+        \node at (1.9,0) {\(\longmapsto\)};
+        \node (DA) at (4.1,1.1) {\(\DHR(\Ac)\)};
+        \node (DB) at (4.1,-1.1) {\(\DHR(\Bc)\)};
+        \draw[->, thick] (DA) -- node[right]{\(\alpha_*\)} (DB);
+    \end{tikzpicture}
+    \caption{The functor \(\DHR\colon\Net_L/\FDQC\to C^*\mathsf{Cat}\) on a
+    morphism: a (class of a) bounded-spread isomorphism is sent to the
+    pushforward equivalence of DHR categories.}
+\end{figure}

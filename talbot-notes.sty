@@ -14,6 +14,8 @@
 \RequirePackage{eucal}
 \RequirePackage{mathrsfs}
 
+\usepackage{tikz-cd}
+\usepackage{braket}
 \usetikzlibrary{matrix,arrows,patterns}
 
 \setitemize[1]{leftmargin=2em}
@@ -272,7 +274,7 @@
 \def\mfY{\mathfrak{Y}}
 \def\mfZ{\mathfrak{Z}}
 
-\newcommand{\Set}{\catname{Set}}
+\renewcommand{\Set}{\catname{Set}}
 \newcommand{\Cat}{\catname{Cat}}
 \newcommand{\CatI}{\catname{Cat}_\infty}
 \newcommand{\Ab}{\catname{Ab}}
@@ -322,3 +324,14 @@
 \newcommand{\idemp}{\txt{idemp}}
 \newcommand{\cd}{\cdot}
 \newcommand{\angled}[1]{\langle #1 \rangle}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Bim}{Bim}
+\DeclareMathOperator{\DHR}{DHR}
+\DeclareMathOperator{\FDQC}{FDQC}
+\DeclareMathOperator{\Net}{Net}
+\DeclareMathOperator{\QCA}{QCA}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Vect}{Vec}
+\DeclareMathOperator{\Mat}{Mat}

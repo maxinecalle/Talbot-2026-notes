@@ -1,0 +1,100 @@
+%notetaker: Jose de Luna
+%talk giver: Mickey Demos
+
+\section{Levin-Wen Models}
+
+\textbf{References:} \cite{GHK24}, \cite{JNPW25}.
+
+\vspace\baselineskip
+
+Levin-Wen (LW) models provide examples of systems that satisfy the local topological order (LTO) axioms. We divide this talk into the following two sections:
+
+\begin{enumerate}
+    \item Define the quasilocal algebra of the model $U_{\Lambda}$.
+    \item Define the net of projections $P_{\Lambda}$. 
+\end{enumerate}
+
+We remark without proof that at the end of this procedure that $(U_{\Lambda},P_{\Lambda})$ satisfies the LTO axioms. The main way to show the last objective will be to show that the ground state space of an LW model forms a Skein module. 
+
+\subsection{Quasilocal Algebra of a Levin-Wan Model}
+
+A \textbf{Levin-Wen} model is made up of:
+
+\begin{enumerate}
+    \item A unitary fusion category $\mathcal{X}$.
+    \item A directed planar graph. 
+\end{enumerate}
+
+To construct the Levi-Wen model, we assign to each vertex $v \in \Lambda$ (where $\Lambda$ is the lattice) a Hilbert space $h_v$. With the example lattice below as a reference, we do this as follows.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/lecture-2-2-figures/lecture_2_2_lattice.jpg}
+\end{figure}
+
+We set
+
+$$h_v := \bigoplus_{{a,b,c,d} \in \text{Irr}(\mathcal{X})}\mathcal{X}(a \otimes b \rightarrow c \otimes d).$$
+
+Here $\text{Irr}(\mathcal{X})$ refers to the set of isomorphism classes of simple objects in $\mathcal{X}$ (recall that by being a unitary fusion category this set is finite). By the notation $\mathcal{X}(a \otimes b \rightarrow c \otimes d)$ we mean the Homset from $a \otimes b $ to $c \otimes d$ (recall again that by being a unitary fusion category this Homset is a vector space). 
+
+Note that each Homset $\mathcal{X}(1 \rightarrow x_1 \otimes x_2 \otimes \ldots \otimes x_n)$ has the inner product:
+
+$$\langle f | g \rangle = \frac{1}{\sqrt{d_{x_1} d_{x_2}\ldots d_{x_n}}}f^{\dagger} \circ g.$$
+
+In the above, $d_{x_i}$ refers to the quantum number of $x_i$. We define the total Hilbert space $H_{\Lambda}$ to be 
+
+$$H_{\Lambda} = \bigotimes_{v \in \Lambda}h_v.$$
+
+Denoting $B(h_v)$ to mean the algebra of bounded linear operators on the Hilbert space $h_v$, the quasilocal algebra is then 
+
+$$U_{\Lambda} = \bigotimes_{v \in \Lambda} B(h_v).$$
+
+We also define the disk skein module for $\mathcal{X}$ with $n$ boundary points as 
+
+$$S_\mathcal{X}(n) = \bigoplus_{{x_1, \ldots, x_n} \in \text{Irr}(\mathcal{X})}\mathcal{X}(1 \rightarrow x_1 \otimes x_2 \otimes \ldots \otimes x_n).$$
+
+Using the graphical calculus, one may write this equivalently as 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/lecture-2-2-figures/lecture_2_2_skein_module1.jpg}
+\end{figure}
+
+One important fact about the Skein modules above is that one may glue a $n+1$ module and a $m+1$ module to obtain a $n+m$ Skein module. Concretely, we define the following gluing map $\text{gl}:S_{\mathcal{X}}(n+1) \otimes S_{\mathcal{X}}(m+1) \rightarrow S_{\mathcal{X}}(n+m)$, which acts as shown in the figure below:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/lecture-2-2-figures/lecture_2_2_gluing_skein.jpg}
+\end{figure}
+
+The gluing map therefore fuses two strands from the $n+1$ skein module element and the $m+1$ skein module element to produce a $m+n$ element. A useful result is the following:
+
+\begin{theorem}
+    If $f,g$ are orthonormal elements of their respective Skein modules, then $\text{gl}(f \otimes g)$ is an orthonormal element or zero. Moreover, given $f,g,f',g'$ skein module elements, one has that 
+
+    $$\langle \text{gl}(f \otimes g) | \text{gl}(f' \otimes g') \rangle = \langle f \otimes g | f' \otimes g' \rangle.$$
+\end{theorem}
+
+\subsection{The Net of Projections}
+
+We define two sets of projectors: one which is applied to edges $A_l$, another which is applied to plaquettes $B_p$.
+
+We define the projection on edges $A_l$ which acts on the local Hilbert space by making objects on edges agree. Then, we define $P_{\Lambda}^A$ to be the product 
+
+$$P_{\Lambda}^A = \prod_{l \in \Lambda}A_l.$$
+
+The nice result of this is that after applying $P_{\Lambda}^A$ we can view all elements as being part of a Skein module. In fact, $P_{\Lambda}^AH_{\Lambda}$ has a nice expression which can be viewed on the paper \cite{GHK24}. We now proceed to define the projectors for plaquettes. Define the global dimension of $\mathcal{X}$ to be $D_{\mathcal{X}}$ as 
+
+$$D_{\mathcal{X}} = \sum_{r \in \text{Irr}(\mathcal{X}}d_x.$$
+
+We define the action of the plaquette projector $B_p$ in terms of the graphical calculus as 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/lecture-2-2-figures/lecture_2_2_boundary_projector.jpg}
+\end{figure}
+
+Some useful facts about $B_p$ are that $B_p^2 = B_p$ and moreover $[B_p, B_q] = 0$ when $p \neq q$. We define our net of projections $P_A$ finally to be given by
+
+$$P_A = (\prod_{l \in A}A_l)(\prod_{p \in A}B_p).$$

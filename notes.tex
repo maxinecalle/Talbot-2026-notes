@@ -1,14 +1,15 @@
 \documentclass[11pt]{report}
 \usepackage[english]{babel}
-\usepackage{csquotes}
 \usepackage{svg}
 \usepackage{spectral}
 
 \usepackage{talbot-notes}
+\usepackage{csquotes}
 \usepackage[hidelinks]{hyperref}
 \usepackage[backend=biber,style=alphabetic,maxalphanames=4]{biblatex}
 \addbibresource{references.bib}
-\usetikzlibrary{decorations.pathreplacing}
+% \usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{calc,decorations.pathreplacing,arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 
 \makeatletter
 \def\@makechapterhead#1{%
@@ -24,6 +25,11 @@
 \title{Talbot-2026}
 \author{Various Authors}
 \maketitle
+
+\section*{Acknowledgments}
+
+We are delighted to acknowledge that the Talbot Workshop was supported by the National Science Foundation grant DMS-2501603.\todo{We need to have this somewhere, but @Grisha feel free to put wherever}
+
 \chapter{Day 1}
 \section{Corey Jones: Introduction to the Workshop}
 \subsection{Algebraic Quantum Field Theory}
@@ -1258,7 +1264,7 @@ The main references are~\cite{PenneysHLA,EGNO15}.
     Equivalently, a \emph{unitary fusion category} is a dagger monoidal
     category \((\Cc,\dagger,\otimes)\) such that:
     \begin{enumerate}
-        \item the dagger category \((\Cc,\dagger)\) is unitary, i.e. all
+        \item the dagger category \((\Cc,\dagger)\) is unitary, i.e.~all
             linking algebras are \(C^*\)-algebras;
         \item the monoidal category \((\Cc,\otimes)\) is a fusion category.
     \end{enumerate}
@@ -1278,6 +1284,145 @@ The main references are~\cite{PenneysHLA,EGNO15}.
             unitary; its Galois conjugate is not unitary.
     \end{enumerate}
 \end{exs}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Day 2}
+\input{lecture2-1}
+%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Day 3}
+\input{lecture3-1}
+\input{lecture3-2}
+%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Day 4}
+\input{lecture4-1}
+
+\section{Fusion Categorical Symmetry in $1+1 D$(Nur Cataltepe)}
+
+The main reference for this talk is ~\cite{CorOp25}. The other useful reference is ~\cite{EGNO15}. 
+
+These are examples to move from actions on Vec to some other fusion categories $\mathcal{C}$.
+\begin{plan*}
+    This is the rough plan of the talk.
+    \begin{enumerate}
+        \item Look at the group action on a tensor product lattice on a categorical action on Vec.
+        \item Anyon chains, the category $\Mat_{n}(\Vect)$.
+        \begin{itemize}
+            \item Lazy examples, refreshing what we did in first part.
+        \end{itemize}
+        \item Some examples such as $\operatorname{Fib}$ acting on itself.
+    \end{enumerate}
+\end{plan*}
+\begin{exs}
+    Take a $\otimes$-lattice on $\mathbb{Z}$ $M_{d}(\mathbb{C})^{\otimes I}$ where $I $ is an interval. Now suppose that each site is a $G$-representation where $G$ acts diagonally on the $\otimes$-lattice, thus acting on $M_{d}(\mathbb{C})^{\otimes I}$ by the conjugation. Now, we can categorify this action and we can consider the categorical action $\Vect(G)$ actiong on $\Vect$.
+\end{exs}
+
+\subsection{Definition of Categorical Action and Module Functor }
+\begin{definition}
+    Given a monoidal category $\mathcal{C}$, we say $\mathcal{M}$ is a left $\mathcal{C}$-module category if there exists a monoidal functor $\mathcal{C} \to \End({\mathcal{M}})$. A right $\mathcal{C}$-module category $\mathcal{M}$ if we have a monoidal functor $\mathcal{C}^{op} \to \End{(\mathcal{M})}$. 
+\end{definition}
+
+We fix a representation V of $G$ of dimension $d$ and have the fusion spin chain in $\Vect$ given by $\End(V^{\otimes I})$. If we start with a module category, it gives us a spin chain, specifically if we take $\Vect$, then we get a fusion spin chain. Thus, we would like to understand the $\Vect(G)$-module endofunctors on $\Vect$. Note that $\Vect(G)$ acts on $\Vect$ by the forgetful functor, i.e for any $V \in \Vect(G)$, the left action on $\Vect$ is given by the functor $V \otimes -$.
+
+\begin{question}
+    What is $\End_{\Vect(G)}(\Vect)$?
+\end{question}
+In order to answer this question, we need the definition of a module functor.
+\begin{definition}
+    Let $\mathcal{M}$ and $\mathcal{N}$ be two module categories over $\mathcal{C}$. Then a module functor $F$ from $\mathcal{M}$ to $\mathcal{N}$ is a functor with the natural isomorphisms 
+    \begin{equation}
+        s_{X,M}: F(X \triangleright M) \to X \triangleright F(M)
+    \end{equation} satisfying the following commutative diagrams:
+
+    
+
+
+\[\begin{tikzcd}
+	& {F((X \otimes Y) \triangleright M)} & \\
+	{F(X \triangleright (Y \triangleright M))} && {(X \otimes Y) \triangleright F(M)} \\
+	\\
+	{X \triangleright F(Y \triangleright M)} && {X \triangleright (Y \triangleright F(M))}
+	\arrow[from=1-2, to=2-1]
+	\arrow[from=1-2, to=2-3]
+	\arrow[from=2-1, to=4-1]
+	\arrow[from=4-1, to=4-3]
+	\arrow[from=4-3, to=2-3]
+\end{tikzcd}\]
+and 
+
+\[\begin{tikzcd}
+	{F(1 \triangleright M)} &&& {1 \triangleright F(M)} \\
+	\\
+	&& {F(M)}
+	\arrow["{s_{1,M}}"', from=1-1, to=1-4]
+	\arrow["{F(1_{M})}", from=1-1, to=3-3]
+	\arrow["{1_{F(M)}}"', from=1-4, to=3-3]
+\end{tikzcd}\].
+\end{definition}
+Next definition is the definition of the morphism of $\mathcal{C}$-module endofunctors.
+\begin{definition}
+    A morphisms of $\mathcal{C}$-module endofunctors is a natural transformation $\iota: F \to G$ such that 
+    \[\begin{tikzcd}
+	{F(X \triangleright M)} && {X \triangleright F(M)} \\
+	\\
+	{G(X \triangleright M)} && {X \triangleright G(M)}
+	\arrow["{s_{X,M}}"', from=1-1, to=1-3]
+	\arrow["{r_{X \triangleright M}}", from=1-1, to=3-1]
+	\arrow["{id_X \triangleright r_{M}}"', from=1-3, to=3-3]
+	\arrow["{t_{X,M}}", from=3-1, to=3-3]
+\end{tikzcd}\] commutes.
+\end{definition}
+
+Now let us assume that $\mathcal{M}=\mathcal{N}=\Vect$ and $\mathcal{C}=\Vect(G)$. It is known that any endofunctor on $\Vect$ is given of the form $- \otimes V$ for some $V \in \Vect$. Now let us take two simple objects $\mathbb{C}_{g},\mathbb{C}_{h} \in \Vect(G)$, then the commuting diagram gives us the condition that $s_{gh}=s_{h} s_{g}$ ,n particular that $V$ is a left module morphism which implies that $\End_{\Vect(G)}(\Vect)=\operatorname{Rep}(G)$.
+
+This means that $\operatorname{Rep}(G)$ is Morita equivalent to $\Vect(G)$. In general, if $H$ is a weak Hopf algebra, then $\operatorname{Rep}(H)$ and $\Vect(H)$ are Morita equivalent.
+
+\subsection{Anyon Chains}
+\begin{definition}
+    The category $\Mat_{n}(\Vect)$ is defined by whose objects are $n \times n $ matrices where the entries are vector spaces and the compositions are $n \times n$ matrices of linear maps. Composition of morphism is given by the composition in the usual sense. 
+
+    The monoidal structure on $\Mat_{n}(\Vect)$ is given by the matrix multiplication.
+\end{definition}
+\begin{note}
+    It is easy to see that $\Mat_{n}(\Vect)$ is a braided fusion category if and only if $n=1$. Also, it will not be a fusion categoru, but a multifusion category.
+\end{note}
+
+\begin{definition}
+    Anyon chain is a multifusion spin chain in $\Mat_{n}(\Vect)$.
+\end{definition}
+\begin{question}
+    It is natural to understand the categorical symmetries on anyon chains. Next, we will try to understand the categorical symmetries on anyon chains. We actually need categorical symmetries because everything here is just an action on the tensor product lattice.
+\end{question}
+
+\begin{construction}
+    Given a fusion category $\mathcal{C}$, we can define the coefficients $N^{c}_{a \otimes b}=dim_{\mathbb{C}} \Hom(a \otimes b \to c)$ or in other words, it is the multiplicity of c in $a \otimes b$. Hence, we can write $a \otimes b$ as $\oplus_{c \in \operatorname{Irr}(\mathcal{C})} N^{c}_{a,b} c $. Therefore, we can actually view any $a \in \mathcal{C}$ as a $n \times n$ matrix whose $(ij)^{th}$ entry is given by the number $N^{\alpha_{j}}_{\alpha \otimes \alpha_{i}}$. 
+
+    With this construction, it is easy to see that $\mathcal{C}$ acts on $\Mat_{n}(\Vect)$ by the matrix multiplication.
+\end{construction}
+
+\begin{note}
+    If $|\operatorname{Irr}(\mathcal{C})|=n$, then $\mathcal{C}$ acts on $\Mat_{n}(\Vect)$. 
+\end{note}
+
+Assuming $|G|=n$, then $\Vect(G)$ acts on $\Mat_{n}(\Vec)$ by the matrix multiplication but this is how centralized by itself. On the other side, we get that $\End_{\mathcal{C}}(\Mat_{n}(\Vect)=\mathcal{C}$.
+
+\subsection{$\operatorname{Fib}$ example}
+Recall that $\operatorname{Fib}$ is a fusion category with two simple objects $1,a$ in which the fusion rules are given by $a \otimes a=1 + a$. Then, $\operatorname{Fib}$ can be realized as symmetry of an anyon chain in $\operatorname{Mat}_{2}(\operatorname{Vec})$ which acts by the matrix 
+\begin{center}
+    \begin{pmatrix}
+0 & 1 \\
+1 & 1
+\end{pmatrix}
+\end{center}. [These are my notes and I am totally fine to see some corrections for my notes.]
+%%%%%%%%%%%%%%%%%%%%%%%
+\input{lecture4-4}
+
+\chapter{Day 5}
+
+\input{lecture5-1}
+
+\input{lecture5-2}
+
+\input{lecture5-3}
 
 \printbibliography
 

@@ -1,0 +1,181 @@
+\section{Realizability (Adrien DeLazzer Meunier)}
+The main reference for this talk is~\cite{CorOp25}.
+\begin{definition}
+	Let $A$ be a quasi-local algebra over $\mathbb{Z}$. A local subalgebra
+	$B\subseteq A$ is a \textbf{physical boundary subalgebra} if $\DHR(B)$ 
+    is fusion and there exists
+    a canonical braided tensor functor (c.f.~\cite{CorOp25}, 3.3)
+    $\DHR(B)\to \mathcal{Z}(\beta_-
+	(\DHR(B)_A))$ which is an equivalence.
+\end{definition}
+\noindent
+In this case, the physical system $\mathcal{A}$ gives a TQFT in one dimension
+higher between $B=B_{\mathrm{phys}}$ and the topological boundary $B_{\mathrm{top}}$
+as in the SymTFT sandwich picture, with the bulk TQFT given by
+$\mathcal{Z}(\beta_-(\DHR(B)_A))=\DHR(B)$. We say that $\mathcal{C}:=
+\beta_-(\DHR(B)_A)$ is \textbf{realized as symmetries} for $A$.
+\\ \\
+It is thus natural to ask which fusion categories $\mathcal{C}$ can be
+realized in the way we just described.
+\subsection{Inclusions of quasi-local algebras from dominant tensor functors}
+\begin{lemma}
+	\label{talk4-4:lemma1}
+	Let $\mathcal{C}$ be a unitary fusion category, and
+	$\mathcal{D}$ an indecomposable multifusion category, with
+	a dominant tensor functor $F:\mathcal{C}\to\mathcal{D}$.
+	Then, if $X\in\mathcal{C}$ is a strong tensor generator, $F$ induces
+	a local inclusion $A=\mathcal{A}(\mathcal{C},X)\hookrightarrow
+	\mathcal{A}(\mathcal{D},
+	F(X))=B$.
+\end{lemma}
+\begin{proof}
+	Denote the natural isomorphism affording the monoidal
+	structure of $F$ by $c_{X^{\otimes |I|}}:F(X^{|\otimes |I|})
+	\to F(X)^{\otimes |I|}$.
+	\\\\
+	For all intervals $I\subset Z$, the induced map
+	$\varphi_I:\End_\mathcal{C}(X^{\otimes|I|})\to
+	\End_{\mathcal{D}}(F(X)^{\otimes|I|})$ is obtained by
+	$\varphi_I(f)= c^{-1}_{X^{\otimes|I|}}\circ F(f)\circ
+	c_{X^{\otimes |I|}}$. As the actual quasi-local algebra
+	is a colimit over all these $A_I$, to induce an inclusion
+	of QLAs, we must ensure the below diagram commutes
+	for all intervals $I\subseteq J$:
+	\[\begin{tikzcd}[ampersand replacement=\&,cramped]
+	{A_I} \&\& {A_J} \\
+	\& B
+	\arrow[hook, from=1-1, to=1-3]
+	\arrow["{\varphi_I}", from=1-1, to=2-2]
+	\arrow["{\varphi_J}"', from=1-3, to=2-2]
+\end{tikzcd}\]
+In the case where $I=[a,b]$ and $J=[a,b+1]$, the inclusion
+$A_I\hookrightarrow A_J$ is given by $f\mapsto f\otimes \id_X$, and
+we have that
+\[\varphi_J(f\otimes \id_X)=c_{X^{\otimes(|I|+1)}}\circ F(f\circ
+\id_X) \circ c_{X^{\otimes(|I|+1)}}=\varphi_I(f)\otimes \id_{F(X)}\]
+by the properties of monoidal functor coherence maps, and so
+the diagram indeed commutes. The induced map $\varphi:A\to B$ is
+$*-\Hom$ and also injective by the fact that tensor functors from
+fusion categories to multifusion categories are faithful.
+\end{proof}
+This inclusion $A\hookrightarrow B$ of QLAs also satisfies weak relative
+Haag duality, and admits a local conditional
+expectation.
+\subsection{Spatial realization (or anyon chains)}
+We can use the previous result to find quasi-local subalgebras using categorical
+symmetries.
+\begin{fact}
+If $\mathcal{C}$ is a unitary fusion category, and $\mathcal{M}$ is
+an irreducible right $\mathcal{C}$-module category, then
+$\End_{\mathcal{C}}(\mathcal{M})=:\mathcal{D}$ itself is a fusion category.
+\end{fact}
+\noindent Hence, the forgetful functor $
+\mathrm{forget}:\End_{\mathcal{C}}(\mathcal{M})\to
+\End^\dagger(\mathcal{M})$ is a unitary tensor functor which is dominant. We
+can thus use Lemma~\ref{talk4-4:lemma1} to give an inclusion of fusion spin chains
+\[\mathcal{A}(\mathcal{D},X)\hookrightarrow \mathcal{A}
+(\Mat_n(\mathrm{Hilb}_{\mathrm{f.d.}}), \mathrm{forget}(X))\]
+such that $\mathcal{A}
+(\Mat_n(\mathrm{Hilb}_{\mathrm{f.d.}}), \mathrm{forget}(X))$ is
+a Lagrangian algebra in $\DHR(\mathcal{A}(\mathcal{D},X))$.
+Thus, $\DHR(\mathcal{A}(\mathcal{D},X))\simeq \mathcal{Z}(\mathcal{D})$
+and thus $\mathcal{A}(\mathcal{D},X)$ satisfies this property of being
+a physical boundary subalgebra.
+\\ \\
+Here, $\mathcal{C}$ is the symmetry category
+($\Vect(G)$ in the group symmetry example), and $\mathcal{D}=
+\End_{\mathcal{C}}(\Mat_n(\mathrm{Hilb}(\mathrm{f.d.}))$ is Morita
+equivalent to it (and hence $\mathcal{Z}(\mathcal{C})\simeq
+\mathcal{Z}(\mathcal{D})$. $\mathcal{D}$ in turn plays the role of
+$\Rep(G)$.
+\subsection{Necessary and sufficient conditions for realizability on a
+tensor product lattice}
+Let $A:=\otimes_{\mathbb{Z}}M_d(\mathbb{C})$ be the algebra of operators
+on the tensor product lattice with each site being of dimension $d$.
+\begin{proposition}[\cite{CorOp25}, 4.1]
+	\label{talk4-4:prop1}
+	If $\mathcal{C}$ is realized as symmetries for $A$, then $\mathcal{C}$
+	is \textbf{integral}, i.e. the quantum dimension
+	$d_X$ for every $X\in\mathcal{C}$ is an integer.
+\end{proposition}
+\begin{proof}
+Take the chain of functors
+\[\mathcal{C}=\beta_-(\DHR(B)_A)\subseteq _A\DHR(B)_A\subseteq
+_A\Bim^{\dagger}_A\xrightarrow{\mathrm{forget}}\Bim^\dagger(A).\]
+All of these functors are monoidal, and so we have a monoidal functor
+$F:\mathcal{C}\to\Bim^\dagger(A)$ given by their composition.
+\\\\ Take
+$\Mod^{\mathrm{f.g.p}}(A)$ to be the additive category of finitely-generated
+projective modules over $A$. There is an action
+$\Bim^\dagger(A)\curvearrowright \Mod^{\mathrm{f.g.p}}(A)$ given by tensoring
+with a bimodule on the left, and thus in turn an action 
+$\mathcal{C} \curvearrowright \Mod^{\mathrm{f.g.p}}(A)$ via pre-composing with
+$F$.
+\\ \\
+Let $K_0(\mathcal{C})$ be the Grothendieck ring of $\mathcal{C}$, that is,
+the free ring generated by equivalence classes $[X]$ of objects in
+$\mathcal{C}$, subject to the relations $[X\otimes Y]=[X][Y]$ and
+$[X\oplus Y]=[X]+[Y]$. The categorical action descends to a module action
+$K_0(\mathcal{C})\curvearrowright K_0(\Mod^{\mathrm{f.g.p.}}(A))$ (where
+the Grothenieck \textbf{group} of the module category is simply an additive
+group, as the category is not monoidal). 
+\\ \\
+From now on, denote
+$K_0(A):= K_0(\Mod^{\mathrm{f.g.p.}}(A))$. \textbf{Some facts}:
+\begin{itemize}
+	\item \cite{CHPJP22}: In this setting, there exists a positive unital
+		map of abelian groups (a.k.a., a state) $\psi:K_0(A)\to \mathbb{R}$
+		such that for all $X\in \mathcal{C}$, the map
+		satisfies $\psi(-\circ [X])
+		=d_X\psi(-)$.
+	\item \cite{RLL}: When $A=\otimes_{\mathbb{Z}}M_d(\mathbb{C})$,
+		tere exists a unique normalized state
+		$\psi:K_0(A)\to \mathbb{R}$, and this state factors
+		$K_0(A)\simeq \mathbb{Z}[1/d]\hookrightarrow\mathbb{R}$.
+\end{itemize}
+Thus, for all $X\in\mathcal{C}$, $d_X\mathbb{Z}[1/d]\subseteq\mathbb{Z}[1/d]$,
+and for all $a\in\mathbb{Z}$, there exists some $b\in \mathbb{Z}$ such that
+$d_X\frac{a}{d^n}=\frac{b}{d^m}$, which implies $d_X\in\mathbb{Q}$.
+\\ \\
+\textbf{Another fact}: The quantum dimension $d_X$ equals $\mathrm{FPdim}(X)$,
+and this value is always an algebraic integer. However, the only rational
+algebraic integers are in $\mathbb{Z}$, and so $d_X\in\mathbb{Z}$ for all
+$X\in\mathcal{C}$, and $\mathcal{C}$ is integral.
+\end{proof}
+\begin{theorem}[\cite{CorOp25}, 4.2]
+\label{talk4-4:thm1}
+	Let $\mathcal{C}$ be an integral unitary fusion category, and define
+\[\dim(\mathcal{C}):=\sum_{X\in\mathrm{Irr}(\mathcal{C})}d_X^2=:d.\]
+Then, $\mathcal{C}$ is realizable as symmetries on the quasi-local algebra
+$A=\otimes_{\mathbb{Z}}M_d(\mathbb{C})$.
+\end{theorem}
+\begin{proof}
+	Given a module category of $\mathcal{C}$, we obtain an anyon chain, so
+	take $\mathcal{C}$ to be a left $\mathcal{C}$-module over itself, and
+	choose $R=\bigoplus_{X\in\mathrm{Irr}(\mathcal{C})}X^{\oplus d_X}\in
+	\mathcal{C}$. Then, we have functors
+	\[\mathcal{C}\simeq \End_{\mathcal{C}}{\mathcal{C}}
+	\hookrightarrow \End^\dagger(\mathcal{C})\simeq
+\Mat_n(\mathrm{Hilb_{f.d.}}),\]
+where objects in $\Mat_n(\mathrm{Hilb_{f.d.}})$ are matrices of Hilbert spaces
+$\{H_{ij}\}_{i,j\in\mathrm{Irr}(\mathcal{C})}$ where rows and columns are
+indexed by irreducible elements of $\mathcal{C}$.
+\\ \\
+By construction, $[R]\in K_0(\mathcal{C})$ is the \textbf{regular element} of
+the Grothendieck ring, in that it satisfies the property that
+for all $[X]\in K_0(\mathcal{C})$, $[R][X]=[R\otimes X]=d_X[R]$.
+\\ \\
+Thus, in the anyon chain action, $R$ is mapped to a matrix $H$ with
+$H_{ij}=\mathcal{C}(i,R\otimes j)$, and thus
+$\dim H_{ij}=d_id_j$. So, we can write $H_{ij}\simeq \mathbb{C}^{\oplus d_i}
+\otimes \mathbb{C}^{\oplus d_j}$ as an element of $\mathrm{Hilb_{f.d.}}$.
+There exists a bounded spread isomorphism
+$\mathcal{A}(\Mat_n(\mathrm{Hilb_{f.d.}}),H) \to
+\mathcal{A}(\mathrm{Hilb_{f.d.}},U)$, where
+$U=\bigoplus_{i\in\mathrm{Irr}(\mathcal{C})} \mathbb{C}^{\oplus d_i}
+\otimes \mathbb{C}^{\oplus d_i}$. This latter multifusion spin chain 
+is a tensor product
+quasi-local algebra, and $\dim (U)\simeq \sum_{i\in\mathrm{Irr}(\mathcal{C})}
+d_i^2=\dim(\mathcal{C})$.
+\end{proof}
+\noindent We thus have a converse to Proposition~\ref{talk4-4:prop1}.

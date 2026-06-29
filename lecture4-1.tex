@@ -1,0 +1,215 @@
+\section{DHR of fusion spin chains(Cory Eckert)}
+The main reference for this talk is \cite{CHPJP22}. 
+
+\begin{plan*}
+    This is the plan of this talk:
+    \begin{enumerate}
+        \item Define Drinfeld Center $\mathcal{Z}(\mathcal{C})$ for a unitary fusion category $\mathcal{C}$.
+        \item Produce a functor $\mathcal{Z}(\mathcal{C}) \to DHR(A)$
+        \item Show that this map is an equivalence.
+    \end{enumerate}
+    \end{plan*}
+    \subsection{Drinfeld center}
+    \begin{definition}
+        Let $\mathcal{C}$ be unitary fusion category. The Drinfeld center $\mathcal{Z}(\mathcal{C})$ consists of pairs $(Z,r)$ where $X$ is an object of $\mathcal{C}$ and $r_{-}: - \otimes Z \to Z \otimes -$ is a family of natural isomorphisms satisfying the following commutative diagram for any $X,Y \in \mathcal{C}$
+        \begin{center}
+            \[\begin{tikzcd}
+	& {X \otimes (M \otimes Y)} && {(X \otimes M) \otimes Y} & \\
+	{X \otimes (Y \otimes M)} &&&& {(M \otimes X) \otimes Y} \\
+	& {(X \otimes Y) \otimes M} && {M \otimes (X \otimes Y)}
+	\arrow["{a^{-1}_{X,M,Y}}", from=1-2, to=1-4]
+	\arrow["{r_{X} \otimes id_{Y} }", from=1-4, to=2-5]
+	\arrow["{id_{X} \otimes r_{Y}}", from=2-1, to=1-2]
+	\arrow[from=2-1, to=3-2]
+	\arrow["{r_{X \otimes Y}}"', from=3-2, to=3-4]
+	\arrow["{a^{-1}_{M,X,Y}}"', from=3-4, to=2-5]
+\end{tikzcd}\]
+        \end{center}.
+        A morphism between $f:(Z,r_{-}) \to (W,r^{'}_{-})$ is a morphism $f:Z \to W$ satisfying the following commutative diagram: For any $X \in \mathcal{C}$,
+        \begin{center}
+            \[\begin{tikzcd}
+	{X \otimes Z} && {Z \otimes X} \\
+	\\
+	{X \otimes W} && {W \otimes X}
+	\arrow["{c_{X}}"', from=1-1, to=1-3]
+	\arrow["{id_{X} \otimes f}", from=1-1, to=3-1]
+	\arrow["{f \otimes id_{X}}"', from=1-3, to=3-3]
+	\arrow["{c^{'}_{X}}", from=3-1, to=3-3]
+\end{tikzcd}\].
+        \end{center}
+    \end{definition}
+    \begin{note}
+        In this defnition, half-braidings are unitary morphisms. Naturality of this functor can be given in the following diagrams:
+        For $f: C \to C^{'}$ and $(Z,r_{-}) \in \mathcal{Z}(\mathcal{C})$, we have 
+        \begin{center}
+            \[\begin{tikzcd}
+	{C \otimes Z} && {C^{'} \otimes Z} \\
+	\\
+	{Z \otimes C} && {Z \otimes C^{'}}
+	\arrow["{f \otimes id_{Z}}"', from=1-1, to=1-3]
+	\arrow["{r_{C}}", from=1-1, to=3-1]
+	\arrow["{r_{Z^{'}}}"', from=1-3, to=3-3]
+	\arrow["{id_{Z} \otimes f}", from=3-1, to=3-3]
+\end{tikzcd}\].
+        \end{center}
+    \end{note}
+    \begin{fact}
+        If $\mathcal{C}$ is a fusion category, then $\mathcal{Z}(\mathcal{C})$ is a fusion category in which tensor product is defined as follows:
+        For $(Z,e_{-})$ and $(W,e^{'}_{-})$, we define $(Z,e_{-}) \otimes (W,e^{'}_{-})=(Z \otimes W,f_{-})$ and for $X \in \mathcal{C}$, $f_{X}$ is defined with respect to the following commutative diagram:
+        \[\begin{tikzcd}
+	{X \otimes (Z \otimes W)} && {(X \otimes Z) \otimes W} \\
+	\\
+	{(Z \otimes W) \otimes X} && {(Z \otimes X) \otimes W} \\
+	\\
+	{Z \otimes (W \otimes X)} && {Z \otimes (X \otimes W)}
+	\arrow["{a^{-1}_{X,Z,W}}"', from=1-1, to=1-3]
+	\arrow["{f_{X}}", from=1-1, to=3-1]
+	\arrow["{e_{X} \otimes id_{W}}"', from=1-3, to=3-3]
+	\arrow["{a_{Z,X,W}}"', from=3-3, to=5-3]
+	\arrow["{a_{Z,W,X}^{-1}}"', from=5-1, to=3-1]
+	\arrow["{id_{Z} \otimes e^{'}_{X}}"', from=5-3, to=5-1]
+\end{tikzcd}\]. Moreover, $\mathcal{Z}(\mathcal{C})$ is a braided fusion category.
+    \end{fact}
+    \subsection{Functor  $\mathcal{Z}(\mathcal{D}) \to \operatorname{DHR}(\mathcal{A})$ }
+    Our aim is to construct a functor from $\mathcal{Z}(\mathcal{D}) $ to $\operatorname{DHR}(\mathcal{A})$.
+
+    Fix $z=(z,e_{-}) \in \mathcal{Z}(\mathcal{D})$, we want to follow it to a $\operatorname{DHR}$-bimodule which we will denote by $\mathcal{Y}^{z}$. We construct it as follows:
+    \begin{construction}
+        First stage is to pick a distinguished site v and replace the on-site space there with 
+        \begin{equation}
+            \mathcal{D}_{v}= \oplus_{a,b,c,d \in \mathcal{D}} \mathcal{D}(a \otimes b \to \operatorname{For}(z) \otimes c \otimes d)
+        \end{equation} which is a Hilbert space.
+        Pictorially, it looks like the following: 
+        
+        
+        \begin{tikzcd}
+	z & c & \\
+	a & \bullet & d \\
+	& b
+	\arrow[from=1-1, to=2-2]
+	\arrow[from=1-2, to=3-2]
+	\arrow[from=2-1, to=2-3]
+\end{tikzcd}. In this case, z is like the charge. In the stage n, what we do is to package $X= \oplus_{c \in \operatorname{Irr(\mathcal{D})}} c$ and there is a skein/Yoneda identification to get a formula for the $n^{th}$-step as follows:
+\begin{equation}
+    \mathcal{Y}_{n}^{z}= \mathcal{D}(X^{|I|=n} \to X^{n} \otimes \operatorname{For}(z))
+\end{equation} where n is the number of sites that is in the boundary of $\Lambda_{n} \cap \mathcal{K}$.
+
+
+For example, $Y^{z}_{1} \cong \mathcal{D}(X^{3} \to X^{3} \otimes \operatorname{For}(z))$.
+
+More generally, it looks like as follows:
+
+\begin{tikzpicture}[scale=1.1]
+
+
+\draw (-2,-1.2) rectangle (2,1.2);
+\node at (0,0) {$\xi_{\eta}$};
+
+
+\draw (-1.3,1.2) -- (-1.3,2.2);
+\draw (-0.5,1.2) -- (-0.5,2.2);
+\draw (0.3,1.2) -- (0.3,2.2);
+
+\draw (-1.3,-1.2) -- (-1.3,-2.2);
+\draw (-0.5,-1.2) -- (-0.5,-2.2);
+\draw (0.3,-1.2) -- (0.3,-2.2);
+
+
+\draw (1.5,1.2) -- (1.5,2.2);
+\draw (1.5,-1.2) -- (1.5,-2.2);
+
+
+\node at (-1.3,2.55) {$X$};
+\node at (-0.5,2.55) {$X$};
+\node at (0.3,2.55) {$X$};
+\node at (1.5,2.55) {$X$};
+
+
+\node at (-1.3,-2.55) {$X$};
+\node at (-0.5,-2.55) {$X$};
+\node at (0.3,-2.55) {$X$};
+\node at (1.5,-2.55) {$X$};
+
+
+\node at (0.85,1.75) {$\cdots$};
+\node at (0.85,-1.75) {$\cdots$};
+
+
+\draw (2,0) -- (2.7,0);
+\node[right] at (2.7,0) {$F(z)$};
+
+\end{tikzpicture}
+
+
+For $a,b \in A_{I}=\operatorname{End}_{\mathcal{D}}(X^{n})$ and $\zeta \in \mathcal{Y}^{Z}_{n}$, we have two actions of $A_{I}$ which look like as follows: 
+\begin{equation}
+     a \triangleright \zeta \triangleleft b := a \circ (\zeta \otimes \operatorname{For}(z))  \circ b
+\end{equation}
+
+Pictorially, it can be viewed as follows: 
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+
+% Boxes
+\draw (-1.4,-2.0) rectangle (1.4,-1.0);
+\node at (0,-1.5) {$b$};
+
+\draw (-1.2,0.0) rectangle (1.2,1.0);
+\node at (0,0.5) {$\zeta$};
+
+\draw (-1.0,2.0) rectangle (1.0,2.8);
+\node at (0,2.4) {$a$};
+
+% Vertical strands (broken so they avoid boxes)
+\foreach \x in {-0.8,0,0.8} {
+
+    % bottom segment
+    \draw (\x,-3.0) -- (\x,-2.0);
+
+    % between b and c
+    \draw (\x,-1.0) -- (\x,0.0);
+
+    % between c and a
+    \draw (\x,1.0) -- (\x,2.0);
+
+    % top segment
+    \draw (\x,2.8) -- (\x,3.2);
+}
+
+% Dots between boxes
+\node at (0,-0.5) {$\cdots$};
+\node at (0,1.5) {$\cdots$};
+
+% Arrow and label
+\draw[->] (1.2,0.5) -- (2.3,0.5);
+\node[right] at (2.3,0.5) {$F(z)$};
+
+\end{tikzpicture}
+\end{center}
+
+
+    \end{construction}
+
+    In case, I is not large enough, enlarge I to $I \subset J$ by adding, say k sites to either side to give an inclusion 
+    \begin{equation}
+        \mathcal{Y}^{z}_{n} \hookrightarrow  \mathcal{Y}^{z}_{n+2k}
+    \end{equation} and also adding $X$-strips if compatible with $A_{I} \hookrightarrow A_{J}$. As a conclusion, $ \mathcal{Y}^{z}=\varinjlim_{n}  \mathcal{Y}^{z}_{n}$ is a $A-A$-bimodule.
+
+    Actual functor is $(Z,e_{-}) \to  \mathcal{Y}^{z}$ and on morphisms $f: Z \to Z^{'}$ in $\mathcal{Z}(\mathcal{D})$ to $ \mathcal{Y}^{z} \to  \mathcal{Y}^{z}$.
+
+
+    \subsection{Why is it a $\operatorname{DHR}$ module?}
+    Firstly, each stage is a finite $A-A$-bimodule. This is immediate from the action we defined on each $\mathcal{Y}^{Z}_{n}$ on $A_{I}$ and then extend the action of $A_{I}$ to $A$ in an obvious way.
+
+    Moreover, connecting maps are compatible, i.e if $\iota$ is a connecting map and $a \in A_{I} \subset A_{J}$, then $\forall \zeta \in \mathcal{Y}^{Z}_{n}$, we have that $\iota(a \triangleright \zeta \triangleleft b)=a \triangleright \iota(\zeta) \triangleleft b$.
+
+   Also, $\mathcal{Y}^{Z}$ is a right Hilbert $A$-module so it carries an $A$-valued inner product $\langle.,. \rangle$ and a left action. 
+
+   Next step is to produce a projective basis $\{ \beta_{i} \}$ such that 
+   \begin{equation}
+       \sum_{i} \beta_{i} \langle \beta_{i}, \zeta \rangle = \zeta   \forall \zeta \in \mathcal{Y}^{Z}_{n}.
+   \end{equation}
+   For this, let $\Delta \subset I^{c}$ then for all $a \in A_{\Delta}$, we want to prove that $a \beta=\beta a$ $\forall \beta \in I$. To do this, use braiding on $\mathcal{D}$ to move $a$ down and take a basis, localize your site, then indeed we have $a \zeta=\zeta a$.
+
+   The fact that $ (Z,e_{-}) \to \mathcal{Y}^{Z}_{n}$ is an equivalance is incomplete. 

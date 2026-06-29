@@ -1,0 +1,211 @@
+
+\section{Local topological order and boundary algebras(Shauly Ragimov)}
+Intiutive picture of the local topological order and boundary algebras.
+
+Fix a half space and there will be set of holes(if we can on the things near the boundary). In this setup, everything is defined locally. Pictorially it looks like as follows:
+\begin{center}
+    
+\usetikzlibrary{arrows.meta,bending}
+
+
+
+\begin{tikzpicture}[scale=1.2]
+
+% Infinite system
+\draw[thick] (0,0) rectangle (6,4);
+
+% Support region
+\draw[thick]
+    (0,0) --
+    (0,1.2) --
+    (2.8,1.2) --
+    (2.8,0);
+
+% Bulk operator
+\draw[thick]
+    (3.0,2.0) --
+    (3.4,3.0) --
+    (3.8,2.0) -- cycle;
+
+
+\draw[thick]
+    (0.9,0.4) --
+    (1.05,0.9) --
+    (1.2,0.4);
+
+
+\draw[thick] (0.8,-0.12) -- (1.8,-0.12);
+
+\draw[thick] (0.8,-0.05) -- (0.8,-0.20);
+\draw[thick] (1.8,-0.05) -- (1.8,-0.20);
+
+\node at (1.3,-0.45) {$I$};
+
+
+\node[right] at (6.0,3.7) {infinite system};
+
+\draw[-{Latex[length=2.5mm]}]
+    (5.6,3.5) to[out=200,in=20]
+    (4.0,2.6);
+
+
+\node[left] at (-0.2,1.0) {support};
+\node[left] at (-0.2,0.7) {of operator};
+
+\draw[-{Latex[length=2.5mm]}]
+    (-0.2,0.8)
+    to[out=0,in=180]
+    (1.0,0.65);
+
+
+\node[right] at (2.9,-0.55) {act near};
+\node[right] at (3.2,-0.9) {boundary};
+
+\draw[-{Latex[length=2.5mm]}]
+    (2.8,-0.55)
+    to[out=180,in=-60]
+    (1.8,-0.02);
+
+\end{tikzpicture}
+\end{center}
+For any operator on $\Omega$, view them as operators on $\Delta$ as follows:
+\begin{equation}
+    X \to p_{1} X \otimes 1_{\Delta / \Omega} \cdot p_{\Delta}
+\end{equation}
+ \begin{plan*}
+     Here is the plan of this talk.
+     \begin{enumerate}
+         \item Recall the setup
+         \item LTO axioms that make this well-defined
+         \item Construction
+         \item Some examples(missing on my notes!)
+     \end{enumerate}
+ \end{plan*}
+ \subsection{Setup}
+We have a lattice on $L=\mathbb{Z}^{2}$. We are going to define net of algebras on $L$ as follows:
+\begin{definition}
+    Let $\mathcal{L}=\mathbb{Z}^{2}$ be a discrete set. A net of algebras is a mapping which assings a unital $\mathbb{C}^{*}$-subalgebra $A_{\Delta}$ for any finite subset $\Delta \subset \mathcal{L}$ such that this assignment satisfies the following conditions:
+    \begin{enumerate}
+        \item If $ \Omega \subset \Delta$,then $A_{\Omega} \subset A_{\Delta}$.
+        \item If $\Omega \cap \Delta = \emptyset$, then $[A_{\Omega},A_{\Delta}]=0$, i.e these algebras commute.
+        \item $\cup_{\Omega \subset \mathcal{L}} A_{\Omega}$ is dense in $A$.
+    \end{enumerate}
+\end{definition}
+Canonical example is spin systems.
+
+Nex, we are going to define net of projections.
+\begin{definition}
+    Let $A_{-}$ be a net of algebras on $\mathcal{L}$. A net of projections $p_{-}$ on a net of algebras $A$ is an assignment of projection for every bounded rectangle $\Delta$ which satisfies the following condition:
+    \begin{enumerate}
+        \item If $\Delta \subset \Omega$, then $p_{\Omega} \leq p_{\Delta}$
+        Here $p_{\Omega} \leq p_{\Delta}$ means that $\operatorname{Range}(p_{\Omega}) \subset \operatorname{Range}(p_{\Delta})$
+    \end{enumerate}
+\end{definition}
+In this definiton, $p_{\Delta}$ could be representations as well.
+
+Here are some examples of net of projections.
+\begin{example}
+    \begin{enumerate}
+        \item Let $\mathcal{L}=\mathbb{Z}$ and $A_{\{1,2,...,n \}}=\otimes_{i=1}^{n} M_{2}(\mathbb{C})$. Then just take $p_{\{1,2,...,n \}}=1_{\otimes_{i=1}^{n} M_{2}(\mathbb{C})}$. Clearly, it is a net of projections.
+        \item Continue with the same setup but this time define the net of projection as follows 
+        \begin{equation}
+            p_{(1,2,...,n)}=  | 0....0 \rangle \langle 0....0 |
+        \end{equation} , i.e just take it to be the matrix in which the only non-zero entry is $(1,1)^{th}$ entry. This also becomes a net of projections.
+    \end{enumerate}
+\end{example}
+
+Next we are going to define the surrounds and boundary algebras.
+\begin{definition}
+    Let $\Delta,\Omega \subset \mathcal{L}$. We say that $\Delta$ surrounds $\Omega$ if $\Omega \subset \Delta$ and the interior is $d-1$ dimensional rectangle and $\forall v \in \Delta / \Omega$ is contained in cube inside $\Delta / \Omega$. 
+\end{definition}
+Pictorially, there could be two cases:
+
+    
+
+\centering
+
+
+\begin{tikzpicture}[scale=0.9]
+
+
+\foreach \x in {-3,-2,...,3}
+  \foreach \y in {-3,-2,...,3}
+    \fill (\x,\y) circle (1.2pt);
+
+
+\draw[line width=0.8pt] (-2,-2) rectangle (2,2);
+
+
+\draw[line width=0.8pt] (-0.9,-0.4) rectangle (1.2,0.4);
+
+
+\node at (-0.4,0.9) {$\Delta$};
+\node at (0.15,0) {$\Lambda$};
+
+\end{tikzpicture}
+\qquad\qquad
+%-------------------------------------------------
+
+%-------------------------------------------------
+\begin{tikzpicture}[scale=0.9]
+
+
+\foreach \x in {-3,-2,...,3}
+  \foreach \y in {-3,-2,...,3}
+    \fill (\x,\y) circle (1.2pt);
+
+
+
+
+
+\draw[line width=0.8pt] (-1.3,-1.3) rectangle (1.3,1.3);
+
+
+\draw[line width=0.8pt] (-0.4,-0.4) rectangle (0.9,0.9);
+
+
+\node at (-1.0,0.9) {$\Delta$};
+\node at (0.2,0.1) {$\Lambda$};
+
+\end{tikzpicture}
+
+\vspace{0.8cm}
+
+
+
+
+Next, we are going to define boundary error operators.
+\begin{definition}
+Assume that $\Delta$ surrounds $\Omega$. We define a unital $*$-algebra of boundary error operators by 
+\begin{equation}
+    \mathfrak{B}(\Lambda \Subset_s \Delta)
+:=
+\left\{ xp_{\Delta}|
+x \in p_\Omega \mathcal{A}(\Omega) p_\Omega \; \middle| \;
+x p_{\Delta'} = p_{\Delta'} x \;\text{whenever}\;
+\Omega \Subset_s \Delta' \;\text{with}\;
+\partial \Lambda \cap \partial \Delta'
+=
+\partial \Lambda \cap \partial \Delta
+\right\}.
+\end{equation}
+    
+\end{definition}
+
+\subsection{Local Topological Order}
+We start by stating LTO axioms.
+\begin{definition}
+    Let $(A,P)$ be a net of algebras and net of projections. Let $s,t >0$ be fixed. Assume that $\Lambda$ contains a cube. LTO axioms are stated as follows:
+    \begin{enumerate}
+        \item[(LTO 1)] If $\Lambda \ll_s \Delta$, then $p_{\Delta}A_{\Lambda}p_{\Delta}=\mathbb{C} p_{\Delta}$.
+        \item[(LTO 2)] $\Lambda \Subset_s \Delta$, then $\mathfrak{B}(\Lambda \Subset_s \Delta)=p_{\Delta} A_{\Lambda} p_{\Delta}$.
+        \item[(LTO 3)] If $\Lambda_{1} \subset \Lambda_{2} \Subset_{s} \Delta$ with $\partial(\Lambda_{2} \cap \Delta)=\partial(\Lambda_{1} \cap \Delta)$, then 
+        $\mathfrak{B}(\Lambda_{1} \Subset_s \Delta)=\mathfrak{B}(\Lambda_{2} \Subset_s \Delta)$.
+        \item[(LTO 4)] Whenever $\Lambda \Subset_s \Delta_1 \subset \Delta_2$ with $\partial \Lambda \cap \partial \Delta_1 = \partial \Lambda \cap \partial \Delta_2$, the map $x \mapsto x p_{\Delta_2}$ is injective.
+    \end{enumerate}
+\end{definition}
+
+Assume that $\mathcal{L}=\mathbb{Z}^{d}$ and a choose a half space K and $I \subset K$.Also, assume that $(A,P)$ be a system satisfying LTO axioms. Choose $\Lambda$ which is 1-cube and $\Lambda \Subset_{s} \Delta$ such that $\partial(\Lambda \cap \Delta)=I$. Define $\mathfrak{B}=\mathfrak{B}(\Lambda \Subset_{s} \Delta)$.
+
+So LTO axioms say that this boundary algebra is independent of the choice $\Lambda$ and $\Delta$. (I couldn't able to take notes for the last example).
+

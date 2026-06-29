@@ -1,0 +1,231 @@
+%speaker: Alex Karapetyan
+%notetaker: Maxine Calle
+
+\newcommand{\cat}[1]{\mathscr{#1}}
+
+\section{Induction (Alex Karapetyan)}
+
+Our goal is to try to do something with symmetric states, following the previous talk. We will try to give some hand-wavy physics motivation throughout, and then tie it back to the formalism that we have been developing. The main reference is \cite{CorOp25}. 
+
+%(Alex said some long physics-y words here...help! something about a ferromagnetic Heisenberg)\todo{help!}
+As motivation, we will use the original physics argument for the LSM theorem in the context of the spin 1/2 antiferromagnetic Heisenberg chain. The setting is a lattice with $N$ sites (we will take $N$ even), with a spin at each site, which we will make \textit{periodic}. That is, the spins live on a circle, and the algebra of operators on each site is $M_2(\mathbb C)$. The Hamiltonian is $H = \sum_{j=1}^N \vec{\sigma}_j\cdot \vec{\sigma}_{j+1}$ where $\vec{\sigma}_j = (\sigma_j^x, \sigma_j^y, \sigma_j^z)$ are the Pauli matrices — the standard representation of $\mathfrak{sl}_2$ on 2 by 2 matrices.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        dot/.style={black},
+        reg/.style={red!70!black, line width=1.4pt},
+        nbhd/.style={blue!60!black, line width=1.4pt, densely dashed},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        % dots
+        \begin{scope}
+            \foreach \x in {0,...,4}\foreach \y in {0,1}
+                {
+                \fill[dot] ({1.55*cos(72*\x+36*\y)},{0.55*sin(72*\x+36*\y)}) circle (1.3pt);
+  \draw[->] ({1.55*cos(72*\x+36)},{0.55*sin(72*\x+36)}) -- ++(0,{0.3});
+  \draw[->] ({1.55*cos(72*\x)},{0.55*sin(72*\x)})   -- ++(0,{-0.3});
+                }
+    
+        
+            \node[diagram label, anchor=north] at (4.7,0.7) {\(N\) sites};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Spin 1/2 antiferromagnetic Heisenberg chain on a periodic lattice. Low-energy configurations favor alternating nearest-neighbor spins.}
+\end{figure}\todo{help!}
+
+This model has a \textit{unique} ground state $\varphi_0$. For any $\theta$ there is an operator
+\[
+U_{\theta} := e^{-i\theta}\sum_{j=1}^N \sigma_j^z
+\]
+which rotates by angle $\theta$ about the vertical axis. The Hamiltonian is rotation-invariant, so $[H,U_\theta] = 0$. In particular, by uniqueness of the ground state, $U_{\theta}\varphi_0 = \varphi_0$ for all $\theta$. The content of the LSM theorem is that $\varphi_0$ is not topological, but rather it is gapless. 
+
+We can write down a different operator $U_T$, which looks like a perturbation of $U_{\theta}$,\[
+U_T := e^{-i\sum_{j=1}^N \frac{2\pi j}{N} \sigma_j^z}.
+\] The subscript $T$ stands for ``twist.'' This gives some state $\varphi=U_T\varphi_0$, but it is not symmetric. One can compute that $\langle\varphi, \varphi_0\rangle=0$, i.e. that it is orthogonal to the ground state. Moreover, the angle in each term in the sum varies very little from one to the next compared to $N$, so we can estimate the energy gap from vacuum:
+\[
+\Delta E = E-E_0 = \langle \varphi, H\varphi \rangle - \langle \varphi_0, H\varphi_0 \rangle \leq \frac{\mathrm{const}}{N}.
+\]
+Taking $N$ very large, we see that the energy gap can be made arbitrarily small, i.e. this state must be gapless.
+%Used Hamiltonian for this. We don't have a Hamiltonian. 
+
+Note that we needed to use a Hamilton to set this up. In our setting, we do not have access to a Hamiltonian, so let's look at which aspects of the LSM theorem hold independently of a Hamiltonian. On version of this extended LSM theorem goes like this. We ask for an infinite spin chain which is $S^1$-invariant, and also that the ground state $\varphi_0$ is invariant under translation by some $p\in \ZZ$. Essentially, we have lattice with a bunch of spins on it, and everything is $U(1)$-invariant and unchanged under a shift by some number of "clicks.".
+
+The twist operator is no longer a sensible quantity on an infinite system. However, for any $x\in\mathbb R$ we may define a cutoff version $U_{T,x}$ which acts by the twist operator on the sites within distance $x$ of the origin and by zero outside of it.
+
+There is also a quantity we can define (called the "filling factor") associated to the ground state by
+
+\[
+\nu_{\varphi_0} = \varphi_0\left(\sum_{j=1}^p \sigma_j^z + \frac{1}{2}\right)
+\] 
+
+Then $x\mapsto U_{T, x}$ is a loop $\gamma$ in $\mathbb C\setminus 0$. Let $n_\gamma$ be its winding number around the origin.
+
+\begin{theorem}
+Suppose $\varphi_0$ is the unique ground state of an $S^1$-invariant Hamiltonian and assume $\varphi_0$ is gapped and invariant under translation by $p\in\mathbb Z$. Then $\nu_{\varphi_0} = n_\gamma$. In particular, the filling factor must be an integer.
+\end{theorem}
+
+In the Heisenberg mode from before, one computes $\varphi_0 = 1/2$, which famously is not an integer, and so $\varphi_0$ has to be gapless. In this case, the argument is due to Affleck and Lieb.
+
+The takeaway idea is that there are some topological constraints on when the gap exists, which does not necessarily have anything to do with the Hamiltonian. 
+
+Our goal is now to try to work this out in our setting. Recall the SymTFT set-up with the sandwich picture:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.95,
+        line cap=round, line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        % bulk over boundary on the left
+
+        \fill[gray!10] (-6.4,0.1) rectangle (-2.2,2.5);
+        \foreach \x in {-6.1,-5.5,-4.9,-4.3,-3.7,-3.1,-2.5}{
+            \draw[very thick] (\x,0.35) -- (\x+0.7,2.25);
+        }
+        \draw[very thick] (-6.6,2.5) -- (-2.0,2.5);
+        \draw[very thick] (-6.6,0.1) -- (-2.0,0.1);
+        \node[diagram label] at (-4.3,1.65) {bulk};
+
+        % top/bottom labels
+        \node[diagram label, anchor=north] at (-0.5,0.0) {bottom: \(B\subseteq A\)};
+        \node[diagram label, anchor=south] at (-0.5,2.35) {top: category \(\cat C\)};
+
+    \end{tikzpicture}
+    \caption{explain picture - Top with defect that implements symmetries (which are some category $\cat C$ for us). The bottom (physical) controlled by $B$. Here $B\subseteq A$ is a physical boundary subalgebra}
+\end{figure}\todo{help!}
+
+We pick a symmetric state on $A$, i.e. a state on $B$ which is local. We can think of this as...\todo{I missed this :(} $L^p(B, \varphi)$.
+We also have a related (noun) $L^2(A, \varphi)$.
+
+Here is the basic question: There are two representations associated to $\varphi$, one for $B$ and one for $A$. If the representation associated to $B$ is irreducible (i.e. pure), how does the representation associated to $A$ decompose into irreducibles? The following theorem answers this question.
+
+\begin{theorem}[Induction]
+There is an isomorphism $L^2(A,\varphi)\cong \bigoplus_{\rm finite} (A\cdot\text{irrep})$. If $B$ is topological (or gapped), there is a category $\cat M_{\varphi}$ such that the number of irreducible representations in the sum above is equal to the rank of $\cat M_{\varphi}$. 
+\end{theorem}
+
+The idea is to compute the algebra $\End_{A}(L^2(A, \varphi))= \End_A(A\boxtimes_B L^2(B,\varphi))$ in concrete terms. This theorem is called ``induction'' because $A\boxtimes_B L^2(B, \varphi)$ is like an induced representation. 
+
+First, we consider $A\in \DHR(B)$ as an algebra object. Since $H_{\varphi}$ is an algebra object,\todo{and more??} we can form the convolution algebra\[
+{\rm Conv}(\varphi, A) = \Hom_{\DHR(B)}(H_{\varphi}, A).
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.78,
+        transform shape,
+        line cap=round,
+        line join=round,
+        string/.style={very thick},
+        morphism/.style={
+            draw,
+            very thick,
+            rounded corners=3pt,
+            fill=white,
+            minimum width=0.70cm,
+            minimum height=0.58cm
+        },
+        tensor morphism/.style={
+            draw,
+            very thick,
+            rounded corners=6pt,
+            fill=white,
+            minimum width=1.55cm,
+            minimum height=0.62cm
+        },
+        diagram label/.style={font=\small, fill=white, inner sep=1.5pt}
+    ]
+        % two morphisms starred
+        \draw[string] (-5.6,-1.75) -- (-5.6,1.75);
+        \node[morphism] at (-5.6,0) {};
+        \node[font=\large] at (-5,0) {\(\star\)};
+        \draw[string] (-4.4,-1.75) -- (-4.4,1.75);
+        \node[morphism] at (-4.4,0) {};
+        \node[font=\large] at (-3.6,0) {\(=\)};
+
+        %single loop thingy
+        \draw[string] (-2.2,1.75) -- (-2.2,1.4);
+        \draw[string] (-2.8,1.0)
+            .. controls (-2.8,1.5) and (-1.6,1.5) .. (-1.6,1.0);
+        \draw[string] (-2.8,-1.0) -- (-2.8,1.0);
+        \node[morphism] at (-2.8,0) {};
+        \draw[string] (-1.6,-1.0) -- (-1.6,1.0);
+        \node[morphism] at (-1.6,0) {};
+        \draw[string] (-2.8,-1.0)
+            .. controls (-2.8,-1.5) and (-1.6,-1.5) .. (-1.6,-1.0);
+        \draw[string] (-2.2,-1.75) -- (-2.2,-1.4);
+        
+
+    \end{tikzpicture}
+    \caption{I did not catch how this picture was related}
+    \end{figure}\todo{help!}
+
+The main lemma that we need for the theorem is that this convolution algebra actually computes the thing we want.
+
+\begin{lemma}[Main lemma]
+  There is an isomorphism $\End_A(L^2(A,\varphi))\cong {\rm Conv}(\varphi, A)$. 
+\end{lemma}\begin{proof}[Proof idea]
+The first step is to express \[
+{\rm Conv}(\varphi, A) \cong \int \mathscr{A}\otimes L^2(B, \varphi)^{\rm op},
+\] where the right side is a coend of the coalgebra $L^2(B, \varphi)^{\rm op}$ and a certain functor $\mathscr{A}$ valued in algebras. More specifically, $\mathscr{A}$ is some $C^*$-algebra object in a category $\cat D$ of $(B,A)$-bimodules satisfying some condition related to $\varphi$. As a functor, $\mathscr{A}(X) = \Hom_{\cat D}(X,A)$.
+
+Now, tracing through the definitions carefully, one can show that $\mathscr{A}$ is isomorphic (as a $(B,B)$-bimodule) to $\bigoplus_{X\in {\rm Irr}(\DHR(B))} \mathscr{A}\otimes X$. Moreover, for all $X$, one can show there is an isomorphism\[
+\mathscr{A}(X)\otimes \Hom_{B} (L^2(B, \varphi), X\boxtimes_B L^2(B, \varphi))\cong \Hom_B(L^2(B, \varphi), A\boxtimes_B L^2(B, \varphi)),
+\] and an elementary computation shows that the left side is $\End_A(L^2(A,\varphi))$.
+\end{proof}
+
+Now we have an explicit expression for the endomorphism algebra, whose underlying object is ${\rm Conv}(\varphi, A) = \Hom_{\DHR(B)}(H_{\varphi}, A)$. By commutativity, the endomorphisms have to decompose as a sum\[
+L^2(A, \varphi)\cong \bigoplus_{j=1}^s {\rm Irred}_j,
+\] where $s$ is...\todo{s was underlined twice and there was an arrow up to the hom but I missed why}
+
+An important fact is that if the ground state $\varphi$ is topological, then $H_{\varphi}$ is Lagrangian in $\DHR(B)$. We may take the $C^*$-category generated by $H_{\varphi}$ in $\DHR(B)$, denoted $\cat N_{\varphi}$, and then consider the category $\cat M_{\varphi} = \Mod_A(N_{\varphi})$. The number $s$ is the rank of $\cat M_{\varphi}$.\todo{Alex said something about a fusion category here but I didn't catch it}
+
+%What does this have to do with anything?
+
+\begin{remark}
+    As a reminder, $\varphi$ is topological if and only if $H_{\varphi}$ is Lagrangian.
+\end{remark}
+
+\begin{remark}
+    We assume $L^2(B, \varphi)$ is irreducible (so $\varphi$ is a pure symmetric state). In this case, $L^2(A,\varphi)$ decomposes as a direct sum and exhibits spontaneous symmetry breaking. For example, from Talk 5.2,\todo{add ref} the symmetry permuted the ground states $\omega_{\uparrow}$ and $\omega_{\downarrow}$.
+\end{remark}
+
+We may now state the main theorem.
+
+\begin{theorem}[LSM-type theorem]
+    Let $B\subseteq A$ be a physical boundary subalgebra and $\varphi$ a pure symmetric state on $A$. If, in the sandwich picture, the category $\cat C$ has no fiber functor, then $\varphi$ is gapless.
+\end{theorem}
+
+\begin{remark}
+    We note that it is possible for $\varphi$ to be gapless and still be a symmetric of a category which has a fiber functor. That is, this theorem is not an if and only if. 
+\end{remark}
+
+Everyone was very excited when physicists announced this result, and in fact it won the breakthrough prize in physics. We now have a mathematical proof of this physical result.
+
+\begin{proof}[``Proof'']
+    We want to show that $H_{\varphi}$ not Morita equivalent to a Lagrangian. Recall that $H_{\varphi}$ is some $Q$-system, $C^*$-Frobenius algebra in $\DHR(B)$, which is connected. While $H_{\varphi}$ itself cannot be Lagrangian (else $\varphi$ is topological), we need to prove it is not Morita equivalent to a Lagrangian.
+
+    So suppose for contradiction that $H_{\varphi}$ is Morita equivalent to some Lagrangian $R$. In particular, $R$ is commutative. Then, as shown by Corey,\todo{add citation?} the left center\footnote{We will not define the left center here, but one can just pretend it is the actual center.} $Z_{\ell}(H_{\varphi})$ is isomorphic to $R$. One can then deduce that the dimension of $\Hom_{\DHR}(R,A)$ is $1$, which implies that $R$ generates a rank $1$ module category for $\cat C$, i.e. a fiber functor.
+\end{proof}
+
+A natural question is then whether pure symmetric states actually exist. While the general answer is unknown, the answer is know to be positive for fusion spin chains.
+
+\begin{theorem}
+    If $B$ is a fusion spin chain, then pure symmetric states exist.
+\end{theorem}
+
+Once we have existence, we then get an ample supply  (for some definition of ample) of gapless states. 
+
+\begin{remark}
+    This theorem says that for any categorical symmetry on a fusion spin chain, there is some associated symmetric state.\todo{I'm not sure I got this right} However, the proof is nonconstructive and uses a lot of $C^*$-algebra theory. It would be nice to have explicit formulas for these states to better study them.
+\end{remark}
+
+\begin{remark}
+    This result does not give all symmetric states. The proof is just existence, and it uses (sigh) probably the Baire category theorem somewhere. It is also unclear whether the result gives most symmetric states. In a set-theoretic sense, possibly, but most likely not for physically reasonable states. This theorem is not necessarily helpful for finding new examples. 
+\end{remark}
