@@ -1,0 +1,520 @@
+% !TEX root = lecture1-2.tex
+\documentclass[notes.tex]{subfiles}
+
+\begin{document}
+\section{Dave Penneys: Topological Holography I story and examples}
+\todo{Check diagrams in this section, also generally I didn't get everything correctly, check other notes}
+We have a copy of \(\CC^2\) on each edge of the square lattice:
+\[
+    \CC^2=\CC|0\rangle\oplus \CC|1\rangle,
+\]
+where \(|0\rangle\) and \(|1\rangle\) denote the ``off'' and ``on'' edge states. For a rectangle \(R\),
+\[
+    R\longmapsto A_R=\bigotimes_{e\in R} M_2(\CC).
+\]
+The Pauli operators on each edge are
+\[
+    X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix},
+    \qquad
+    Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.
+\]
+For a star \(s\) and a plaquette \(p\), the stabilizer terms are
+\[
+    A_s=\bigotimes_{\ell\ni s} Z_\ell,
+    \qquad
+    B_p=\bigotimes_{\ell\in \partial p} X_\ell.
+\]
+For a finite rectangle \(R\), define the local projections
+\[
+    P_R^A:=\prod_{s\subset R}\frac{I+A_s}{2},
+    \qquad
+    P_R^B:=\prod_{p\subset R}\frac{I+B_p}{2}.
+\]
+The toric-code projection on \(R\) is
+\[
+    P_R:=P_R^A P_R^B,
+    \qquad
+    R\subset R'\Longrightarrow P_RP_{R'}=P_{R'}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        star op/.style={blue!65!black, line width=1.6pt},
+        plaq op/.style={red!70!black, line width=1.6pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt},
+        formula/.style={anchor=west, align=left, inner sep=2pt}
+    ]
+
+        \begin{scope}[shift={(-6.4,-0.65)}]
+            \foreach \x in {0,...,5} {
+                \draw[lattice] (\x,0) -- (\x,4.2);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (5.35,\y);
+            }
+
+            \draw[star op] (1.5,2) -- (2.5,2);
+            \draw[star op] (2,1.5) -- (2,2.5);
+            \fill[blue!65!black] (2,2) circle (2.6pt);
+            \foreach \pt in {(1.5,2),(2.5,2),(2,1.5),(2,2.5)} {
+                \fill[blue!65!black] \pt circle (1.9pt);
+            }
+            \node[blue!65!black, clean label, anchor=east] at (-0.35,2.0) {star \(s\)};
+            \draw[blue!65!black, ->] (-0.25,2.0) -- (1.40,2.0);
+            \node[blue!65!black, clean label, font=\scriptsize, anchor=south] at (1.5,2.28) {\(Z_\ell\)};
+            \node[blue!65!black, clean label, font=\scriptsize, anchor=west] at (2.15,1.5) {\(Z_\ell\)};
+
+            \draw[plaq op] (3,0) rectangle (4,1);
+            \foreach \pt in {(3.5,0),(4,0.5),(3.5,1),(3,0.5)} {
+                \fill[red!70!black] \pt circle (2pt);
+            }
+            \node[red!70!black, clean label, anchor=north] at (3.5,-0.28) {plaquette \(p\)};
+
+            \draw[very thick] (3,1) rectangle (5,4);
+            \node[clean label] at (4.72,3.72) {\(R\)};
+
+            \foreach \pt in {(4,3.5),(4,2.5),(4,1.5),(4.5,3),(4.5,2),(4.5,1)} {
+                \fill \pt circle (2.6pt);
+            }
+
+            \draw[->, very thick] (5.05,3) -- (6.05,3);
+            \node[clean label, anchor=south] at (5.55,3.10) {\(\CC^2\)};
+        \end{scope}
+
+        \node[formula] at (0.20,2.10)
+            {\(\CC^2=\CC|0\rangle\oplus \CC|1\rangle\)};
+        \node at (1.47,2.95) {\(\txt{off}\)};
+        \node at (3.00,2.95) {\(\txt{on}\)};
+        \draw[->, thick] (1.47,2.75) -- (1.47,2.28);
+        \draw[->, thick] (3.00,2.75) -- (3.00,2.28);
+
+        \node[red!70!black, anchor=west] at (4.30,2.95)
+            {\(X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}\)};
+        \node[red!70!black, anchor=west] at (4.30,1.75)
+            {\(Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}\)};
+
+        \node[formula] at (0.20,0.75)
+            {\(\txt{Rectangle }R\longmapsto A_R=\displaystyle\bigotimes_{e\in R} M_2(\CC)\)};
+        \node[blue!65!black, formula] at (0.20,-0.15)
+            {\(A_s=\displaystyle\bigotimes_{\ell\ni s} Z_\ell\)};
+        \node[red!70!black, formula] at (0.20,-1.05)
+            {\(B_p=\displaystyle\bigotimes_{\ell\in \partial p} X_\ell\)};
+        \node[formula] at (0.20,-2.05)
+            {\(\displaystyle P_R^A:=\prod_{s\subset R}\frac{I+A_s}{2},\quad
+              P_R^B:=\prod_{p\subset R}\frac{I+B_p}{2}\)};
+        \node[formula] at (0.20,-3.00)
+            {\(\displaystyle P_R=P_R^AP_R^B,\qquad
+              R\subset R'\Rightarrow P_RP_{R'}=P_{R'}\)};
+    \end{tikzpicture}
+    }
+    \caption{The local algebra assignment, stabilizer terms, and local projections for the toric code.}
+\end{figure}
+
+Equivalently, write a simple tensor in the edge basis as
+\[
+    v_w=\bigotimes_{\ell\in E(R)} |w_\ell\rangle,
+    \qquad
+    w_\ell\in\{0,1\}.
+\]
+Since \(Z_\ell|w_\ell\rangle=(-1)^{w_\ell}|w_\ell\rangle\), the star projection has
+the parity interpretation
+\[
+    v_w\in \operatorname{im} P_R^A
+    \quad\Longleftrightarrow\quad
+    \sum_{\ell\ni s} w_\ell\equiv 0\pmod 2
+    \quad\text{for every star }s\subset R.
+\]
+In other words, every star sees an even number of ``on'' edges. Along the boundary,
+local ground states are labeled by even boundary words:
+\[
+    w=(w_1,\ldots,w_n)\in\{0,1\}^{\partial R},
+    \qquad
+    \sum_{\ell\in\partial R} w_\ell\equiv 0\pmod 2.
+\]
+Such a boundary word determines a local ground state
+\[
+    \psi_w\in \operatorname{im}(P_R).
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        star op/.style={blue!65!black, line width=1.6pt},
+        plaq op/.style={red!70!black, line width=1.4pt},
+        boundary/.style={black, very thick},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt},
+        note/.style={align=center, inner sep=2pt}
+    ]
+        \begin{scope}[shift={(-6.1,0)}]
+            \foreach \x in {0,...,3} {
+                \draw[lattice] (\x,0) -- (\x,3);
+            }
+            \foreach \y in {0,...,3} {
+                \draw[lattice] (0,\y) -- (3,\y);
+            }
+            \draw[boundary] (0,1) -- (3,1);
+            \draw[star op] (1.5,1) -- (2.5,1);
+            \draw[star op] (2,0.5) -- (2,1.5);
+            \fill[blue!65!black] (2,1) circle (2.6pt);
+            \foreach \pt in {(1.5,1),(2.5,1),(2,0.5),(2,1.5)} {
+                \fill[blue!65!black] \pt circle (1.9pt);
+            }
+            \node[blue!65!black, clean label, anchor=south west] at (2.10,1.48) {\(s\)};
+            \draw[plaq op] (2,1) rectangle (3,2);
+            \node[red!70!black, clean label] at (2.5,1.5) {\(B_p\)};
+            \node[note, anchor=north] at (1.5,-0.35)
+                {\(v_w\in\operatorname{im}P_R^A\)\\[2pt]
+                 \(\Longleftrightarrow\) every star has\\
+                 an even number of \(1\)'s};
+        \end{scope}
+
+        \draw[red!70!black, very thick, ->] (-2.2,1.6) -- (-0.55,1.6);
+
+        \begin{scope}[shift={(0.25,0)}]
+            \draw[boundary] (0,0) rectangle (4,2.65);
+            \draw[thick] (0.5,2.65) -- (0.5,3.12);
+            \node[clean label, anchor=south] at (0.5,3.12) {\(w_1\)};
+            \draw[thick] (1.5,2.65) -- (1.5,3.12);
+            \node[clean label, anchor=south] at (1.5,3.12) {\(w_2\)};
+            \draw[thick] (2.5,2.65) -- (2.5,3.12);
+            \node[clean label, anchor=south] at (2.5,3.12) {\(\cdots\)};
+            \draw[thick] (3.5,2.65) -- (3.5,3.12);
+            \node[clean label, anchor=south] at (3.5,3.12) {\(w_n\)};
+
+            \foreach \x in {0.5,1.5,2.5,3.5} {
+                \draw[thick] (\x,0) -- (\x,-0.38);
+            }
+            \foreach \y in {0.45,1.15,1.85} {
+                \draw[thick] (0,\y) -- (-0.38,\y);
+                \draw[thick] (4,\y) -- (4.38,\y);
+            }
+            \node[clean label, anchor=west] at (4.65,2.70) {\(\cdots\)};
+            \node[clean label, anchor=west] at (4.65,1.35) {\(\partial R\)};
+            \node[note, anchor=north] at (2,-0.80)
+                {boundary word \(w\in\{0,1\}^{\partial R}\)\\[2pt]
+                 with \(\sum_{\ell\in\partial R}w_\ell\equiv 0\pmod 2\)\\[2pt]
+                 determines \(\psi_w\in\operatorname{im}(P_R)\)};
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The star constraints impose even parity locally, while even boundary words label local ground states.}
+\end{figure}
+
+\subsection{Local Topological Orders (1)}
+The first local topological order (LTO) condition says that if \(R\ll R'\), then
+for every \(a\in\Ac_R\),
+\[
+    P_{R'}aP_{R'}\in\CC P_{R'}.
+\]
+Here \(R\ll R'\) means that \(R\) sits inside \(R'\) with a collar. The point is
+that compression by the larger local ground-state projection makes any observable
+from the smaller region scalar. Note that \(R'\) has rough boundary and \(R\) has smooth boundary.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,6} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (6,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,6} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (1,1) rectangle (5,3);
+            \node[red!70!black, clean label, anchor=south west] at (4.85,3.00) {\(R\)};
+            \node[clean label, anchor=north east] at (0.15,-0.10) {\(R'\)};
+        \end{scope}
+
+        \draw[region, ->] (5.05,2.85) .. controls (6.00,2.85) and (6.70,2.90) .. (7.45,2.45);
+
+        \begin{scope}[shift={(7.75,1.00)}]
+            \draw[lattice] (0,0) rectangle (2.80,2.10);
+            \draw[lattice] (0.95,0) -- (0.95,2.10);
+            \draw[lattice] (1.90,0) -- (1.90,2.10);
+            \draw[lattice] (0,1.05) -- (2.80,1.05);
+            \foreach \pt in {
+                (0.47,0),(1.42,0),(2.35,0),
+                (0.47,2.10),(1.42,2.10),(2.35,2.10),
+                (0,0.52),(0,1.57),(2.80,0.52),(2.80,1.57),
+                (0.95,0.52),(0.95,1.57),(1.90,0.52),(1.90,1.57),
+                (0.47,1.05),(1.42,1.05),(2.35,1.05)
+            } {
+                \fill[dot] \pt circle (1.6pt);
+            }
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The LTO condition tests an observable supported in \(R\) using the
+    larger local ground-state projection \(P_{R'}\).}
+\end{figure}
+
+The proof is reduced to the following steps.
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*]
+    \item By linearity, it is enough to assume that \(a\) is a simple tensor of
+    Pauli matrices,
+    \[
+        a=\bigotimes_{\ell\in E(R)} \sigma_\ell,
+        \qquad
+        \sigma_\ell\in\{I,X,Y,Z\}.
+    \]
+    \item Two simple tensors of Pauli matrices either commute or anticommute.
+    \item If a stabilizer \(A_s\) or \(B_p\) contained in \(R'\) anticommutes
+    with \(a\), then
+    \[
+        P_{R'}aP_{R'}=0.
+    \]
+    \begin{itemize}
+        \item \(A_s a=-a A_s\) for some \(s\sse R'\).
+        \item Observe that
+        \[
+            \left(\frac{I+A_s}{2}\right)A_s=\frac{I+A_s}{2}.
+        \]
+        Hence \(P_{R'}A_s=P_{R'}\), and we have
+        \[
+        \begin{aligned}
+            P_{R'}aP_{R'}
+            &=P_{R'}A_s a P_{R'} \\
+            &=-P_{R'}a A_s P_{R'} \\
+            &=-P_{R'}aP_{R'}.
+        \end{aligned}
+        \]
+    \end{itemize}
+    \item If \(a\) commutes with every \(A_s\) and \(B_p\), then \(a\) is a
+    product of stabilizers supported in \(R\):
+    \[
+        a=
+        \prod_{s\sse R} A_s^{\epsilon_s}
+        \prod_{p\sse R} B_p^{\delta_p},
+        \qquad
+        \epsilon_s,\delta_p\in\{0,1\}.
+    \]
+    Therefore
+    \[
+        P_{R'}aP_{R'}=P_{R'}.
+    \]
+    For instance,
+    \[
+        aB_pB_q=I
+        \qquad\Longleftrightarrow\qquad
+        a=B_pB_q.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.75,
+        line cap=round,
+        line join=round,
+        plaquette/.style={red!70!black, line width=1.3pt},
+        dot/.style={red!70!black},
+        lab/.style={red!70!black, fill=white, inner sep=1.5pt}
+    ]
+        \draw[plaquette] (0,0) rectangle (1.2,1.2);
+        \draw[plaquette] (1.2,0) rectangle (2.4,1.2);
+        \node[lab] at (0.6,0.6) {\(p\)};
+        \node[lab] at (1.8,0.6) {\(q\)};
+        \foreach \pt in {
+            (0.6,0),(1.8,0),(0.6,1.2),(1.8,1.2),
+            (0,0.6),(1.2,0.6),(2.4,0.6)
+        } {
+            \fill[dot] \pt circle (2pt);
+        }
+        \node[lab, anchor=west] at (2.65,0.60) {\(a=B_pB_q\)};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\subsection{Local Topological Orders (2,3,4)}
+
+Let \(J\subset \partial R'\) be a boundary component, and let
+\(\widetilde J\subset R'\) be a collar of \(J\). Taking \(R=\widetilde J\), the
+second local topological order condition says
+\[
+    P_{R'}\Ac_RP_{R'}=\Bc_J P_{R'}.
+\]
+Here \(\Bc_J\) is the codimension-one boundary algebra supported near
+\[
+    J\subset \partial R'.
+\]
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.88\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        boundary interval/.style={blue!65!black, line width=2pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,6} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (6,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,6} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (0.55,1) rectangle (4.2,3);
+            \draw[boundary interval] (-0.18,1) -- (-0.18,3);
+            \draw[boundary interval] (-0.18,1) -- (0.10,1);
+            \draw[boundary interval] (-0.18,3) -- (0.10,3);
+            \node[blue!65!black, clean label, anchor=east] at (-0.28,2) {\(\widetilde J\)};
+            \node[clean label, anchor=north east] at (0,-0.15) {\(R'\)};
+            \node[red!70!black, clean label, anchor=south west] at (4.00,3.00) {\(R\)};
+            \draw[region, ->] (4.25,2.65) .. controls (5.05,3.05) and (5.55,2.60) .. (6.25,2.15);
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{After compression by \(P_{R'}\), observables in the collar
+    \(R=\widetilde J\) are represented by a boundary algebra supported near
+    \(J\subset \partial R'\).}
+\end{figure}
+\todo{fix this diagram so that the boundary is exactly at the edge of the collar.}
+For a string \(\gamma\) of edges, write
+\[
+    X_\gamma:=\prod_{\ell\in\gamma}X_\ell,
+    \qquad
+    Z_\gamma:=\prod_{\ell\in\gamma}Z_\ell .
+\]
+Equivalently, the boundary algebra is generated by strings supported in the
+collar \(\widetilde J\):
+\[
+    \Bc_J:=
+    \left\langle
+        X_\gamma,\ Z_\eta
+        \ \middle|\
+        \gamma,\eta\subset \widetilde J
+    \right\rangle .
+\]
+
+The boundary version of Step 4 is the following reduction.  Let
+\(a\in\Ac_R\) be a Pauli word.  If \(a\) anticommutes with some \(A_s\) or
+\(B_p\) with \(s,p\subset R'\), then \(P_{R'}aP_{R'}=0\), just as above.
+Otherwise \(a\) commutes with every such stabilizer.  The part of \(a\)
+supported away from the boundary component is then a product of local
+stabilizers:
+\[
+    c=
+    \prod_{s\subset R} A_s^{\epsilon_s}
+    \prod_{p\subset R} B_p^{\delta_p},
+    \qquad
+    \epsilon_s,\delta_p\in\{0,1\},
+\]
+chosen so that \(\operatorname{supp}(ac)\subset \widetilde J\).  Since each
+factor of \(c\) acts as the identity on \(P_{R'}\),
+\[
+    P_{R'}aP_{R'}=P_{R'}(ac)P_{R'}.
+\]
+Thus, after replacing \(a\) by \(ac\), we may assume that the support of
+\(a\) is contained in the collar \(\widetilde J\).
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.82\textwidth}{!}{%
+    \begin{tikzpicture}[
+        line cap=round,
+        line join=round,
+        every node/.style={font=\normalsize},
+        lattice/.style={black, thick},
+        dot/.style={black},
+        region/.style={red!70!black, line width=1.5pt},
+        boundary interval/.style={blue!65!black, line width=2.4pt},
+        support/.style={blue!65!black, line width=1.8pt},
+        clean label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \begin{scope}
+            \foreach \x in {0,...,5} {
+                \draw[lattice] (\x,0) -- (\x,4);
+            }
+            \foreach \y in {0,...,4} {
+                \draw[lattice] (0,\y) -- (5,\y);
+            }
+            \foreach \x in {0.5,1.5,2.5,3.5,4.5} {
+                \foreach \y in {0,...,4} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \foreach \x in {0,...,5} {
+                \foreach \y in {0.5,1.5,2.5,3.5} {
+                    \fill[dot] (\x,\y) circle (1.35pt);
+                }
+            }
+            \draw[region] (0.45,0.75) rectangle (3.75,3.25);
+            \draw[boundary interval] (-0.16,0.75) -- (-0.16,3.25);
+            \node[blue!65!black, clean label, anchor=east] at (-0.30,2.00) {\(\widetilde J\)};
+            \node[clean label, anchor=north east] at (0,-0.20) {\(R'\)};
+            \node[red!70!black, clean label, anchor=south west] at (3.55,3.25) {\(R\)};
+            \draw[region, ->] (3.75,2.80) .. controls (4.55,3.10) and (5.10,2.60) .. (5.72,2.15);
+        \end{scope}
+
+        \begin{scope}[shift={(7.05,0.75)}]
+            \draw[lattice] (0,0) -- (0,3.10);
+            \foreach \y in {0.35,0.95,1.55,2.15,2.75} {
+                \draw[lattice] (0,\y) -- (0.70,\y);
+                \fill[dot] (0,\y) circle (1.5pt);
+                \fill[dot] (0.70,\y) circle (1.5pt);
+            }
+            \draw[support] (-0.20,0.30) -- (-0.20,2.80);
+            \node[blue!65!black, clean label, anchor=west] at (0.92,1.55)
+                {support on \(J\)};
+        \end{scope}
+    \end{tikzpicture}
+    }
+    \caption{The boundary algebra \(\Bc_J\) is generated by operators whose
+    support lies on the boundary component \(J\).}
+\end{figure}
+
+\begin{claim}
+    If \(\operatorname{supp}(a)\subset \widetilde J\) and \(a\) commutes with
+    every \(A_s\) and \(B_p\) contained in \(R'\), then \(a\in \Bc_J\).
+\end{claim}
+
+\begin{proof}
+    Multiplying by local stabilizers near the boundary does not change the
+    compressed operator \(P_{R'}aP_{R'}\). These stabilizers are
+    \(C_i\in\{A_s,B_p\}\). Use them to move the remaining support in the collar
+    onto the boundary component \(J\). The resulting representative is a
+    product of the boundary string generators, hence lies in \(\Bc_J\).
+\end{proof}
+\end{document}

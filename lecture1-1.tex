@@ -1,0 +1,194 @@
+% !TEX root = lecture1-1.tex
+\documentclass[notes.tex]{subfiles}
+
+\begin{document}
+\section{Corey Jones: Introduction to the Workshop}
+\subsection{Algebraic Quantum Field Theory}
+\begin{itemize}
+    \item Associative \(*\)-algebra (a \(C^*\)-algebra or a von Neumann algebra)
+    \item Its self-adjoint elements are observables/alternatively you can think of them as ``knobs'' you can turn.
+    \item States are positive linear functionals on the algebra:
+    \[
+        \varphi \colon \Ac \to \CC,
+        \qquad
+        \varphi(a^*a) \geq 0.
+    \]
+    \item For \(a\in \Ac_{\sa}\) the value \(\vp(a)\) is the expected value of the observable \(a\).
+
+    \item For \(b\in\Ac\) we have the ``conjugation action'' given by
+    \[
+    \vp(-)\mapsto \vp(b\cd(-)\cd b^*)
+    \]
+\end{itemize}
+\begin{definition}
+    An \emph{algebraic quantum field theory} (AQFT) consists of the following data:
+    \begin{enumerate}
+        \item \(\Ac\) a quasilocal algebra (specified by data below) of observables
+        \item Space \(X\) up to coarse equivalence (e.g. \(\RR^n\simeq_\coarse\ZZ^n\))
+        \item For each metric ball \(B\) we have a subalgebra\(\Ac_B\sse \Ac\) satisfying the following properties:
+            \begin{itemize}
+                \item for an inclusion of metric balls \(B_1 \sse B_2\), we have an inclusion of subalgebras \(\Ac_{B_1} \sse \Ac_{B_2}\)
+                \item For a pair of disjoint balls the inclusions of algebras commute inside of the larger ball containing both.
+                \item We have a ``density'' property \[\bigvee_{B}\Ac_B\txt{ ``\(=\)'' }\Ac\] for local observables (it either is dense or straight up equal).
+            \end{itemize}
+    \end{enumerate}
+\end{definition}
+\subsection{What is a topological quantum field theory?}
+\begin{definition}[\(\Phi\)]
+    A topological quantum field theory (TQFT) has no local degrees of freedom. That is \(\Ac_B=\CC\cdot \bbm{1}\) for all metric balls \(B\).
+\end{definition}
+\begin{definition}[Nets of projections]
+    For every ball \(B\rightsquigarrow \Pc_B\in \Ac_B\) be a distinguished idempotent\footnote{I.e. an element such that \(P=P^*=P^2.\)} in \(\Ac_B\) (a projection). Such that \(B\sse B'\) then \(\Pc_{B}\Pc_{B'}=\Pc_{B'}.\)
+\end{definition}
+\begin{question}
+    How do we interpret the ``no local degrees of freedom'' slogan?
+\end{question}
+\begin{answer}
+    For \(B_R(x)\) and \(R>>0\) if \(a\in \Ac_{B_{R-S}(x)}\) then there exists an \(S\) such that we have an identity as follows:
+    \[
+    \Pc_{B_R(x)}a \Pc_{B_R(x)}=\lambda \Pc_{B_R(x)},\quad \lambda\in\CC.
+    \]
+\end{answer}
+\begin{figure}[H]
+    \begin{center}
+    \scalebox{0.5}{
+    \begin{tikzpicture}[
+        scale=1.15,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \coordinate (x) at (0,0);
+        \def\outerR{3.1}
+        \def\innerR{1.9}
+
+        \fill[gray!10, even odd rule] (x) circle (\outerR) (x) circle (\innerR);
+        \draw[very thick] (x) circle (\outerR);
+        \draw[very thick] (x) circle (\innerR);
+
+        \fill (x) circle (1.4pt);
+        \node[diagram label, below right=5pt] at (x) {\(x\)};
+        \draw[very thick] (x) -- (82:\outerR);
+        \node[diagram label, right=7pt] at (82:2.0) {\(R\)};
+        \draw[very thick] (x) -- (140:\innerR);
+        \node[diagram label, below left=7pt] at (140:1.0) {\(R-S\)};
+
+        \draw[very thick, decorate, decoration={brace, amplitude=5pt}]
+            (140:\outerR) -- (140:\innerR);
+        \node[diagram label, left=14pt] at (140:2.5) {\(S\)};
+
+        \node[diagram label, above=7pt] at (90:\outerR) {\(B_R(x)\)};
+        \node[diagram label] at (0,-1.05) {\(B_{R-S}(x)\)};
+    \end{tikzpicture}
+    }
+    \end{center}
+    \caption{Metric balls in the mathematical definition of ``no local degrees of freedom'' statement}
+\end{figure}
+
+\begin{question}
+    So where did the local degrees of freedom go?
+\end{question}
+\begin{answer}
+    They are at the boundary of the region!
+\end{answer}
+
+\begin{idea}
+    If \(H\) is a half-space and \(I\) is a small interval transverse to \(\partial H\), then the local algebra near the boundary should be compressed by the relevant topological projections:
+    \[
+        \Pc_{H+I}\Ac_I\Pc_{H+I}\rightsquigarrow \txt{algebra}.
+    \]
+    Under nice conditions (LTO hypotheses), these algebras assemble into a \(1\)-dimension-lower net of algebras along \(\partial H\).
+\end{idea}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.78,
+        transform shape,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \fill[gray!10] (-3.1,-2.4) rectangle (0,2.35);
+        \draw[very thick] (0,-2.65) -- (0,2.6);
+        \node[diagram label, above=5pt] at (0,2.6) {\(\partial H\)};
+        \node[diagram label] at (-2.6,2.0) {\(H\)};
+
+        \draw[thick] (-3.0,1.55) -- (-0.1,1.95);
+        \draw[thick] (-3.0,1.00) -- (-0.1,1.28);
+        \node[diagram label] at (-1.6,0.35) {\(\Pc_H\)};
+
+        \fill[gray!18] (-1.75,-1.95) rectangle (0.95,-0.55);
+        \draw[thick] (-1.75,-1.95) rectangle (0.95,-0.55);
+        \draw[thick] (-0.75,-1.95) -- (-0.75,-0.55);
+        \draw[thick] (0.20,-1.95) -- (0.20,-0.55);
+        \node[diagram label] at (-0.25,-1.25) {\(\Ac_I\)};
+        \draw[very thick, decorate, decoration={brace, amplitude=5pt}]
+            (1.15,-0.55) -- (1.15,-1.95);
+        \node[diagram label, right=9pt] at (1.15,-1.25) {\(I\)};
+
+        \node[diagram label, align=center] at (3.6,1.05)
+            {\(\Pc_{H+I}\Ac_I\Pc_{H+I}\rightsquigarrow \txt{algebra}\)};
+        \node[diagram label, align=center] at (3.6,-0.45)
+            {under nice conditions};
+        \node[diagram label, align=center] at (3.6,-1.35)
+            {\(\rightsquigarrow\) \(1\)-dimension-lower\\net of algebras};
+    \end{tikzpicture}
+    \caption{Compressing local observables near a boundary half-space.}
+\end{figure}
+
+So we get a boundary quasilocal algebra
+
+\subsection{Topological Holography Part I}
+\begin{idea}
+    The boundary quasilocal algebra should remember/define TQFT defined by \(\Pc\)'s.
+\end{idea}
+If bulk is 2D then we get a correspondence between modular tensor categories and \(3-2-1\) TQFTs with anomaly. (In one direction you do this by taking DHR bimodules).
+\subsection{Topological Holography Part II}
+\begin{idea}
+    Any net of algebras canonically ``lives on the boundary'' of a canonical TQFT of one dimension higher.
+\end{idea}
+This is useful in the following situations:
+\begin{itemize}
+    \item If \(\Ac\) is an AQFT, \(G\lacts \Ac.\) Passing to invariants \(\Ac^G\) we get an emergent TQFT and thus a symmetric topological field theory.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.92,
+        line cap=round,
+        line join=round,
+        every node/.style={font=\large},
+        diagram label/.style={fill=white, inner sep=2pt, outer sep=2pt}
+    ]
+        \node[diagram label] at (-4.1,0.3) {\(\Ac\)};
+        \draw[very thick] (-3.55,0.3) -- (-0.8,0.3);
+        \node[diagram label] at (-0.15,0.3) {\(\cong\)};
+
+        \draw[very thick] (1.0,1.25) -- (5.1,1.25);
+        \node[diagram label, below=8pt] at (1.35,1.25) {\(\Bc_{\mathrm{top}}\)};
+        \node at (3,0.2) {\LARGE \(\Tc\)};
+        \fill (2.8,1.25) circle (2.2pt);
+        \fill (3.35,1.25) circle (2.2pt);
+        \node[diagram label, align=center] at (2.65,2.35) {topological \(\pd\)};
+        \draw[->, thick] (2.45,2.10) -- (2.2,1.38);
+
+        \draw[->, thick] (5.20,2.32) to[out=180,in=35] (4.10,1.34);
+        \node[diagram label, align=center] at (5.85,2.65) {symmetry\\category};
+        \node[diagram label, right=7pt] at (5.10,1.25) {top. defects};
+
+        \draw[very thick, ->] (1.0,-1.05) -- (5.1,-1.05);
+        \node[diagram label, below=7pt] at (3.05,-1.05)
+            {\(\Bc_{\mathrm{phys}}=\Ac^G\)};
+    \end{tikzpicture}
+    \caption{The emergent symmetric topological theory from passing to invariants.}
+\end{figure}
+
+
+
+So the goal of topological holography is to build a dictionary between these pictures and algebraic data on quasilocal algebras \(\Ac\) and \(\Ac^G\sse \Ac.\)
+
+If a fusion category on a boundary is anomalous (does not have a fibre functor) then the system has to either be gapless or ...
+\end{document}

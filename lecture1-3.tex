@@ -1,0 +1,555 @@
+% !TEX root = lecture1-3.tex
+\documentclass[notes.tex]{subfiles}
+
+\begin{document}
+\section{Unitary Fusion Categories (Brian Morris)}
+
+The main references are~\cite{PenneysHLA,EGNO15}.
+
+\begin{plan*}
+    This is the rough plan of the talk.
+    \begin{enumerate}
+        \item Basics of monoidal categories
+        \item Fusion categories (e.g. Fibonacci)
+        \item Unitary fusion categories
+    \end{enumerate}
+\end{plan*}
+\subsection{Basics of Monoidal Categories}
+\begin{definition}
+    A \emph{monoidal category} is a category \(\Cc\) equipped with:
+    \begin{enumerate}
+        \item a bifunctor
+        \[
+            \otimes \colon \Cc \times \Cc \to \Cc;
+        \]
+        \item a unit object \(\bbm{1}_\Cc\in\Cc\);
+        \item natural isomorphisms, called the \emph{associator} and the
+            \emph{left} and \emph{right unitors},
+        \[
+            \alpha_{a,b,c}\colon a\otimes(b\otimes c)
+                \isoto (a\otimes b)\otimes c,
+            \qquad
+            \lambda_a\colon \bbm{1}_\Cc\otimes a\isoto a,
+            \qquad
+            \rho_a\colon a\otimes\bbm{1}_\Cc\isoto a.
+        \]
+    \end{enumerate}
+    These data are required to satisfy the following coherence axioms.
+    \begin{enumerate}
+        \item[(P)] The \emph{pentagon axiom}: for all \(a,b,c,d\in\Cc\), the
+        two canonical ways of rebracketing
+        \[
+            a\otimes(b\otimes(c\otimes d))
+            \to
+            ((a\otimes b)\otimes c)\otimes d
+        \]
+        agree. In other words, the following pentagon commutes:
+        \begin{center}
+        \resizebox{0.96\linewidth}{!}{%
+        \begin{tikzpicture}[
+            object/.style={font=\scriptsize, align=center},
+            arrow/.style={->, thick},
+            arrow label/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+        ]
+            \node[object] (top) at (0,2.4)
+                {\(a\otimes(b\otimes(c\otimes d))\)};
+            \node[object] (left) at (-4.1,0.75)
+                {\(a\otimes((b\otimes c)\otimes d)\)};
+            \node[object] (lowerleft) at (-2.5,-1.55)
+                {\((a\otimes(b\otimes c))\otimes d\)};
+            \node[object] (lowerright) at (2.5,-1.55)
+                {\(((a\otimes b)\otimes c)\otimes d\)};
+            \node[object] (right) at (4.1,0.75)
+                {\((a\otimes b)\otimes(c\otimes d)\)};
+
+            \draw[arrow] (top) -- node[arrow label, above left, sloped]
+                {\(\id_a\otimes\alpha_{b,c,d}\)} (left);
+            \draw[arrow] (left) -- node[arrow label, below left, sloped]
+                {\(\alpha_{a,b\otimes c,d}\)} (lowerleft);
+            \draw[arrow] (lowerleft) -- node[arrow label, below]
+                {\(\alpha_{a,b,c}\otimes\id_d\)} (lowerright);
+            \draw[arrow] (top) -- node[arrow label, above right, sloped]
+                {\(\alpha_{a,b,c\otimes d}\)} (right);
+            \draw[arrow] (right) -- node[arrow label, below right, sloped]
+                {\(\alpha_{a\otimes b,c,d}\)} (lowerright);
+        \end{tikzpicture}%
+        }
+        \end{center}
+        Equivalently,
+        \[
+            \bigl(\alpha_{a,b,c}\otimes\id_d\bigr)\circ
+            \alpha_{a,b\otimes c,d}\circ
+            \bigl(\id_a\otimes\alpha_{b,c,d}\bigr)
+            =
+            \alpha_{a\otimes b,c,d}\circ
+            \alpha_{a,b,c\otimes d}.
+        \]
+
+        \item[(T)] The \emph{triangle axiom}: for all \(a,b\in\Cc\),
+        \[
+            (\rho_a\otimes\id_b)\circ
+            \alpha_{a,\bbm{1}_\Cc,b}
+            =
+            \id_a\otimes\lambda_b
+            \quad\txt{as maps}\quad
+            a\otimes(\bbm{1}_\Cc\otimes b)\to a\otimes b.
+        \]
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    By Mac Lane's coherence theorem, every monoidal category is monoidally
+    equivalent to a strict monoidal category. Thus one can often omit
+    parentheses in calculations, provided the relevant associators and unitors
+    are remembered.
+\end{remark}
+
+\begin{remark}[Graphical calculus]
+    We draw a morphism \(f\in\Hom_\Cc(a,b)\) as a box on a string, with input
+    object \(a\) at the bottom and output object \(b\) at the top. Tensor
+    products are drawn by horizontal juxtaposition:
+    if \(f\colon a\to c\) and \(g\colon b\to d\), then
+    \(f\otimes g\colon a\otimes b\to c\otimes d\). Composition is drawn by
+    vertical stacking, identity morphisms are blank strings, and associators
+    are usually suppressed.
+\end{remark}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.78,
+        transform shape,
+        line cap=round,
+        line join=round,
+        string/.style={very thick},
+        morphism/.style={
+            draw,
+            very thick,
+            rounded corners=3pt,
+            fill=white,
+            minimum width=0.70cm,
+            minimum height=0.58cm
+        },
+        tensor morphism/.style={
+            draw,
+            very thick,
+            rounded corners=6pt,
+            fill=white,
+            minimum width=1.55cm,
+            minimum height=0.62cm
+        },
+        diagram label/.style={font=\small, fill=white, inner sep=1.5pt}
+    ]
+        % A single morphism as a box on a string.
+        \draw[string] (-5.6,-1.0) -- (-5.6,1.0);
+        \node[morphism] at (-5.6,0) {\(f\)};
+        \node[diagram label, below=5pt] at (-5.6,-1.0) {\(a\)};
+        \node[diagram label, above=5pt] at (-5.6,1.0) {\(b\)};
+        \node[diagram label, right=8pt] at (-5.25,0)
+            {\(f\in\Hom_\Cc(a,b)\)};
+
+        % Tensor product as juxtaposition.
+        \draw[string] (-1.9,-1.0) -- (-1.9,1.0);
+        \draw[string] (-1.25,-1.0) -- (-1.25,1.0);
+        \node[tensor morphism] at (-1.575,0) {\(f\otimes g\)};
+        \node[diagram label, below=5pt] at (-1.9,-1.0) {\(a\)};
+        \node[diagram label, below=5pt] at (-1.25,-1.0) {\(b\)};
+        \node[diagram label, above=5pt] at (-1.9,1.0) {\(c\)};
+        \node[diagram label, above=5pt] at (-1.25,1.0) {\(d\)};
+
+        \node[font=\large] at (-0.35,0) {\(=\)};
+
+        \draw[string] (0.55,-1.0) -- (0.55,1.0);
+        \draw[string] (1.35,-1.0) -- (1.35,1.0);
+        \node[morphism] at (0.55,0) {\(f\)};
+        \node[morphism] at (1.35,0) {\(g\)};
+        \node[diagram label, below=5pt] at (0.55,-1.0) {\(a\)};
+        \node[diagram label, below=5pt] at (1.35,-1.0) {\(b\)};
+        \node[diagram label, above=5pt] at (0.55,1.0) {\(c\)};
+        \node[diagram label, above=5pt] at (1.35,1.0) {\(d\)};
+
+        % Identity and composition.
+        \node[font=\large] at (2.35,0) {\(=\)};
+        \draw[string] (3.05,-1.0) -- (3.05,1.0);
+        \node[morphism] at (3.05,0.55) {\(f\)};
+        \node[diagram label, below=5pt] at (3.05,-1.0) {\(a\)};
+        \node[diagram label, above=5pt] at (3.05,1.0) {\(c\)};
+        \node[diagram label, right=7pt] at (3.05,-0.28) {\(\id_a\)};
+
+        \draw[string] (4.65,-1.0) -- (4.65,1.0);
+        \node[morphism] at (4.65,0) {\(g\)};
+        \node[diagram label, below=5pt] at (4.65,-1.0) {\(c\)};
+        \node[diagram label, above=5pt] at (4.65,1.0) {\(d\)};
+
+        \node[diagram label, align=center] at (-5.6,-1.65)
+            {morphisms are boxes};
+        \node[diagram label, align=center] at (-0.65,-1.65)
+            {tensor product is horizontal};
+        \node[diagram label, align=center] at (3.85,-1.65)
+            {identities are blank strings};
+    \end{tikzpicture}
+    \caption{Graphical calculus conventions.}
+\end{figure}
+
+\begin{definition}[Duals]
+    Let \(c\in\Cc\). An object \(c^\vee\in\Cc\) is a \emph{dual} of \(c\) if
+    there are morphisms
+    \[
+        \operatorname{ev}_c\colon c^\vee\otimes c\to \bbm{1}_\Cc,
+        \qquad
+        \operatorname{coev}_c\colon \bbm{1}_\Cc\to c\otimes c^\vee
+    \]
+    satisfying the snake identities
+    \[
+        (\id_c\otimes\operatorname{ev}_c)
+        \circ
+        (\operatorname{coev}_c\otimes\id_c)
+        =
+        \id_c,
+        \qquad
+        (\operatorname{ev}_c\otimes\id_{c^\vee})
+        \circ
+        (\id_{c^\vee}\otimes\operatorname{coev}_c)
+        =
+        \id_{c^\vee},
+    \]
+    where associators and unitors are suppressed. A monoidal category is
+    \emph{rigid} if every object has a dual.
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.95,
+        transform shape,
+        line cap=round,
+        line join=round,
+        string/.style={very thick},
+        diagram label/.style={font=\small, fill=white, inner sep=1.5pt}
+    ]
+        % Evaluation and coevaluation.
+        \draw[string] (-5.8,-0.75)
+            .. controls (-5.8,0.25) and (-4.8,0.25) .. (-4.8,-0.75);
+        \node[diagram label, below=4pt] at (-5.8,-0.75) {\(c^\vee\)};
+        \node[diagram label, below=4pt] at (-4.8,-0.75) {\(c\)};
+        \node[diagram label, above=5pt] at (-5.3,0.35)
+            {\(\operatorname{ev}_c\)};
+
+        \draw[string] (-2.9,0.75)
+            .. controls (-2.9,-0.25) and (-1.9,-0.25) .. (-1.9,0.75);
+        \node[diagram label, above=4pt] at (-2.9,0.75) {\(c\)};
+        \node[diagram label, above=4pt] at (-1.9,0.75) {\(c^\vee\)};
+        \node[diagram label, below=5pt] at (-2.4,-0.35)
+            {\(\operatorname{coev}_c\)};
+
+        % Snake identity for c.
+        \draw[string] plot[smooth, tension=0.75] coordinates {
+            (0.0,1.05)
+            (0.0,0.40)
+            (0.20,-0.35)
+            (0.55,-0.36)
+            (0.7,0.45)
+            (1.10,0.42)
+            (1.10,-1.05)
+        };
+        \node[diagram label, above=4pt] at (0.0,1.05) {\(c\)};
+        \node[diagram label, below=4pt] at (1.10,-1.05) {\(c\)};
+        \node[diagram label] at (0.75,0.8) {\(c^\vee\)};
+        \node[font=\large] at (1.45,0) {\(=\)};
+        \draw[string] (2.05,-1.05) -- (2.05,1.05);
+        \node[diagram label, below=4pt] at (2.05,-1.05) {\(c\)};
+        \node[diagram label, above=4pt] at (2.05,1.05) {\(c\)};
+
+        % Snake identity for c dual.
+        \draw[string] plot[smooth, tension=0.75] coordinates {
+            (3.35,-1.05)
+            (3.35,-0.42)
+            (3.57,0.42)
+            (3.90,0.36)
+            (4,-0.50)
+            (4.45,-0.42)
+            (4.45,1.05)
+        };
+        \node[diagram label, below=4pt] at (3.35,-1.05) {\(c^\vee\)};
+        \node[diagram label, above=4pt] at (4.45,1.05) {\(c^\vee\)};
+        \node[diagram label] at (3.72,0.3) {\(c\)};
+        \node[font=\large] at (4.80,0) {\(=\)};
+        \draw[string] (5.40,-1.05) -- (5.40,1.05);
+        \node[diagram label, below=4pt] at (5.40,-1.05) {\(c^\vee\)};
+        \node[diagram label, above=4pt] at (5.40,1.05) {\(c^\vee\)};
+    \end{tikzpicture}
+    \caption{Evaluation, coevaluation, and the snake identities.}
+\end{figure}
+
+\begin{exs}
+    Let \(G\) be a finite group.
+    \begin{enumerate}
+        \item \(\operatorname{Vec}(G)\). Its objects are finite-dimensional
+            \(G\)-graded vector spaces, i.e.
+        \[
+            V=\bigoplus_{g\in G}V_g.
+        \]
+        The tensor product is given by convolution of the grading:
+        \[
+            (V\otimes W)_g
+            =
+            \bigoplus_{hk=g} V_h\otimes W_k.
+        \]
+
+        \item More generally, given a normalized \(3\)-cocycle
+            \(\omega\in Z^3(G,\CC^\times)\), one obtains the category
+            \(\operatorname{Vec}(G,\omega)\). It has the same underlying
+            category and tensor product as \(\operatorname{Vec}(G)\), but the
+            associator is twisted by \(\omega\):
+        \[
+            \alpha_{g,h,k}
+            =
+            \omega(g,h,k)\id
+            \colon
+            V_g\otimes(W_h\otimes X_k)
+            \isoto
+            (V_g\otimes W_h)\otimes X_k.
+        \]
+        The pentagon identity is exactly the cocycle condition
+        \[
+            \omega(h,k,\ell)\omega(g,hk,\ell)\omega(g,h,k)
+            =
+            \omega(gh,k,\ell)\omega(g,h,k\ell).
+        \]
+
+        \item \(\operatorname{Rep}(G)\) is the category of finite-dimensional
+            representations of \(G\). It is monoidal under the usual tensor
+            product:
+        \[
+            g\cdot(v\otimes w)=(g\cdot v)\otimes(g\cdot w).
+        \]
+    \end{enumerate}
+\end{exs}
+
+\subsection{Tensor Functors}
+
+\begin{definition}
+    Let \(\Cc\) be a \(\CC\)-linear category. An object \(c\in\Cc\) is
+    \emph{simple} if
+    \[
+        \End_\Cc(c)=\CC\cdot\id_c.
+    \]
+    The category \(\Cc\) is \emph{Cauchy complete} if it has finite direct
+    sums and every idempotent \(p\colon a\to a\) splits.
+
+    We say that \(\Cc\) is \emph{semisimple} if it is Cauchy complete and
+    there is a collection \(\operatorname{Irr}(\Cc)\) of representatives of
+    the simple objects such that, for all \(a,b\in\Cc\), composition induces
+    an isomorphism
+    \[
+        \bigoplus_{s\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(a,s)\otimes_\CC\Hom_\Cc(s,b)
+        \isoto
+        \Hom_\Cc(a,b),
+        \qquad
+        f\otimes g\mapsto g\circ f.
+    \]
+\end{definition}
+
+\begin{remark}
+    If \(\Cc\) is semisimple, then as a \(\CC\)-linear category
+    \[
+        \Cc\simeq \operatorname{Vec}(\operatorname{Irr}(\Cc)),
+    \]
+    where the right-hand side denotes finite-support vector spaces graded by
+    the set of simple isomorphism classes.
+\end{remark}
+
+\begin{definition}
+    A \emph{multitensor category} is a semisimple monoidal
+    \(\CC\)-linear category \(\Cc\) in which every object is dualizable.
+
+    The standard special cases are organized by whether
+    \(\operatorname{Irr}(\Cc)\) is finite and whether the unit object is
+    simple:
+    \[
+    \begin{array}{c|c|c}
+        & \operatorname{Irr}(\Cc)\txt{ finite}
+        & \operatorname{Irr}(\Cc)\txt{ infinite}
+        \\
+        \hline
+        \bbm{1}_\Cc\txt{ simple}
+            & \txt{fusion category}
+            & \txt{tensor category}
+        \\
+        \bbm{1}_\Cc\txt{ not simple}
+            & \txt{multifusion category}
+            & \txt{multitensor category}
+    \end{array}
+    \]
+    Thus a fusion category is a multitensor category with simple unit and
+    finitely many simple isomorphism classes.
+\end{definition}
+
+\begin{example}[Fibonacci fusion category]
+    The Fibonacci fusion category \(\operatorname{Fib}\) has two simple
+    objects,
+    \[
+        \operatorname{Irr}(\operatorname{Fib})
+        =
+        \{\bbm{1},\tau\},
+    \]
+    and fusion rule
+    \[
+        \tau\otimes\tau\cong \bbm{1}\oplus\tau.
+    \]
+    This is not a fusion rule that can occur for ordinary vector spaces:
+    if a vector space \(V\) satisfied \(V\otimes V\cong\CC\oplus V\), then
+    \[
+        (\dim V)^2=1+\dim V,
+        \qquad
+        \dim V=\frac{1+\sqrt{5}}{2}.
+    \]
+    The golden ratio appears instead as the categorical dimension of
+    \(\tau\).
+\end{example}
+
+\begin{remark}[Semisimple decompositions and \(F\)-symbols]
+    In a semisimple category, every object decomposes as
+    \[
+        c\cong
+        \bigoplus_{s\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(s,c)\otimes_\CC s.
+    \]
+    Applying this decomposition to iterated tensor products gives, for
+    \(a,b,c\in\Cc\),
+    \[
+        a\otimes(b\otimes c)
+        \cong
+        \bigoplus_{d,f\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(f,b\otimes c)
+        \otimes_\CC
+        \Hom_\Cc(d,a\otimes f)
+        \otimes_\CC d,
+    \]
+    while
+    \[
+        (a\otimes b)\otimes c
+        \cong
+        \bigoplus_{d,e\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(e,a\otimes b)
+        \otimes_\CC
+        \Hom_\Cc(d,e\otimes c)
+        \otimes_\CC d.
+    \]
+    Thus, after fixing \(d\in\operatorname{Irr}(\Cc)\), the associator is
+    encoded by linear isomorphisms
+    \[
+        \bigoplus_{f\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(f,b\otimes c)
+        \otimes_\CC
+        \Hom_\Cc(d,a\otimes f)
+        \isoto
+        \bigoplus_{e\in\operatorname{Irr}(\Cc)}
+        \Hom_\Cc(e,a\otimes b)
+        \otimes_\CC
+        \Hom_\Cc(d,e\otimes c).
+    \]
+    These matrices are the \(F\)-symbols. In \(\operatorname{Fib}\), the
+    only nontrivial \(2\times2\) \(F\)-matrix is
+    \[
+        F^{\tau\tau\tau}_{\tau}
+        =
+        \begin{pmatrix}
+            \varphi^{-1} & \varphi^{-1/2}\\
+            \varphi^{-1/2} & -\varphi^{-1}
+        \end{pmatrix},
+        \qquad
+        \varphi=\frac{1+\sqrt{5}}{2},
+    \]
+    relative to the intermediate simple labels
+    \(\bbm{1},\tau\).
+\end{remark}
+
+\begin{definition}[Dagger categories]
+    A \emph{dagger category} is a \(\CC\)-linear category \(\Cc\) equipped
+    with an antilinear map on morphism spaces
+    \[
+        \dagger\colon \Hom_\Cc(a,b)\to \Hom_\Cc(b,a),
+        \qquad
+        f\mapsto f^\dagger,
+    \]
+    such that
+    \[
+        (g\circ f)^\dagger=f^\dagger\circ g^\dagger,
+        \qquad
+        f^{\dagger\dagger}=f.
+    \]
+
+    For \(a,b\in\Cc\), the \emph{linking algebra} is
+    \[
+        L_{a,b}
+        =
+        \begin{pmatrix}
+            \End_\Cc(a) & \Hom_\Cc(b,a)\\
+            \Hom_\Cc(a,b) & \End_\Cc(b)
+        \end{pmatrix},
+    \]
+    with multiplication induced by composition and involution
+    \[
+        \begin{pmatrix}
+            x & f\\
+            g & y
+        \end{pmatrix}^*
+        =
+        \begin{pmatrix}
+            x^\dagger & g^\dagger\\
+            f^\dagger & y^\dagger
+        \end{pmatrix}.
+    \]
+    A dagger category is a \emph{\(C^*\)-category} if each \(L_{a,b}\) is a
+    \(C^*\)-algebra. In this case we also say that \(\Cc\) is unitary.
+\end{definition}
+
+\begin{definition}[Dagger monoidal categories]
+    A \emph{dagger monoidal category} is a dagger category \(\Cc\) together
+    with a monoidal structure \((\otimes,\bbm{1}_\Cc)\) such that tensor
+    product is a dagger functor:
+    \[
+        (f\otimes g)^\dagger=f^\dagger\otimes g^\dagger.
+    \]
+    The associator and unitors are required to be unitary natural
+    isomorphisms:
+    \[
+        \alpha_{a,b,c}^\dagger=\alpha_{a,b,c}^{-1},
+        \qquad
+        \lambda_a^\dagger=\lambda_a^{-1},
+        \qquad
+        \rho_a^\dagger=\rho_a^{-1}.
+    \]
+    A \emph{unitary fusion category} is a fusion category equipped with such
+    a \(C^*\)-dagger monoidal structure.
+\end{definition}
+
+\begin{definition}[Unitary fusion categories]
+    Equivalently, a \emph{unitary fusion category} is a dagger monoidal
+    category \((\Cc,\dagger,\otimes)\) such that:
+    \begin{enumerate}
+        \item the dagger category \((\Cc,\dagger)\) is unitary, i.e.~all
+            linking algebras are \(C^*\)-algebras;
+        \item the monoidal category \((\Cc,\otimes)\) is a fusion category.
+    \end{enumerate}
+\end{definition}
+
+\begin{exs}
+    Let \(G\) be a finite group.
+    \begin{enumerate}
+        \item \(\operatorname{Rep}^+(G)\), the category of finite-dimensional
+            unitary representations of \(G\), is a unitary fusion category.
+        \item If \(\omega\in Z^3(G,\mathrm U(1))\), then
+            \(\operatorname{Hilb}(G,\omega)\) is a pointed unitary fusion
+            category. Its simple objects are labelled by \(G\), tensor product
+            is given by multiplication in \(G\), and the associator is
+            multiplication by the unitary scalar \(\omega(g,h,k)\).
+        \item Of the two Fibonacci fusion categories, the standard one is
+            unitary; its Galois conjugate is not unitary.
+    \end{enumerate}
+\end{exs}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
