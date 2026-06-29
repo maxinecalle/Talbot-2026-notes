@@ -1,0 +1,322 @@
+\section{Walker--Wang model (Pedro Brunetti  Lima de Andrade)}
+
+The Walker--Wang model is the three-dimensional analogue of the Levin--Wen
+model built from a braided input category. The guiding boundary picture is
+that a collar of a half-space should produce the same one-dimensional fusion
+spin chain algebra:
+\[
+    B(I)=F(I)
+\]
+for a boundary interval \(I\). The half-space picture is:
+\todo{Fix this half-space diagram.}
+\[
+\begin{tikzpicture}[
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    >=stealth,
+    gridline/.style={draw=black!65, thick},
+    boundary/.style={draw=black, very thick},
+    collar/.style={draw=magenta, very thick},
+    lab/.style={font=\scriptsize}
+]
+    \foreach \x in {-3,-2,-1,0,1,2,3} {
+        \draw[gridline] (\x,-1.25) -- (\x,1.25);
+    }
+    \foreach \y in {-1,0,1} {
+        \draw[gridline] (-3.25,\y) -- (3.25,\y);
+    }
+    \foreach \x in {-2.7,-1.7,-0.7,0.3,1.3,2.3} {
+        \draw[gridline] (\x,-1.45) -- ++(1.2,1.2);
+    }
+    \draw[boundary] (-3.35,-1.45) -- (3.35,-1.45) node[right, lab] {\(K=\partial H\)};
+    \draw[collar] (-0.8,-1.45) -- (0.8,-1.45);
+    \draw[collar] (-0.8,-1.45) -- (-0.55,-0.3) -- (-0.7,0.85);
+    \draw[collar] (0.8,-1.45) -- (0.55,-0.3) -- (0.7,0.85);
+    \draw[collar] (-0.7,0.85) -- (0.7,0.85);
+    \node[lab, magenta] at (0,-1.75) {\(I\)};
+    \node[lab] at (2.95,1.35) {\(H\)};
+    \node[lab, magenta] at (1.05,0.25) {\(\Lambda\)};
+\end{tikzpicture}
+\]
+
+\begin{definition}[Braiding]
+    Let \((\Cc,\otimes)\) be a monoidal category. A \emph{braiding} on
+    \(\Cc\) is a natural family of isomorphisms
+    \[
+        \beta_{x,y}\colon x\otimes y\longrightarrow y\otimes x.
+    \]
+    Diagrammatically, \(\beta_{x,y}\) is represented by crossing the
+    \(x\)-strand over the \(y\)-strand:
+    \[
+    \begin{tikzpicture}[
+        baseline=-0.45ex,
+        scale=0.72,
+        line cap=round,
+        line join=round,
+        strand/.style={very thick},
+        lab/.style={font=\scriptsize}
+    ]
+        \begin{scope}[xshift=-2.2cm]
+            \draw[strand] (-0.55,-1) -- (0.55,1);
+            \draw[strand, white, line width=6pt] (0.55,-1) -- (-0.55,1);
+            \draw[strand] (0.55,-1) -- (-0.55,1);
+            \node[lab, below] at (-0.55,-1) {\(x\)};
+            \node[lab, below] at (0.55,-1) {\(y\)};
+            \node[lab, above] at (-0.55,1) {\(y\)};
+            \node[lab, above] at (0.55,1) {\(x\)};
+        \end{scope}
+        \node at (0,0) {\(\beta_{x,y}\)};
+        \begin{scope}[xshift=2.2cm]
+            \draw[strand] (0.55,-1) -- (-0.55,1);
+            \draw[strand, white, line width=6pt] (-0.55,-1) -- (0.55,1);
+            \draw[strand] (-0.55,-1) -- (0.55,1);
+            \node[lab, below] at (-0.55,-1) {\(x\)};
+            \node[lab, below] at (0.55,-1) {\(y\)};
+            \node[lab, above] at (-0.55,1) {\(y\)};
+            \node[lab, above] at (0.55,1) {\(x\)};
+        \end{scope}
+        \node[lab] at (3.3,0) {\(\beta_{x,y}^{-1}\)};
+    \end{tikzpicture}
+    \]
+    Naturality says that for \(f\colon x\to x'\) and \(g\colon y\to y'\),
+    \[
+        (g\otimes f)\circ\beta_{x,y}
+        =
+        \beta_{x',y'}\circ(f\otimes g).
+    \]
+\end{definition}
+
+\begin{example}[Super vector spaces]
+    In \(\operatorname{sVect}\), the braiding is the signed symmetry
+    \[
+        \beta_{V,W}(v\otimes w)
+        =
+        (-1)^{|v||w|}w\otimes v
+    \]
+    for homogeneous vectors \(v,w\).
+\end{example}
+
+\begin{definition}[Symmetric braiding]
+    A braided monoidal category \((\Cc,\otimes,\beta)\) is \emph{symmetric}
+    if
+    \[
+        \beta_{y,x}\circ\beta_{x,y}
+        =
+        \id_{x\otimes y}
+    \]
+    for all objects \(x,y\in\Cc\).
+\end{definition}
+
+\paragraph{Ordering sites.}
+Let \(\Cc\) be a unitary braided fusion category and let \(\Lambda\) be an
+\(N\times N\) square of sites. For an object \(A\in\Cc\), one wants to make
+\[
+    \Lambda\longmapsto \End_{\Cc}(A^{\otimes\Lambda})
+\]
+independent of an arbitrary ordering of the sites. If an ordering is written
+\(u=1,\ldots,N^2\), the corresponding tensor word has the form
+\[
+    A^{\otimes\Lambda}
+    =
+    A_{u_1}\otimes\cdots\otimes A_{u_{N^2}}.
+\]
+A permutation \(\sigma\in S_{N^2}\) is implemented by a braid made out of the
+elementary braidings:
+\[
+    u_\sigma\colon
+    A_{u_1}\otimes\cdots\otimes A_{u_{N^2}}
+    \longrightarrow
+    A_{u_{\sigma(1)}}\otimes\cdots\otimes A_{u_{\sigma(N^2)}}.
+\]
+The braid relations give
+\[
+    u_{\sigma'\sigma}=u_{\sigma'}u_\sigma,
+\]
+so changing the planar ``straightening'' of the square lattice gives canonically
+identified endomorphism algebras:
+\[
+\begin{tikzpicture}[
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    >=stealth,
+    site/.style={circle, fill=black, inner sep=1.35pt},
+    lab/.style={font=\scriptsize}
+]
+    \begin{scope}[xshift=-3.8cm]
+        \foreach \x in {0,0.7,1.4} {
+            \foreach \y in {0,0.7,1.4} {
+                \node[site] at (\x,\y) {};
+            }
+        }
+        \draw[thick] (0,0)--(1.4,0)--(1.4,1.4)--(0,1.4)--cycle;
+        \draw[thick] (0.7,0)--(0.7,1.4);
+        \draw[thick] (0,0.7)--(1.4,0.7);
+        \node[lab] at (0.7,-0.35) {\(\Lambda\)};
+    \end{scope}
+    \draw[->, thick] (-1.7,0.7) -- (-0.55,0.7) node[midway, above, lab] {\(h_1\)};
+    \begin{scope}[xshift=0.1cm, yshift=0.7cm]
+        \draw[thick] (-0.3,0)--(2.1,0);
+        \foreach \x in {-0.2,0.1,0.45,0.7,1.05,1.35,1.65,1.9} {
+            \node[site] at (\x,0) {};
+        }
+        \node[lab] at (0.9,-0.35) {\(I\)};
+    \end{scope}
+    \draw[->, thick] (2.7,0.7) -- (3.85,0.7) node[midway, above, lab] {\(\beta_{12}\)};
+    \begin{scope}[xshift=4.25cm, yshift=0.7cm]
+        \draw[thick] (-0.3,0)--(2.1,0);
+        \foreach \x in {-0.2,0.1,0.45,0.7,1.05,1.35,1.65,1.9} {
+            \node[site] at (\x,0) {};
+        }
+        \draw[very thick] (0.08,-0.2) to[out=80,in=100] (0.48,-0.2);
+        \node[lab] at (0.9,-0.35) {\(h_2(I)\)};
+    \end{scope}
+\end{tikzpicture}
+\]
+
+\paragraph{Local Hilbert space.}
+The Walker--Wang model is defined on a cubic lattice. At a vertex one sees six
+incident labels. The local Hilbert space is
+\[
+    H_v
+    =
+    \bigoplus_{a,b,c,d,e,f\in\Irr(\Cc)}
+    \Hom_{\Cc}(a\otimes b\otimes c,\ d\otimes e\otimes f).
+\]
+The six-valent vertex is pictured as:
+\[
+\begin{tikzpicture}[
+    scale=0.78,
+    line cap=round,
+    line join=round,
+    >=stealth,
+    edge/.style={very thick},
+    lab/.style={font=\scriptsize}
+]
+    \coordinate (v) at (0,0);
+    \fill (v) circle (2pt);
+    \draw[edge] (v) -- (-1.2,0) node[left, lab] {\(a\)};
+    \draw[edge] (v) -- (1.2,0) node[right, lab] {\(d\)};
+    \draw[edge] (v) -- (0,1.1) node[above, lab] {\(e\)};
+    \draw[edge] (v) -- (0,-1.1) node[below, lab] {\(b\)};
+    \draw[edge] (v) -- (-0.75,-0.75) node[below left, lab] {\(c\)};
+    \draw[edge] (v) -- (0.75,0.75) node[above right, lab] {\(f\)};
+    \node[lab] at (0.38,-0.28) {\(\xi\)};
+\end{tikzpicture}
+\qquad
+\xi\in \Hom_{\Cc}(a\otimes b\otimes c,\ d\otimes e\otimes f).
+\]
+The inner product is the graphical one obtained by gluing two such vertex
+tensors and evaluating the resulting closed diagram. For a finite region
+\(\Lambda\), the local observable algebra is
+\[
+    \Uc(\Lambda)
+    =
+    \bigotimes_{v\in\Lambda}B(H_v).
+\]
+
+\paragraph{Projections.}
+There are two families of local projections. First, an edge projection enforces
+matching labels on the two ends of every internal edge:
+\todo{Check this edge-projection diagram.}
+\[
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.68,
+    line cap=round,
+    line join=round,
+    >=stealth,
+    edge/.style={very thick},
+    lab/.style={font=\scriptsize}
+]
+    \begin{scope}[xshift=-3.7cm]
+        \node[circle, draw=black, very thick, minimum size=0.52cm] (v) at (-0.65,0) {\(\xi\)};
+        \node[circle, draw=black, very thick, minimum size=0.52cm] (w) at (0.65,0) {\(\eta\)};
+        \draw[edge] (v) -- node[above, lab] {\(a\)} node[below, lab] {\(a'\)} (w);
+        \draw[edge] (v) -- ++(-0.65,0.55);
+        \draw[edge] (v) -- ++(-0.65,-0.55);
+        \draw[edge] (w) -- ++(0.65,0.55);
+        \draw[edge] (w) -- ++(0.65,-0.55);
+    \end{scope}
+    \node at (-1.4,0) {\(\xmapsto{A_e}\)};
+    \begin{scope}[xshift=1.1cm]
+        \node[circle, draw=black, very thick, minimum size=0.52cm] (v) at (-0.65,0) {\(\xi\)};
+        \node[circle, draw=black, very thick, minimum size=0.52cm] (w) at (0.65,0) {\(\eta\)};
+        \draw[edge] (v) -- node[above, lab] {\(a\)} (w);
+        \draw[edge] (v) -- ++(-0.65,0.55);
+        \draw[edge] (v) -- ++(-0.65,-0.55);
+        \draw[edge] (w) -- ++(0.65,0.55);
+        \draw[edge] (w) -- ++(0.65,-0.55);
+    \end{scope}
+    \node[lab] at (3.05,0) {\(\delta_{a,a'}\)};
+\end{tikzpicture}
+\]
+Second, a plaquette projection inserts a loop labelled by a simple object and
+sums with quantum-dimension weights:
+\[
+    B_p
+    =
+    \frac{1}{\mathcal D_{\Cc}}
+    \sum_{r\in\Irr(\Cc)}d_r\,B_p^r,
+    \qquad
+    \mathcal D_{\Cc}:=\sum_{r\in\Irr(\Cc)}d_r^2.
+\]
+Here \(B_p^r\) is the operator which inserts an \(r\)-labelled loop around the
+plaquette:
+\todo{Fix this plaquette-insertion diagram.}
+\[
+\begin{tikzpicture}[
+    scale=0.78,
+    line cap=round,
+    line join=round,
+    >=stealth,
+    gridline/.style={draw=black!75, thick},
+    loop/.style={draw=magenta, very thick},
+    lab/.style={font=\scriptsize}
+]
+    \begin{scope}[xshift=-2.1cm]
+        \draw[gridline] (-1,-1) rectangle (1,1);
+        \draw[gridline] (-1,-1) -- (-1.55,-1.55);
+        \draw[gridline] (1,-1) -- (0.45,-1.55);
+        \draw[gridline] (-1,1) -- (-1.55,0.45);
+        \draw[gridline] (1,1) -- (0.45,0.45);
+        \node[lab] at (0,-1.35) {\(p\)};
+    \end{scope}
+    \node at (0,0) {\(\xmapsto{B_p^r}\)};
+    \begin{scope}[xshift=2.1cm]
+        \draw[gridline] (-1,-1) rectangle (1,1);
+        \draw[gridline] (-1,-1) -- (-1.55,-1.55);
+        \draw[gridline] (1,-1) -- (0.45,-1.55);
+        \draw[gridline] (-1,1) -- (-1.55,0.45);
+        \draw[gridline] (1,1) -- (0.45,0.45);
+        \draw[loop] (0,0) ellipse [x radius=0.92cm, y radius=0.52cm];
+        \node[lab, magenta] at (0.9,0.55) {\(r\)};
+    \end{scope}
+\end{tikzpicture}
+\]
+The ground-state projection on a finite region is the product of the edge and
+plaquette projections:
+\[
+    P_\Lambda
+    =
+    \left(\prod_{p\subset\Lambda}B_p\right)
+    \left(\prod_{e\subset\Lambda}A_e\right).
+\]
+
+\begin{theorem}[Boundary algebra of the Walker--Wang model]
+    Let \(H\) be a half-space with boundary \(K=\partial H\), and let
+    \(\Lambda\subset H\) be a finite region meeting the boundary in an interval
+    \(I=\Lambda\cap K\). For the Walker--Wang model associated to a unitary
+    braided fusion category \(\Cc\), the boundary algebra satisfies the LTO
+    axioms \(1\)--\(4\) with \(s=1\), and
+    \[
+        B(\Lambda\Subset_s\Delta)
+        =
+        F(I)
+        =
+        \End_{\Cc}\left(A^{\otimes I}\right),
+        \qquad
+        A:=\bigoplus_{a\in\Irr(\Cc)}a.
+    \]
+\end{theorem}

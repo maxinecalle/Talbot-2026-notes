@@ -13,8 +13,9 @@
 \RequirePackage{bbm}
 \RequirePackage{eucal}
 \RequirePackage{mathrsfs}
-\RequirePackage{braket}
 
+\usepackage{tikz-cd}
+\usepackage{braket}
 \usetikzlibrary{matrix,arrows,patterns,tqft}
 
 \tikzset{
@@ -56,6 +57,7 @@
     every tqft/.style={talbot tqft surface}
   }
 }
+
 
 \setitemize[1]{leftmargin=2em}
 \setenumerate[1]{leftmargin=*}
@@ -326,7 +328,17 @@
 \newcommand{\Hom}{\txt{Hom}}
 \newcommand{\Aut}{\txt{Aut}}
 \newcommand{\End}{\txt{End}}
-\newcommand{\Mat}{\txt{Mat}}
+\newcommand{\Hilb}{\txt{Hilb}}
+\newcommand{\UFC}{\txt{UFC}}
+\newcommand{\UMTC}{\txt{UMTC}}
+\newcommand{\loc}{\txt{loc}}
+\newcommand{\rev}{\txt{rev}}
+\newcommand{\can}{\txt{can}}
+\newcommand{\Endul}{\underline{\End}}
+\newcommand{\Homul}{\underline{\Hom}}
+\newcommand{\Bord}{\txt{Bord}}
+\newcommand{\dom}{\txt{dom}}
+\providecommand{\xmapsto}[1]{\xrightarrow{#1}}
 
 \DeclareMathOperator{\colimP}{colim}
 \DeclareMathOperator{\fib}{fib}
@@ -340,6 +352,8 @@
 \DeclareMathOperator{\Ind}{Ind}
 \DeclareMathOperator{\Irr}{Irr}
 \DeclareMathOperator{\Tot}{Tot}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\coev}{coev}
 
 \newcommand{\isoto}{\xrightarrow{\sim}}
 \newcommand{\isofrom}{\xleftarrow{\sim}}
@@ -361,11 +375,20 @@
 \newcommand{\sa}{\textrm{sa}}
 \newcommand{\coarse}{\textrm{coarse}}
 \def\sse{\subseteq}
-\newcommand{\Bord}{\txt{Bord}}
-\newcommand{\dom}{\txt{dom}}
 \newcommand{\triv}{\txt{triv}}
 \newcommand{\op}{\txt{op}}
 \newcommand{\univ}{\txt{univ}}
 \newcommand{\idemp}{\txt{idemp}}
 \newcommand{\cd}{\cdot}
 \newcommand{\angled}[1]{\langle #1 \rangle}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Bim}{Bim}
+\DeclareMathOperator{\DHR}{DHR}
+\DeclareMathOperator{\FDQC}{FDQC}
+\DeclareMathOperator{\Net}{Net}
+\DeclareMathOperator{\QCA}{QCA}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Vect}{Vec}
+\DeclareMathOperator{\Mat}{Mat}

@@ -1,0 +1,741 @@
+\section{Levin--Wen Models (Mickey Demos)}
+\begin{plan*} Here is a rough plan for the talk.
+    \begin{itemize}
+        \item Define Levin--Wen models
+        \begin{itemize}
+            \item Define quasilocal algebras \(U_{(\Lambda)}.\)
+            \item Define the net of projections \(\Pc_{\Lambda}\).
+        \end{itemize}
+        \item \((U_{(\Lambda)},\Pc_{\Lambda})\) satisfies the LTO axioms.
+        \item We will show that that the ground state space forms a skein module.
+    \end{itemize}
+\end{plan*}
+\subsection{Definition of Levin--Wen Models}
+We will need the following ingredients to define Levin--Wen models:
+\begin{itemize}
+    \item A U.F.C. \(\Xc\)
+    \item A directed graph.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[
+    scale=1.12,
+    >=stealth,
+    region/.style={
+        draw=red!65!black,
+        fill=red!18,
+        semithick,
+        fill opacity=0.35,
+        draw opacity=0.9
+    },
+    grid/.style={dashed, thick, black!65},
+    directed/.style={grid, ->, shorten >=4pt},
+    node/.style={circle, fill=white, draw=black, inner sep=2.4pt},
+    lab/.style={font=\small}
+]
+  % Local red regions.
+  \foreach \x/\y in {0/2,1/2,2/2,0/1,1/1,2/1,0/0,1/0,2/0} {
+      \begin{scope}[shift={(\x,\y)}]
+      \draw[region, rounded corners=3pt]
+          (-0.12,-0.38) -- (0.12,-0.38)
+          -- (0.12,-0.12) -- (0.38,-0.12)
+          -- (0.38,0.12) -- (0.12,0.12)
+          -- (0.12,0.38) -- (-0.12,0.38)
+          -- (-0.12,0.12) -- (-0.38,0.12)
+          -- (-0.38,-0.12) -- (-0.12,-0.12)
+          -- cycle;
+      \end{scope}
+  }
+
+  % Dashed lattice.
+  \foreach \row in {0,1,2} {
+    \draw[grid] (-0.75,\row) -- (2.75,\row);
+  }
+  \foreach \col in {0,1,2} {
+    \draw[grid] (\col,-0.75) -- (\col,2.75);
+  }
+
+  % 4 directed edges adjacent to V=(1,1)
+  \draw[directed] (0,1) -- (1,1)
+    node[below, midway, lab] {$a$};
+  \draw[directed] (1,1) -- (2,1)
+    node[below, midway, lab] {$d$};
+  \draw[directed] (1,2) -- (1,1)
+    node[left,  midway, lab] {$c$};
+  \draw[directed] (1,1) -- (1,0)
+    node[left,  midway, lab] {$b$};
+
+  % Nodes drawn last so white fill covers arrow tails.
+  \foreach \col in {0,1,2} {
+    \foreach \row in {0,1,2} {
+      \node[node] at (\col,\row) {};
+    }
+  }
+  \fill (1,1) circle (2.4pt);
+  \node[above right, lab] at (1,1) {$V$};
+\end{tikzpicture}
+\end{center}
+
+
+
+
+We have \[h_V:=\bigoplus_{a,b,c,d\in\Irr(\Xc)} \Xc(a\otimes b\to c\otimes d).\]
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.7,
+    line cap=round,
+    line join=round,
+    edge/.style={->, very thick},
+    plain edge/.style={very thick},
+    vertex/.style={circle, fill=black, inner sep=1.7pt},
+    box/.style={draw=black, very thick, fill=gray!8},
+    label/.style={font=\large, inner sep=1.5pt}
+]
+    \node[vertex] (v) at (0,0) {};
+    \draw[edge] (-1.45,0) -- (v);
+    \draw[edge] (v) -- (1.45,0);
+    \draw[edge] (0,-1.25) -- (v);
+    \draw[edge] (v) -- (0,1.25);
+    \node[label, below] at (-1.05,0) {\(a\)};
+    \node[label, below] at (1.05,0) {\(d\)};
+    \node[label, below] at (0,-1.25) {\(b\)};
+    \node[label, above] at (0,1.25) {\(c\)};
+
+    \node[label] at (2.65,0) {\(:=\)};
+
+    \draw[box] (3.95,-0.72) rectangle (6.45,0.72);
+    \node[label] at (5.20,0) {\(V\)};
+    \draw[edge] (4.45,-1.45) -- (4.45,-0.72);
+    \draw[edge] (5.95,-1.45) -- (5.95,-0.72);
+    \draw[edge] (4.45,0.72) -- (4.45,1.45);
+    \draw[edge] (5.95,0.72) -- (5.95,1.45);
+    \node[label, below] at (4.45,-1.45) {\(a\)};
+    \node[label, below] at (5.95,-1.45) {\(b\)};
+    \node[label, above] at (4.45,1.45) {\(c\)};
+    \node[label, above] at (5.95,1.45) {\(d\)};
+\end{tikzpicture}
+\end{center}
+A disk skein module with boundary labels in \(\Xc\) is the vector space of string diagrams in a disk modulo the graphical-calculus relations of \(\Xc\). Equivalently, with \(n\) marked boundary points,
+\[
+    S_{\Xc}(n)
+    :=
+    \bigoplus_{s_1,\ldots,s_n\in\Irr(\Xc)}
+    \Hom_{\Xc}(\bbm{1},s_1\otimes\cdots\otimes s_n).
+\]
+The following pictures use this skein-module notation.
+
+\[
+S_{\Xc}(n)
+=
+\left\{
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    box/.style={draw=black, very thick, fill=gray!8},
+    lab/.style={font=\scriptsize}
+]
+    \draw[box] (-1.05,-0.45) rectangle (1.05,0.45);
+    \draw[strand] (-0.72,0.45) -- (-0.72,1.18);
+    \draw[strand] (0,0.45) -- (0,1.18);
+    \draw[strand] (0.72,0.45) -- (0.72,1.18);
+    \node[lab, above] at (-0.72,1.18) {\(s_1\)};
+    \node[lab, above] at (0.72,1.18) {\(s_n\)};
+    \node[lab] at (0,0.86) {\(\cdots\)};
+\end{tikzpicture}
+\right\},
+\qquad
+\langle f\mid g\rangle
+=
+\frac{1}{\prod_i d_{s_i}}\,(f\circ g).
+\]
+\[
+S_{\Xc}(p,q)
+=
+\left\{
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    box/.style={draw=black, very thick, fill=gray!8},
+    lab/.style={font=\scriptsize}
+]
+    \draw[box] (-1.05,-0.45) rectangle (1.05,0.45);
+    \draw[strand] (-0.65,0.45) -- (-0.65,1.18);
+    \draw[strand] (0.65,0.45) -- (0.65,1.18);
+    \draw[strand] (-0.65,-0.45) -- (-0.65,-1.18);
+    \draw[strand] (0.65,-0.45) -- (0.65,-1.18);
+    \node[lab] at (0,0.86) {\(\cdots\)};
+    \node[lab] at (0,-0.86) {\(\cdots\)};
+    \node[lab, above] at (0.65,1.18) {\(p\)};
+    \node[lab, below] at (0.65,-1.18) {\(q\)};
+\end{tikzpicture}
+\right\}.
+\]
+
+
+
+
+We have the definition: \[\Hc_{\Tot}=\bigotimes_{v\in\Lambda} h_v.\]
+And the quantum local algebra is defined as:
+\[
+\Uc_{(\Lambda)}=\bigotimes_{v\in\Lambda} \Bc(h_v).
+\]
+
+\paragraph{Edges.}
+For an edge \(e\), define
+\[
+\begin{aligned}
+A_e\!\left(
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.48,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.6pt},
+    lab/.style={font=\scriptsize}
+]
+    \node[dot] (v) at (0,0) {};
+    \draw[strand] (-1.05,0) -- (v);
+    \draw[strand] (v) -- (1.05,0);
+    \draw[strand] (0,-1.05) -- (v);
+    \draw[strand] (v) -- (0,1.05);
+    \node[lab, left] at (-1.05,0) {\(b\)};
+    \node[lab, right] at (1.05,0) {\(d\)};
+    \node[lab, below] at (0,-1.05) {\(a\)};
+    \node[lab, above] at (0,1.05) {\(c\)};
+\end{tikzpicture}
+\otimes
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.48,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.6pt},
+    lab/.style={font=\scriptsize}
+]
+    \node[dot] (v) at (0,0) {};
+    \draw[strand] (-1.05,0) -- (v);
+    \draw[strand] (v) -- (1.05,0);
+    \draw[strand] (0,-1.05) -- (v);
+    \draw[strand] (v) -- (0,1.05);
+    \node[lab, left] at (-1.05,0) {\(b'\)};
+    \node[lab, right] at (1.05,0) {\(d'\)};
+    \node[lab, below] at (0,-1.05) {\(a'\)};
+    \node[lab, above] at (0,1.05) {\(c'\)};
+\end{tikzpicture}
+\right)
+&=
+\delta_{d,b'}
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.48,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.6pt},
+    lab/.style={font=\scriptsize}
+]
+    \node[dot] (u) at (0,0) {};
+    \node[dot] (v) at (1.55,0) {};
+    \draw[strand] (-1.05,0) -- (u) -- (v) -- (2.6,0);
+    \draw[strand] (0,-1.05) -- (u);
+    \draw[strand] (u) -- (0,1.05);
+    \draw[strand] (1.55,-1.05) -- (v);
+    \draw[strand] (v) -- (1.55,1.05);
+    \node[lab, left] at (-1.05,0) {\(b\)};
+    \node[lab, above] at (0,1.05) {\(c\)};
+    \node[lab, below] at (0,-1.05) {\(a\)};
+    \node[lab, above] at (1.55,1.05) {\(c'\)};
+    \node[lab, below] at (1.55,-1.05) {\(a'\)};
+    \node[lab, right] at (2.6,0) {\(d'\)};
+\end{tikzpicture}.
+\end{aligned}
+\]
+Define
+\[
+P_\Lambda^A:=\prod_{e\subset \Lambda} A_e.
+\]
+
+\paragraph{Gluing.}
+There is a gluing map
+\[
+\operatorname{gl}\colon
+S_{\Xc}(m+1)\otimes S_{\Xc}(n+1)
+\longrightarrow
+S_{\Xc}(m+n).
+\]
+\[
+\begin{tikzpicture}[
+    scale=0.7,
+    line cap=round,
+    line join=round,
+    strand/.style={very thick},
+    box/.style={draw=black, very thick, fill=gray!8},
+    lab/.style={font=\scriptsize},
+    op/.style={font=\large}
+]
+    \draw[box] (-5.7,-0.35) rectangle (-3.7,0.35);
+    \node[op] at (-4.7,0) {\(f\)};
+    \foreach \x in {-5.35,-4.9,-4.45,-4.0} {
+        \draw[strand] (\x,0.35) -- (\x,1.05);
+    }
+    \node[lab] at (-4.65,0.78) {\(\cdots\)};
+    \node[lab, above] at (-4.0,1.05) {\(f_{m+1}\)};
+
+    \node[op] at (-2.95,0.12) {\(\otimes\)};
+
+    \draw[box] (-2.25,-0.35) rectangle (-0.25,0.35);
+    \node[op] at (-1.25,0) {\(g\)};
+    \foreach \x in {-1.95,-1.5,-1.05,-0.6} {
+        \draw[strand] (\x,0.35) -- (\x,1.05);
+    }
+    \node[lab, above] at (-1.95,1.05) {\(g_1\)};
+    \node[lab] at (-1.25,0.78) {\(\cdots\)};
+
+    \draw[->, very thick] (0.3,0.12) -- (1.35,0.12);
+
+    \draw[box] (1.9,-0.35) rectangle (3.9,0.35);
+    \node[op] at (2.9,0) {\(f\)};
+    \foreach \x in {2.25,2.7,3.15} {
+        \draw[strand] (\x,0.35) -- (\x,1.05);
+    }
+    \node[lab] at (2.7,0.78) {\(\cdots\)};
+
+    \draw[box] (4.85,-0.35) rectangle (6.85,0.35);
+    \node[op] at (5.85,0) {\(g\)};
+    \foreach \x in {5.6,6.05,6.5} {
+        \draw[strand] (\x,0.35) -- (\x,1.05);
+    }
+    \node[lab] at (6.05,0.78) {\(\cdots\)};
+
+    \draw[strand] (3.9,0.35)
+        .. controls (4.1,1.12) and (4.65,1.12) ..
+        (4.85,0.35);
+    \node[lab, below] at (4.38,-0.55) {\(\delta_{f_{m+1},g_1}\)};
+\end{tikzpicture}
+\]
+If \(f\) and \(g\) are in an ONB, then
+\(\operatorname{gl}(f\otimes g)\) is again an element of the ONB, and
+\[
+\big\langle \operatorname{gl}(f\otimes g)\mid
+\operatorname{gl}(f'\otimes g')\big\rangle_S
+=
+\big\langle f\otimes g\mid f'\otimes g'\big\rangle_{h\otimes h}.
+\]
+
+\paragraph{Evaluation.}
+There is an evaluation map
+\[
+\operatorname{eval}\colon
+P_\Lambda^A\Hc_\Lambda
+\longrightarrow
+S_{\Xc}(L_\Lambda).
+\]
+\[
+\begin{tikzpicture}[
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    bdry/.style={font=\scriptsize, text=red!65!black},
+    lab/.style={font=\scriptsize},
+    box/.style={draw=black, very thick, fill=gray!8},
+    strand/.style={very thick}
+]
+    \begin{scope}[xshift=-4.5cm]
+        \draw[lattice] (-1.2,-1.1) rectangle (1.2,1.1);
+        \foreach \x in {-0.4,0.4} {
+            \draw[lattice] (\x,-1.1) -- (\x,1.1);
+        }
+        \foreach \y in {-0.37,0.37} {
+            \draw[lattice] (-1.2,\y) -- (1.2,\y);
+        }
+        \draw[->, thick] (-2.05,0.92) -- (-1.35,0.68);
+        \draw[->, thick] (-2.05,0.20) -- (-1.35,0.10);
+        \draw[->, thick] (-2.05,-0.52) -- (-1.35,-0.58);
+
+        \node[bdry, above] at (-0.82,1.12) {\(a_1\)};
+        \node[bdry, above] at (-0.20,1.12) {\(a_2\)};
+        \node[lab] at (0.42,1.12) {\(\cdots\)};
+        \node[bdry, right] at (1.22,-0.70) {\(a_n\)};
+
+        \node[bdry, left] at (-1.22,0.72) {\(b_1\)};
+        \node[bdry, left] at (-1.22,0.00) {\(b_2\)};
+        \node[lab] at (-1.55,-0.34) {\(\vdots\)};
+        \node[bdry, below] at (0.72,-1.12) {\(b_m\)};
+    \end{scope}
+
+    \node[font=\large] at (-1.1,0) {\(\longmapsto\)};
+
+    \begin{scope}[xshift=2.7cm]
+        \draw[box] (-1.45,-0.45) rectangle (1.45,0.45);
+        \node[font=\normalsize] at (0,0) {\(V\in\Hc_A\)};
+
+        \foreach \x in {-1.05,-0.35,0.35,1.05} {
+            \draw[strand] (\x,0.45) -- (\x,1.05);
+        }
+        \foreach \x in {-1.05,1.05} {
+            \draw[strand] (\x,-0.45) -- (\x,-1.05);
+        }
+        \node[bdry, above] at (-1.05,1.05) {\(a_1\)};
+        \node[lab] at (0,0.82) {\(\cdots\)};
+        \node[bdry, above] at (1.05,1.05) {\(a_n\)};
+        \node[bdry, below] at (-1.05,-1.05) {\(b_1\)};
+        \node[lab] at (0,-0.82) {\(\cdots\)};
+        \node[bdry, below] at (1.05,-1.05) {\(b_m\)};
+    \end{scope}
+\end{tikzpicture}
+\]
+
+\paragraph{Plaquette Projection.}
+For a plaquette \(p\),
+\[
+\begin{aligned}
+P_{(p)}^B\!\left(
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.52,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    lab/.style={font=\scriptsize}
+]
+    \draw[lattice] (-1.05,-1.05) rectangle (1.05,1.05);
+    \draw[lattice] (0,-1.05) -- (0,1.05);
+    \draw[lattice] (-1.05,0) -- (1.05,0);
+    \node[lab] at (0.52,0.52) {\(p\)};
+
+    \node[lab, above] at (-0.52,1.05) {\(\alpha\)};
+    \node[lab, above] at (0,1.05) {\(b\)};
+    \node[lab, above] at (0.52,1.05) {\(\beta\)};
+    \node[lab, left] at (-1.05,0.52) {\(\alpha\)};
+    \node[lab, left] at (-1.05,-0.52) {\(a\)};
+    \node[lab, right] at (1.05,0.52) {\(\beta\)};
+    \node[lab, right] at (1.05,-0.52) {\(c\)};
+    \node[lab, below] at (-0.52,-1.05) {\(\eta\)};
+    \node[lab, below] at (0,-1.05) {\(d\)};
+    \node[lab, below] at (0.52,-1.05) {\(\xi\)};
+\end{tikzpicture}
+\right)
+&=
+\frac{1}{\mathcal D_{\Xc}}
+\sum_{r\in\Irr(\Xc)}
+d_r
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.52,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    loop/.style={very thick, rounded corners=5pt},
+    lab/.style={font=\scriptsize}
+]
+    \draw[lattice] (-1.05,-1.05) rectangle (1.05,1.05);
+    \draw[lattice] (0,-1.25) -- (0,1.25);
+    \draw[lattice] (-1.25,0) -- (1.25,0);
+    \draw[loop] (-0.55,-0.55) rectangle (0.55,0.55);
+    \node[lab] at (0,0) {\(r\)};
+
+    \node[lab, above] at (0,1.25) {\(b\)};
+    \node[lab, left] at (-1.25,0) {\(a\)};
+    \node[lab, right] at (1.25,0) {\(c\)};
+    \node[lab, below] at (0,-1.25) {\(d\)};
+\end{tikzpicture}.
+\end{aligned}
+\]
+Here
+\[
+\mathcal D_{\Xc}:=\sum_{i\in\Irr(\Xc)}d_i^2.
+\]
+
+Expanding in the local ONB gives
+\[
+\begin{aligned}
+P_{(p)}^B(x)
+&=
+\frac{1}{\mathcal D_{\Xc}}
+\sum_{r,i,j,k,\ell}
+d_r\,
+\frac{\sqrt{d_i d_j d_k d_\ell}}
+     {d_r\sqrt{d_a d_b d_c d_d}}\,
+\begin{tikzpicture}[
+    baseline=-0.6ex,
+    scale=0.46,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    strand/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.3pt},
+    cell/.style={draw=black, thick, minimum size=5.5pt, inner sep=0pt},
+    lab/.style={font=\scriptsize}
+]
+    \draw[lattice] (-1.45,1.05) -- (1.45,1.05);
+    \draw[lattice] (-1.45,-1.05) -- (1.45,-1.05);
+    \draw[lattice] (-1.05,-1.35) -- (-1.05,1.35);
+    \draw[lattice] (1.05,-1.35) -- (1.05,1.35);
+
+    \node[dot] (lt) at (-1.05,1.05) {};
+    \node[dot] (lb) at (-1.05,-1.05) {};
+    \node[dot] (rt) at (1.05,1.05) {};
+    \node[dot] (rb) at (1.05,-1.05) {};
+    \node[cell] (u) at (-0.30,0.82) {};
+    \node[cell] (v) at (0.35,0.82) {};
+    \node[dot] (m1) at (-0.80,0.10) {};
+    \node[dot] (m2) at (0.78,0.10) {};
+    \node[dot] (x1) at (-0.35,-0.72) {};
+    \node[dot] (x2) at (0.45,-0.72) {};
+
+    \draw[strand] (lt) -- (m1) -- (x1) -- (x2) -- (m2) -- (rt);
+    \draw[strand] (m1) -- (u) -- (v) -- (m2);
+    \draw[strand] (x1) -- (lb);
+    \draw[strand] (x2) -- (rb);
+    \draw[strand] (v) -- (rt);
+
+    \node[lab, left] at (-1.05,0.35) {\(i\)};
+    \node[lab, above] at (-0.02,1.05) {\(j\)};
+    \node[lab, right] at (1.05,0.33) {\(k\)};
+    \node[lab, below] at (0.45,-1.05) {\(\ell\)};
+    \node[lab, below left] at (-0.88,0.08) {\(a\)};
+    \node[lab, below] at (0.03,0.82) {\(b\)};
+    \node[lab, below right] at (0.80,0.12) {\(c\)};
+    \node[lab, above] at (0.04,-0.72) {\(d\)};
+    \node[lab, below] at (-0.40,-0.92) {\(r\)};
+    \node[lab, below] at (0.50,-0.92) {\(r\)};
+\end{tikzpicture} \\
+&=
+\sum_y C(x,y)\,
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.50,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.3pt},
+    lab/.style={font=\scriptsize}
+]
+    \draw[lattice] (-0.8,-1.2) -- (-0.8,1.2);
+    \draw[lattice] (0.8,-1.2) -- (0.8,1.2);
+    \draw[lattice] (-1.1,-0.8) -- (1.1,-0.8);
+    \draw[lattice] (-1.1,0.8) -- (1.1,0.8);
+    \node[dot] at (-0.8,-0.8) {};
+    \node[dot] at (0.8,-0.8) {};
+    \node[dot] at (-0.8,0.8) {};
+    \node[dot] at (0.8,0.8) {};
+    \draw[very thick] (-0.8,-0.8) -- (0,0) -- (0.8,0.8);
+    \node[lab] at (0.12,0.12) {\(y\)};
+    \node[lab, below left] at (-0.8,-0.8) {\(1\)};
+    \node[lab, above left] at (-0.8,0.8) {\(2\)};
+    \node[lab, above right] at (0.8,0.8) {\(3\)};
+    \node[lab, below right] at (0.8,-0.8) {\(4\)};
+\end{tikzpicture}.
+\end{aligned}
+\]
+where \(x,y\in P^A\bigotimes_{q=1}^{4}h_q\).
+
+\paragraph{Fact.}
+For \(x,y,z\in\Irr(\Xc)\), the normalization convention is
+\[
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.55,
+    line cap=round,
+    line join=round,
+    box/.style={draw=black, very thick, fill=gray!8},
+    strand/.style={very thick},
+    lab/.style={font=\scriptsize}
+]
+    \draw[box] (-1.15,0.85) rectangle (1.15,1.35);
+    \node at (0,1.10) {\(g\)};
+    \draw[box] (-1.15,-1.35) rectangle (1.15,-0.85);
+    \node at (0,-1.10) {\(f\)};
+    \foreach \x/\lab in {-0.65/x,0/y,0.65/z} {
+        \draw[strand] (\x,-0.85) -- (\x,0.85);
+        \node[lab, above left] at (\x,0.05) {\(\lab\)};
+    }
+\end{tikzpicture}
+=
+\frac{1}{\sqrt{d_xd_yd_z}}\,
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.55,
+    line cap=round,
+    line join=round,
+    box/.style={draw=black, very thick, fill=gray!8},
+    strand/.style={very thick},
+    dot/.style={circle, fill=black, inner sep=1.3pt},
+    lab/.style={font=\scriptsize}
+]
+    \draw[box] (-1.05,1.05) rectangle (1.05,1.55);
+    \node at (0,1.30) {\(g\)};
+    \node[dot] (top) at (0,0.25) {};
+    \draw[strand] (-0.65,1.05) -- (top);
+    \draw[strand] (0,1.05) -- (top);
+    \draw[strand] (0.65,1.05) -- (top);
+    \node[lab] at (-0.72,0.50) {\(x\)};
+    \node[lab] at (0.12,0.70) {\(y\)};
+    \node[lab] at (0.70,0.50) {\(z\)};
+
+    \node[dot] (bot) at (0,-0.25) {};
+    \draw[box] (-1.05,-1.55) rectangle (1.05,-1.05);
+    \node at (0,-1.30) {\(f\)};
+    \draw[strand] (-0.65,-1.05) -- (bot);
+    \draw[strand] (0,-1.05) -- (bot);
+    \draw[strand] (0.65,-1.05) -- (bot);
+\end{tikzpicture}.
+\]
+Thus the coefficients in the plaquette expansion may be written as
+\[
+C(x,y)
+=
+\frac{\prod_{e\in E(p)}\delta_e}
+{\mathcal D_{\Xc}\prod_{e\in E(p)}d_e}.
+\]
+Graphically, reversing the loops interchanges the two local basis elements:
+\[
+\begin{tikzpicture}[
+    scale=0.62,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    loop/.style={red!65!black, very thick},
+    lab/.style={font=\scriptsize}
+]
+    \draw[lattice] (-1.4,-1.1) -- (2.25,-1.1);
+    \draw[lattice] (-1.4,0.35) -- (2.25,0.35);
+    \draw[lattice] (-1.0,-1.45) -- (-1.0,0.75);
+    \draw[lattice] (0.45,-1.45) -- (0.45,0.75);
+    \draw[lattice] (1.90,-1.45) -- (1.90,0.75);
+    \node[lab] at (-0.28,-0.40) {\(x\)};
+    \node[lab] at (1.17,-0.40) {\(y\)};
+
+    \draw[loop]
+        (-1.00,-1.10)
+        .. controls (-1.85,-0.45) and (-1.65,0.75) .. (-0.25,0.80)
+        .. controls (1.30,0.85) and (2.40,0.25) .. (2.15,-0.60)
+        .. controls (1.88,-1.48) and (0.70,-1.55) .. (0.45,-1.10);
+    \draw[loop]
+        (0.45,-1.10)
+        .. controls (0.25,-0.30) and (-0.75,-0.05) .. (-1.00,0.35)
+        .. controls (-1.20,0.95) and (0.20,1.05) .. (1.35,0.58)
+        .. controls (2.25,0.20) and (2.25,-0.80) .. (1.90,-1.10);
+\end{tikzpicture}
+\qquad\Longrightarrow\qquad
+C(x,y)=\overline{C(y,x)}.
+\]
+Consequently
+\[
+(B_p)^2=B_p,
+\qquad
+[B_p,B_q]=0 \quad \text{for } p\neq q.
+\]
+
+\paragraph{Net of Projections.}
+Define
+\[
+P_\Lambda
+:=
+\prod_{p\in\Lambda} B_p\,
+\prod_{\ell\in\Lambda} A_\ell
+=
+\left(\prod_{p\in\Lambda}B_p\right)P_\Lambda^A.
+\]
+
+\begin{theorem}[Liang Kong]
+On \(P_\Lambda^A\bigotimes_{v\in\Lambda}h_v\), the operator
+\(\prod_{p\in\Lambda}B_p\) acts as
+\[
+\mathcal D_{\Xc}^{-\eta}\operatorname{eval}^*\operatorname{eval}.
+\]
+\end{theorem}
+
+\paragraph{Boundary Intervals.}
+For a boundary interval \(I\), the corresponding boundary algebra is
+\[
+B(I)
+=
+\operatorname{End}_{\Xc}
+\left(
+\left(\bigoplus_{z\in\Irr(\Xc)} z\right)^{\otimes L(I)}
+\right).
+\]
+\[
+\begin{tikzpicture}[
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    region/.style={draw=red!60!black, very thick, rounded corners=4pt},
+    subregion/.style={draw=red!60!black, thick, rounded corners=3pt},
+    boundary/.style={red!60!black, dashed, very thick},
+    lab/.style={font=\scriptsize}
+]
+    \draw[region] (-2.2,-1.45) rectangle (2.2,1.45);
+    \draw[subregion] (-1.25,-0.72) rectangle (1.35,0.72);
+    \node[lab] at (0,0) {\(\Lambda\)};
+
+    \draw[boundary] (1.62,-1.12) -- (1.62,1.12);
+    \draw[decorate, decoration={brace, amplitude=5pt}]
+        (1.92,-1.12) -- (1.92,1.12)
+        node[midway, right=7pt, lab] {\(I\)};
+
+    \draw[red!60!black, thick] (-0.22,-1.18) -- (0.38,-1.18) -- (0.08,-0.78) -- cycle;
+    \node[lab, below] at (0.08,-1.18) {\(\Delta\)};
+\end{tikzpicture}
+\]
+
+\begin{example}[The product-state LTO]
+    Let \(L=\ZZ^2\) and put a copy of \(\CC^2\) at each lattice site. For a
+    finite region \(\Lambda\subset L\), set
+    \[
+        \Hc_\Lambda=\bigotimes_{v\in\Lambda}\CC^2,
+        \qquad
+        \Omega_\Lambda=\bigotimes_{v\in\Lambda}\ket{0}_v,
+        \qquad
+        \rho_\Lambda=\ket{\Omega_\Lambda}\bra{\Omega_\Lambda}.
+    \]
+    The projections \(\rho_\Lambda\) form a net of projections, and the local
+    algebra is
+    \[
+        \mathcal A(\Lambda)=\Bc(\Hc_\Lambda).
+    \]
+    If \(\Lambda\subseteq\Delta\), then
+    \[
+        \Hc_\Delta
+        \cong
+        \Hc_\Lambda\otimes\Hc_{\Delta\setminus\Lambda},
+        \qquad
+        \rho_\Delta
+        =
+        \rho_\Lambda\otimes\rho_{\Delta\setminus\Lambda}.
+    \]
+    Hence every local observable \(x\in\mathcal A(\Lambda)\) acts on the
+    \(\Delta\)-ground space by a scalar:
+    \[
+        \rho_\Delta x\rho_\Delta
+        =
+        \bra{\Omega_\Lambda}x\ket{\Omega_\Lambda}\rho_\Delta.
+    \]
+    Thus LTO2 is just the rank-one projection calculation. LTO1 is immediate
+    whenever \(\Lambda\) is nonempty, since \(\rho_\Lambda\neq 0\).
+\end{example}
+
+\begin{remark}[Boundary system in the product-state example]
+    In the product-state example all boundary algebras are scalar. Indeed, for
+    any supported pair \(\Lambda\Subset_s\Delta\),
+    \[
+        B(\Lambda\Subset_s\Delta)=\CC\rho_\Delta.
+    \]
+    Consequently the boundary net is the trivial one:
+    \[
+        B(I)=\CC.
+    \]
+    In this example the remaining LTO compatibility conditions are therefore
+    immediate.
+\end{remark}
+
+\clearpage

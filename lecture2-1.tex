@@ -1,0 +1,332 @@
+\section{Local Topological Order Axioms and Boundary Algebra (Shauly Ragimov)}
+
+The net of projections described in previous talks is a ``rule'' that tells us that the system should roughly be in the ``lowest energy'' state.
+
+\begin{setup}[Local observables]
+    Let \(\Lambda\) be the infinite system, for example a lattice or a
+    half-plane with boundary. For a finite region \(X\Subset\Lambda\), write
+    \[
+        \mathcal H_X=\bigotimes_{x\in X}\mathcal H_x,
+        \qquad
+        \mathcal A_X=\operatorname{End}(\mathcal H_X).
+    \]
+    If \(X\subset Y\), we regard an operator on \(X\) as an operator on \(Y\)
+    by tensoring with the identity outside \(X\):
+    \[
+        \iota_{X\subset Y}\colon \mathcal A_X\to \mathcal A_Y,
+        \qquad
+        a\longmapsto a\otimes \bbm{1}_{Y\setminus X}.
+    \]
+    Passing to the direct limit gives the algebra of local observables
+    \[
+        \mathcal A_{\mathrm{loc}}(\Lambda)
+        =
+        \bigcup_{X\Subset\Lambda}\mathcal A_X.
+    \]
+
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.92,
+        region/.style={draw=black, very thick, fill=gray!10},
+        finite/.style={draw=black, very thick, fill=gray!25},
+        lab/.style={font=\scriptsize, align=center}
+    ]
+        \draw[region] (-1.8,-1.25) rectangle (1.8,2.0);
+        \node[lab] at (0,1.4) {\(\Delta\)};
+        \draw[finite] (-1.2,-1.25) rectangle (1.2,0.4);
+        \node[lab] at (0,-0.35) {\(\Lambda\)};
+    \end{tikzpicture}
+    \end{center}
+\end{setup}
+
+\begin{definition}[Net of local algebras]
+    Let \(L=\ZZ^2\). A \emph{net of \(C^*\)-algebras on \(L\)} consists of a
+    \(C^*\)-algebra \(\mathcal A\) together with, for every finite
+    \(\Lambda\Subset L\), a \(C^*\)-subalgebra
+    \[
+        \mathcal A(\Lambda)\subset \mathcal A,
+    \]
+    satisfying:
+    \begin{enumerate}
+        \item each \(\mathcal A(\Lambda)\) is a \(C^*\)-algebra inside the
+            fixed ambient algebra \(\mathcal A\);
+        \item if \(\Lambda\subset\Delta\), then
+            \[
+                \mathcal A(\Lambda)\subset \mathcal A(\Delta);
+            \]
+        \item if \(\Lambda\cap\Delta=\varnothing\), then the corresponding
+            local algebras commute:
+            \[
+                [\mathcal A(\Lambda),\mathcal A(\Delta)]=0;
+            \]
+        \item the local algebras exhaust \(\mathcal A\) in norm:
+            \[
+                \overline{\bigcup_{\Lambda\Subset L}\mathcal A(\Lambda)}
+                =
+                \mathcal A.
+            \]
+    \end{enumerate}
+\end{definition}
+
+\begin{plan*}
+    In this talk we will discuss the local topological order (LTO) framework, in particular, we will cover the following topics:
+    \begin{enumerate}
+        \item recall the setup of local observables and nets of projections;
+        \item state the LTO axioms precisely;
+        \item construct the associated boundary systems and boundary algebra;
+        \item work through examples.
+    \end{enumerate}
+\end{plan*}
+
+
+\begin{definition}[Net of projections]
+    Let \(\mathcal A\) be a net of local algebras on \(L=\ZZ^2\). A
+    \emph{net of projections} is an assignment
+    \[
+        \Lambda\longmapsto p_\Lambda
+    \]
+    for every finite region \(\Lambda\Subset L\), where
+    \(p_\Lambda\in\mathcal A(\Lambda)\) is an orthogonal projection:
+    \[
+        p_\Lambda=p_\Lambda^*=p_\Lambda^2.
+    \]
+    If \(\Lambda\subset\Delta\), then the projection for the larger region
+    refines the projection for the smaller region:
+    \[
+        p_\Delta
+        \leq
+        p_\Lambda\otimes \bbm{1}_{\Delta\setminus\Lambda}
+        \qquad\text{inside }\mathcal A(\Delta).
+    \]
+    Equivalently,
+    \[
+        \operatorname{Ran}(p_\Delta)
+        \subset
+        \operatorname{Ran}
+        \bigl(p_\Lambda\otimes \bbm{1}_{\Delta\setminus\Lambda}\bigr).
+    \]
+
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.9,
+        outer/.style={draw=black, very thick, fill=gray!8},
+        inner/.style={draw=black, very thick, fill=gray!25},
+        dot/.style={circle, fill=black, inner sep=1.1pt},
+        lab/.style={font=\scriptsize, align=center}
+    ]
+        \draw[outer] (-2.2,-1.25) rectangle (1.35,1.25);
+        \draw[inner] (-1.40,-0.65) rectangle (0.55,0.55);
+        \foreach \x in {-1.85,-1.30,-0.75,-0.20,0.35,0.90}
+            \foreach \y in {-0.90,-0.35,0.20,0.75}
+                \node[dot] at (\x,\y) {};
+        \node[lab] at (-0.42,-0.02) {\(\Lambda\)};
+        \node[lab] at (1.00,0.98) {\(\Delta\)};
+
+        \node[lab] at (3.05,0.68) {\(\Lambda\mapsto p_\Lambda\)};
+        \node[lab] at (3.05,0.18) {orthogonal\\projection};
+        \draw[->, thick] (0.75,0.35) -- (2.25,0.45);
+        \node[lab] at (3.15,-0.70)
+            {\(\Lambda\subset\Delta\)\\
+            \(p_\Delta\leq p_\Lambda\otimes
+            \bbm{1}_{\Delta\setminus\Lambda}\)};
+    \end{tikzpicture}
+    \end{center}
+\end{definition}
+
+
+\begin{example}[The spin-chain net]
+    Let \(L=\ZZ\), and put a copy of \(\CC^2\) at each site. For an interval
+    \(\{1,\ldots,n\}\subset L\), the local algebra is
+    \[
+        \mathcal A(\{1,\ldots,n\})
+        =
+        \bigotimes_{i=1}^{n}M_2(\CC).
+    \]
+    One basic projection net is obtained by choosing the all-zero vector:
+    \[
+        p_{\{1,\ldots,n\}}
+        =
+        \ket{0,\ldots,0}\bra{0,\ldots,0}.
+    \]
+    Thus
+    \[
+        p_{\{1\}}=\ket{0}\bra{0},
+        \qquad
+        p_{\{1,2\}}=\ket{00}\bra{00}.
+    \]
+
+    The inclusions of local algebras are given by tensoring with identities.
+    For example,
+    \[
+        p_{\{1\}}\otimes \bbm{1}_2
+        =
+        \ket{0}\bra{0}\otimes \bbm{1}_2
+    \]
+    is the projection onto
+    \[
+        \operatorname{span}\{\ket{00},\ket{01}\}
+        \subset \CC^2\otimes\CC^2.
+    \]
+\end{example}
+
+
+\begin{definition}[\(s\)-support]
+    Let \(\Lambda,\Delta\subset L=\ZZ^d\) be rectangular regions in the
+    boundary setup. We say that \(\Delta\) \emph{\(s\)-supports}
+    \(\Lambda\), and write
+    \[
+        \Lambda\Subset_s\Delta,
+    \]
+    if:
+    \begin{enumerate}
+        \item \(\Lambda\subset\Delta\);
+        \item the common boundary face of \(\Lambda\) and \(\Delta\) is a
+            \((d-1)\)-dimensional rectangle;
+        \item every vertex \(v\in\Delta\setminus\Lambda\) is contained in an
+            \(s\)-cube lying entirely inside \(\Delta\setminus\Lambda\).
+    \end{enumerate}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.86,
+        big/.style={draw=black, very thick, fill=gray!8},
+        small/.style={draw=black, very thick, fill=gray!25},
+        cube/.style={draw=black, thick, dashed},
+        lab/.style={font=\scriptsize, align=center}
+    ]
+        \draw[big] (-2.60,-1.10) rectangle (2.20,1.45);
+        \draw[small] (-2.60,-1.10) rectangle (-0.35,1.45);
+        \draw[very thick] (-2.85,-1.10) -- (2.45,-1.10);
+        \draw[cube] (0.15,-0.55) rectangle (1.25,0.55);
+        \node[lab] at (-1.48,0.18) {\(\Lambda\)};
+        \node[lab] at (1.55,1.10) {\(\Delta\)};
+        \node[lab] at (-0.35,-1.48) {common\\boundary face};
+        \node[lab] at (0.70,0) {\(s\)-cube};
+        \node[lab, align=left] at (4.10,0.35)
+            {\(\Lambda\Subset_s\Delta\)\\
+            means \(\Delta\setminus\Lambda\) has\\
+            controlled thickness};
+    \end{tikzpicture}
+    \end{center}
+\end{definition}
+
+
+\begin{remark}
+    There are two geometric pictures for the notation
+    \(\Lambda\Subset_s\Delta\). The first is an interior inclusion, where
+    \(\Lambda\) sits strictly inside \(\Delta\). The second is the boundary
+    version used for boundary algebras: \(\Lambda\) shares one boundary face
+    with \(\Delta\), and the extra collar \(\Delta\setminus\Lambda\) lies on
+    the side where the \(s\)-cubes fit.
+
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.88,
+        region/.style={draw=black, very thick, fill=gray!8},
+        subregion/.style={draw=black, very thick, fill=gray!25},
+        lab/.style={font=\scriptsize, align=center},
+        arrow/.style={->, thick}
+    ]
+        \begin{scope}[xshift=-3.25cm]
+            \draw[region] (-1.55,-1.00) rectangle (1.55,1.05);
+            \draw[subregion] (-0.95,-0.30) rectangle (0.95,0.35);
+            \node[lab] at (1.25,0.78) {\(\Delta\)};
+            \node[lab] at (0,0.03) {\(\Lambda\)};
+            \node[lab] at (0,-1.42) {interior case\\\(\Lambda\Subset_s\Delta\)};
+        \end{scope}
+
+        \begin{scope}[xshift=3.25cm]
+            \draw[region] (-1.55,-1.00) rectangle (1.55,1.05);
+            \draw[subregion] (-0.75,-1.00) rectangle (0.75,-0.12);
+            \node[lab] at (0.95,0.70) {\(\Delta\)};
+            \node[lab] at (0,-0.60) {\(\Lambda\)};
+            \draw[arrow] (1.92,0.10) -- (1.55,0.10);
+            \node[lab] at (0,-1.42) {boundary case\\\(\Lambda\Subset_s\Delta\)};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{remark}
+
+
+\begin{definition}[Boundary algebra for a supported pair]
+    For \(\Lambda\Subset_s\Delta\), define
+    \(B(\Lambda\Subset_s\Delta)\) to be the algebra of operators
+    \[
+        \rho_\Delta x\rho_\Delta
+    \]
+    where
+    \[
+        x\in \rho_\Lambda\mathcal A(\Lambda)\rho_\Lambda,
+    \]
+    subject to the following compatibility condition: for every finite region
+    \(\Delta'\) probing the same boundary slice, in the sense that
+    \[
+        \partial(\Lambda\cap\Delta')
+        =
+        \partial(\Delta\cap\Delta'),
+    \]
+    one has
+    \[
+        x\rho_{\Delta'}=\rho_{\Delta'}x.
+    \]
+    Equivalently,
+    \[
+        B(\Lambda\Subset_s\Delta)
+        =
+        \left\{
+            \rho_\Delta x\rho_\Delta
+            \ \middle|\
+            x\in \rho_\Lambda\mathcal A(\Lambda)\rho_\Lambda,\
+            x\rho_{\Delta'}=\rho_{\Delta'}x
+            \text{ for all such }\Delta'
+        \right\}.
+    \]
+\end{definition}
+
+
+\begin{definition}[LTO axioms]
+    Fix constants \(s,t>0\). A pair \((\mathcal A,\rho)\), consisting of a
+    net of local algebras and a net of projections, satisfies the
+    \emph{local topological order axioms} if the following conditions hold.
+    \begin{enumerate}[(LTO1)]
+        \item If \(\Lambda\) contains a \(t\)-cube, then
+            \[
+                \rho_\Lambda\neq 0.
+            \]
+        \item If \(\Lambda\Subset_s\Delta\), then local operators supported
+            on \(\Lambda\) act as scalars on the \(\Delta\)-ground space:
+            \[
+                \rho_\Delta\mathcal A(\Lambda)\rho_\Delta
+                =
+                \CC\rho_\Delta.
+            \]
+        \item If \(\Lambda\Subset_s\Delta\), then the corresponding boundary
+            algebra is already represented on the \(\Lambda\)-ground space:
+            \[
+                B(\Lambda\Subset_s\Delta)
+                =
+                \rho_\Lambda\mathcal A(\Lambda)\rho_\Lambda.
+            \]
+    \end{enumerate}
+\end{definition}
+
+
+% Append end
+
+
+\begin{axiom}[LTOW]
+     If \(\Lambda\Subset_s\Delta_1\sse \Delta_2\) and \(x\in B(\Lambda\Subset_s \Delta_1)\) then \(\rho_{\Delta_1}x\rho_{\Delta_2}\) if and only if \(x=0\).
+\end{axiom}
+\subsection{Boundary system}
+\begin{construction}
+Consider \(L=\ZZ^2\) we choose a half space \(K\) and \(I\subset K\) and assume that \((A,\rho)\) if system satisfying the LTO axioms. Choose \(\Lambda_I\) cutting and a cube for the LTO and \(\Lambda_I\Subset_s\Lambda_I\) such that \(\pd(\Lambda_I\cap \Delta_I)=I\).
+
+Then we define \(B(I)=B(\Lambda_I\Subset_s\Delta_I)\). By the LTO3 axiom this construction is indepenedent of \(\Lambda_I\). By axiom LTOW we see that this is independent of \(\Delta\). For \(I\sse J\) we have \(B(I)\sse B(J)\) by LTO axioms again we have:
+\[
+    B(I)=\vp_{\Delta_J}A(\Lambda_I)\vp_{\Delta_J}\sse P_{\Delta_J}A(\Lambda_I)P_{\Delta_J}=B(J).
+\]
+In addition we get that \([B(I),B(J)]=0\) for \(I\cap J=\emptyset\).
+\end{construction}
+\begin{example}
+    For \(L=\ZZ\) and \(\ket 0\in\CC^d\) we get \(A(\Lambda)=\bigotimes_{v\in\Lambda}\Mat(\CC^d)\).
+\end{example}

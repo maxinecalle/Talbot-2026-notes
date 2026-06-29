@@ -1,0 +1,405 @@
+\section{SymTFT and Sandwich Picture (Alex Pacun)}
+\subsection{Introduction and motivation}
+\begin{question}
+    What is the ``best'' way to talk about symmetry in quantum field theory?
+\end{question}
+\begin{example}
+    Encode \(G\)-representations on \(U\). Let \(\Ac=\CC[G]\). Then \(\Ac\otimes_\Ac L\) for some left module \(L\) defines a 2d TQFT.
+\end{example}
+\begin{answer}[Freed--Moore--Teleman]
+
+\end{answer}
+\begin{definition}
+    A domain wall bordism category:
+    \[
+        \Bord^{\dom}_{\{n+1,n\}}
+    \]
+    with objects \(n\)-dimensional manifolds with a label \(1\) or \(2\).
+    Morphisms are defined by \(n+1\)-dimensional manifolds with boundary and a codimension \(1\) submanifold which partitions \(M\) into two pieces labelled by \(1\) and \(2\).
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.95,
+        transform shape,
+        talbot tqft small,
+        domain label/.style={font=\large},
+        wall/.style={draw=black, very thick, line cap=round},
+        hatch/.style={draw=gray!55, thick, line cap=round}
+    ]
+        \begin{scope}[xshift=-2.2cm, rotate=90]
+            \pic[
+                /tikz/tqft/cobordism height=2.2cm,
+                /tikz/tqft/circle x radius=0.72cm,
+                /tikz/tqft/circle y radius=0.21cm,
+                /tikz/tqft/genus=1,
+                /tikz/tqft/cobordism/.append style={fill=gray!8},
+                /tikz/tqft/every boundary component/.append style={fill=gray!8},
+                tqft/cylinder
+            ];
+        \end{scope}
+        \begin{scope}[xshift=0cm, rotate=90]
+            \pic[
+                /tikz/tqft/cobordism height=2.2cm,
+                /tikz/tqft/circle x radius=0.72cm,
+                /tikz/tqft/circle y radius=0.21cm,
+                /tikz/tqft/genus=1,
+                /tikz/tqft/cobordism/.append style={fill=gray!8},
+                /tikz/tqft/every boundary component/.append style={fill=gray!8},
+                tqft/cylinder
+            ];
+        \end{scope}
+
+        \draw[wall] (0,-0.92)
+            .. controls (0.13,-0.34) and (-0.13,0.34) .. (0,0.92);
+        \node[domain label] at (-1.62,-0.35) {\(\sigma_1\)};
+        \node[domain label] at (1.68,-0.35) {\(\sigma_2\)};
+
+        \foreach \x in {-1.78,-1.38,-0.98,-0.58,0.62,1.02,1.42,1.82} {
+            \draw[hatch] (\x,-0.58) -- ++(0.28,0.72);
+        }
+    \end{tikzpicture}
+    \caption{A domain-wall bordism separates regions labelled by the two
+    field theories \(\sigma_1\) and \(\sigma_2\).}
+\end{figure}
+
+For \(i=1,2\), let
+\[
+    \iota_i\colon \Bord_{\{n+1,n\}}
+        \longrightarrow \Bord^{\dom}_{\{n+1,n\}}
+\]
+denote the inclusion of the ordinary bordism category whose regions are all
+labelled by \(i\). Say we have two field theories \(\sigma_1,\sigma_2\). We
+say that a \emph{domain wall theory} between \(\sigma_1\) and \(\sigma_2\) is a
+field theory
+\[
+    F\colon \Bord^{\dom}_{\{n+1,n\}}\longrightarrow \Cc
+    \qquad\text{such that}\qquad
+    F\circ \iota_i=\sigma_i \quad (i=1,2).
+\]
+
+Say we have a \(n\)-dimensional manifold \(M\), then we can take \(M\times I^{\dom}\).
+
+\[
+\begin{tikzpicture}
+    \draw (-3,0) -- (3,0);
+    \filldraw (0,0) circle (2pt);
+    \draw[dashed] (0,0) -- (0,1.5);
+    \node[below] at (-1.5,0) {$M_x$};
+    \node[above right] at (0.2,1.5) {$\mathcal{M}$};
+    \node[right] at (3,0) {$I^{\dom}$};
+\end{tikzpicture}
+\]
+
+We get
+\[
+    F(M\times I^{\dom})
+    \leadsto
+    \text{a map of theories } \sigma_1(M)\to \sigma_2(M).
+\]
+
+\begin{exs}
+    If \(F\) is a domain-wall theory from \(\sigma_1\) to \(\sigma_2\) such
+    that \(\sigma_1=\CC\), we call this a right \(F\)-module.
+
+    If \(\sigma_1=\CC\) and \(\sigma_2=\CC\), we call this a bimodule. In
+    this case there is no nontrivial bulk information, except at the boundary,
+    i.e. a field theory one dimension lower.
+\end{exs}
+
+\subsection{Modules and lattice models}
+\begin{idea}
+    One way to package the construction is to think of a topological piece
+    and a geometric piece as two modules over the same topological theory
+    \(\sigma\). Schematically, the board formula was
+    \[
+        \widetilde{\CC[\widetilde G]}
+        \otimes_{\sigma[\widetilde G]} L
+        \simeq U.
+    \]
+    The object \(P\) should be regarded as a right topological
+    \(\sigma\)-module, and \(\widetilde F\) as a left geometric, or physical,
+    \(\sigma\)-module. The coupled theory has the form
+    \[
+        P\otimes_{\sigma}\widetilde F.
+    \]
+\end{idea}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.82,
+        transform shape,
+        talbot tqft small,
+        label/.style={font=\small},
+        region label/.style={font=\normalsize},
+        wall/.style={draw=black, very thick, line cap=round},
+        handle body/.style={draw=black, very thick, fill=gray!8, line cap=round, line join=round},
+        hatch/.style={draw=gray!55, thick, line cap=round},
+        arrow/.style={->, very thick, line cap=round},
+        tqft handle mark/.style={
+            /tikz/tqft/cobordism height=0.82cm,
+            /tikz/tqft/circle x radius=0.27cm,
+            /tikz/tqft/circle y radius=0.11cm,
+            /tikz/tqft/genus=1,
+            /tikz/tqft/cobordism/.append style={draw=none, fill=none},
+            /tikz/tqft/every boundary component/.append style={draw=none, fill=none},
+            /tikz/tqft/every lower boundary component/.append style={draw=none},
+            /tikz/tqft/every upper boundary component/.append style={draw=none},
+            /tikz/tqft/genus style/.append style={draw=black, very thick}
+        }
+    ]
+        \node[label] at (-4.30,1.45) {form: \(P\otimes_{\sigma}\widetilde F\)};
+
+        \draw[handle body]
+            (-4.50,0.82)
+            .. controls (-4.92,1.12) and (-5.75,1.00) .. (-5.95,0.42)
+            .. controls (-6.12,-0.10) and (-5.72,-0.56) .. (-5.08,-0.50)
+            .. controls (-4.68,-0.46) and (-4.46,-0.25) .. (-4.50,-0.28)
+            .. controls (-4.66,0.03) and (-4.65,0.55) .. cycle;
+        \draw[wall, dashed] (-4.48,-0.35) -- (-4.48,0.85);
+        \begin{scope}[shift={(-5.26cm,0.18cm)}, rotate=90]
+            \pic[tqft/cylinder, /tikz/tqft handle mark];
+        \end{scope}
+        \node[region label] at (-5.35,0.22) {\(\sigma\)};
+
+        \draw[wall] (-4.48,0.75) -- (-2.32,0.75);
+        \draw[wall] (-4.48,-0.25) -- (-2.32,-0.25);
+        \draw[wall, dashed] (-2.32,-0.25) -- (-2.32,0.75);
+        \node[label] at (-3.40,0.98) {\(P\)};
+        \node[region label] at (-3.40,0.24) {\(\sigma\)};
+
+        \draw[handle body]
+            (-2.32,0.76)
+            .. controls (-1.88,1.18) and (-0.78,1.25) .. (-0.18,0.62)
+            .. controls (0.48,-0.04) and (0.08,-0.92) .. (-0.90,-0.90)
+            .. controls (-1.70,-0.88) and (-2.18,-0.48) .. (-2.32,-0.25)
+            .. controls (-2.14,0.05) and (-2.13,0.52) .. cycle;
+        \begin{scope}[shift={(-0.92cm,0.20cm)}, rotate=90]
+            \pic[tqft/cylinder, /tikz/tqft handle mark];
+        \end{scope}
+        \node[label] at (-1.25,1.03) {\(\widetilde F\)};
+        \node[region label] at (-0.45,0.34) {\(\Cc\)};
+
+        \draw[arrow] (1.05,0.28) -- node[label, above] {shrink} (2.60,0.28);
+
+        \draw[handle body]
+            (4.50,0.82)
+            .. controls (4.08,1.10) and (3.20,0.98) .. (3.02,0.40)
+            .. controls (2.86,-0.12) and (3.30,-0.55) .. (3.92,-0.46)
+            .. controls (4.28,-0.40) and (4.45,-0.18) .. (4.50,-0.24)
+            .. controls (4.34,0.06) and (4.34,0.55) .. cycle;
+        \draw[handle body]
+            (4.50,0.82)
+            .. controls (4.92,1.18) and (5.84,1.14) .. (6.16,0.54)
+            .. controls (6.48,-0.08) and (6.06,-0.70) .. (5.32,-0.63)
+            .. controls (4.88,-0.59) and (4.62,-0.31) .. (4.50,-0.24)
+            .. controls (4.66,0.08) and (4.66,0.54) .. cycle;
+        \draw[wall, dashed] (4.50,-0.32) -- (4.50,0.88);
+        \begin{scope}[shift={(3.65cm,0.20cm)}, rotate=90]
+            \pic[tqft/cylinder, /tikz/tqft handle mark];
+        \end{scope}
+        \begin{scope}[shift={(5.42cm,0.23cm)}, rotate=90]
+            \pic[tqft/cylinder, /tikz/tqft handle mark];
+        \end{scope}
+        \node[region label] at (3.28,0.58) {\(\sigma\)};
+        \node[region label] at (5.72,0.58) {\(\sigma\)};
+        \foreach \x in {3.15,3.55,5.38,5.78} {
+            \draw[hatch] (\x,-0.18) -- ++(0.20,0.45);
+        }
+    \end{tikzpicture}
+    \caption[Coupling topological and geometric modules]{Coupling a right topological \(\sigma\)-module \(P\) to a left
+    geometric \(\sigma\)-module \(\widetilde F\), then shrinking away the
+    geometric thickness.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.88,
+        transform shape,
+        boundary/.style={draw=black, very thick},
+        subregion/.style={draw=black, thick},
+        arrow/.style={->, very thick, line cap=round},
+        label/.style={font=\large},
+        small label/.style={font=\small}
+    ]
+        \node[label] at (0.15,2.10)
+            {How do we interpret this in lattice models?};
+
+        \draw[boundary] (-4.65,-1.60) rectangle (-1.85,1.45);
+        \draw[subregion] (-4.65,0.86) -- (-1.85,0.86);
+        \draw[subregion] (-4.65,-0.66) -- (-1.85,-0.66);
+        \draw[subregion] (-2.58,-0.66) -- (-2.58,0.86);
+        \node[label] at (-3.70,0.05) {\(A_I\)};
+        \node[label] at (-2.22,0.05) {\(B_I\)};
+        \node[small label, below left] at (-4.65,-1.60) {\(\Bc_{\mathrm{top}}\)};
+        \node[small label, below right] at (-1.85,-1.60) {\(\Bc_{\mathrm{phys}}\)};
+
+        \draw[arrow] (-1.25,0.05) -- (-0.05,0.05);
+
+        \draw[boundary] (1.20,-1.75) -- (1.20,1.55);
+        \draw[boundary] (1.00,0.62) -- (1.40,0.62);
+        \draw[boundary] (1.00,-0.52) -- (1.40,-0.52);
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick]
+            (1.48,-0.52) -- (1.48,0.62);
+        \node[label] at (2.15,0.05) {\(A_I\)};
+        \node[label] at (1.05,-2.15) {\(\Ac\)};
+    \end{tikzpicture}
+    \caption{A lattice-model interpretation: the algebra \(A_I\) in the
+    strip is compressed to the effective interval algebra.}
+\end{figure}
+
+\begin{definition}[Quasilocal subalgebras]
+    Let \(\Ac\) be a quasilocal algebra. A subalgebra \(\Bc\subset \Ac\) is a
+    \emph{quasilocal subalgebra} if, for every interval \(I\),
+    \[
+        \Bc_I:=\Bc\cap \Ac_I
+    \]
+    is a local subalgebra and
+    \[
+        \bigcup_I \Bc_I
+    \]
+    is dense in \(\Bc\). Such a subalgebra is also called an inclusion of
+    quasilocal algebras.
+\end{definition}
+
+\begin{definition}[Conditional expectations]
+    For an inclusion \(\Bc\subset\Ac\) of quasilocal algebras, a
+    \emph{conditional expectation} is a unital completely positive map
+    \[
+        E\colon \Ac\to \Bc
+    \]
+    such that
+    \[
+        E^2=E,
+        \qquad
+        E(b_1ab_2)=b_1E(a)b_2
+    \]
+    for all \(a\in\Ac\) and \(b_1,b_2\in\Bc\).
+\end{definition}
+
+\begin{definition}[Local conditional expectations]
+    A conditional expectation \(E\colon\Ac\to\Bc\) is \emph{local} if, for
+    all sufficiently large intervals \(I\), there are elements
+    \(b_i\in \Ac_I\) such that, for every \(a\in \Ac_I\),
+    \[
+        a=\sum_i b_i\,E(b_i^*a).
+    \]
+\end{definition}
+
+\begin{definition}[Local subalgebras]
+    Let \(\Ac\) be a quasilocal algebra. A subalgebra \(\Bc\subset\Ac\) is a
+    \emph{local subalgebra} if it satisfies weak relative Haag duality and
+    admits a faithful local conditional expectation
+    \[
+        E\colon \Ac\to \Bc.
+    \]
+    Here faithful means that \(E(a^*a)=0\) implies \(a=0\).
+\end{definition}
+
+\begin{example}
+    Suppose a finite group \(G\) acts on an on-site Hilbert space \(U\).
+    Extracting the corresponding lattice model gives an action on the spin
+    chain algebra
+    \[
+        G\curvearrowright U
+        \xrightarrow{\mathrm{extract}}
+        G\curvearrowright
+        \Ac=\bigotimes_{x\in\ZZ} M_d(\CC).
+    \]
+    Then
+    \[
+        \Bc=\Ac^G,
+        \qquad
+        \Bc_I=\Ac_I^G
+    \]
+    is the motivating example of a local subalgebra.
+\end{example}
+
+\begin{theorem}
+    Suppose \(\Bc\) is a quasilocal algebra over \(\ZZ\) satisfying weak Haag
+    duality. Then any local extension
+    \[
+        \Bc\subset\Ac
+    \]
+    determines a connected commutative algebra object in
+    \(\operatorname{DHR}(\Bc)\). If \(\Bc\) satisfies strong Haag duality, then
+    the converse holds.
+\end{theorem}
+
+\begin{definition}[Right \(A\)-modules in \(\operatorname{DHR}(\Bc)\)]
+    Let \(A\) be an algebra object in \(\operatorname{DHR}(\Bc)\). Define
+    \(\operatorname{DHR}(\Bc)_A\) to be the category of right \(A\)-modules
+    internal to \(\operatorname{DHR}(\Bc)\). Thus an object is an object
+    \(X\in\operatorname{DHR}(\Bc)\) equipped with an action
+    \[
+        m_X\colon X\otimes A\to X
+    \]
+    satisfying the one-sided Frobenius, or module, identities
+    \[
+        m_X(m_X\otimes \mathrm{id}_A)
+        =
+        m_X(\mathrm{id}_X\otimes m_A),
+        \qquad
+        m_X(\mathrm{id}_X\otimes \eta_A)=\mathrm{id}_X,
+    \]
+    where associators are suppressed.
+\end{definition}
+
+\begin{definition}[\(A\)-\(A\)-bimodules]
+    Define
+    \[
+        {}_A\operatorname{DHR}(\Bc)_A
+    \]
+    to be the category of \(A\)-\(A\)-bimodules internal to
+    \(\operatorname{DHR}(\Bc)\). An object is \(X\in\operatorname{DHR}(\Bc)\)
+    with right and left actions
+    \[
+        m_X\colon X\otimes A\to X,
+        \qquad
+        n_X\colon A\otimes X\to X
+    \]
+    such that the right and left module identities hold and the two actions
+    commute:
+    \[
+        m_X(n_X\otimes \mathrm{id}_A)
+        =
+        n_X(\mathrm{id}_A\otimes m_X)
+        \colon A\otimes X\otimes A\to X.
+    \]
+\end{definition}
+
+\begin{construction}
+    The positive induction functor
+    \[
+        B_+\colon \operatorname{DHR}(\Bc)_A
+        \longrightarrow
+        {}_A\operatorname{DHR}(\Bc)_A
+    \]
+    keeps the right \(A\)-action \(m_X\) and uses the braiding to define the
+    left action
+    \[
+        n_X
+        =
+        m_X\circ c_{A,X}\colon A\otimes X\to X.
+    \]
+\end{construction}
+
+\begin{theorem}
+    The image
+    \[
+        B_+\bigl(\operatorname{DHR}(\Bc)_A\bigr)
+    \]
+    is the full tensor subcategory of \(A\)-\(A\)-bimodules for which there is
+    a ``nice'' centralizing basis with respect to the braiding. Moreover,
+    there is an equivalence
+    \[
+        \operatorname{DHR}(\Bc)
+        \simeq
+        \mathcal{Z}_{\mathrm{Dr}}\!\left(
+            B_+\bigl(\operatorname{DHR}(\Bc)_A\bigr)
+        \right).
+    \]
+\end{theorem}

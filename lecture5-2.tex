@@ -1,0 +1,429 @@
+%speaker: Ruizhi Liu
+%notetaker: Ruizhi Liu
+
+\section{Symmetric states (Ruizhi Liu)}\label{sec:talk5-2-symmetric-states}
+\subsection{States of operator algebras}
+
+This section reviews states on a unital $C^*$-algebra, their convex
+structure, and their relation to irreducible representations.
+
+\begin{definition}\label{def:state}
+Let $A$ be a unital $C^*$-algebra. A linear functional
+$\psi\colon A\to\mathbb{C}$ is called a \emph{state} if
+\begin{enumerate}
+    \item $\psi$ is positive, namely,
+    \[
+        \psi(a^*a)\geq 0
+        \qquad \text{for all } a\in A;
+    \]
+    \item $\psi$ is normalized, namely,
+    \[
+        \psi(1_A)=1.
+    \]
+\end{enumerate}
+The set of states on $A$ is denoted by $\mathcal{S}(A)$.
+\end{definition}
+
+If $\psi_0,\psi_1\in\mathcal{S}(A)$ and $t\in[0,1]$, then
+\[
+    \psi_t=(1-t)\psi_0+t\psi_1
+\]
+is again a state. Such a convex combination is called a
+\emph{mixture} of $\psi_0$ and $\psi_1$.
+
+\begin{proposition}
+The state space $\mathcal{S}(A)$ is convex.
+\end{proposition}
+
+The extremal points of the state space are called pure states.
+
+\begin{definition}\label{def:pure-state}
+A state $\psi\in\mathcal{S}(A)$ is called \emph{pure} if
+\[
+    \psi=(1-t)\psi_0+t\psi_1,
+    \qquad 0<t<1,
+\]
+with $\psi_0,\psi_1\in\mathcal{S}(A)$ implies
+\[
+    \psi_0=\psi_1=\psi.
+\]
+\end{definition}
+
+Pure states admit the following representation-theoretic
+characterization.
+
+\begin{theorem}\label{thm:irr=pure}
+Let $L^{2}(A,\psi)$ be the GNS representation
+associated with a state $\psi$. Then $\psi$ is pure if and only if
+its GNS representation is irreducible, equivalently,
+\[
+    \mathrm{End}_{A}(L^{2}(A,\psi))=\mathbb{C}\cdot \mathrm{id}
+\]
+\end{theorem}
+
+For quasi-local algebras, pure states also satisfy a spatial clustering
+property.
+
+\begin{theorem}[{\cite[Theorem~2.6.10]{bratteli2013operator1}}]
+\label{thm:pure-state-clustering}
+Let $A$ be a quasi-local algebra over an infinite lattice $\Lambda$, and let
+$\psi$ be a pure state on $A$. For every local observable $a\in A$ and
+every $\varepsilon>0$, there exists a finite set
+$\Gamma\subseteq\Lambda$ such that
+\[
+    \left|
+        \psi(ab)-\psi(a)\psi(b)
+    \right|
+    <\varepsilon\lVert a\rVert\lVert b\rVert
+\]
+for every $b\in A_{\Gamma^c}$.
+\end{theorem}
+
+% Thus, connected correlations between a fixed local observable and
+% observables supported sufficiently far away vanish uniformly. This
+% does not exclude spontaneous symmetry breaking: a symmetry-broken
+% phase may contain several mutually inequivalent pure clustering
+% states.
+
+We next recall a consequence of Kadison's transitivity theorem.
+
+\begin{theorem}[Kadison transitivity]\label{thm:kadison-transitivity}
+Let $\psi$ and $\varphi$ be pure states on a unital $C^*$-algebra $A$.
+Their GNS representations are unitarily equivalent,
+\[
+    \pi_\psi\simeq\pi_\varphi,
+\]
+if and only if there exists a unitary $u\in A$ such that
+\[
+    \psi=\varphi\circ\operatorname{Ad}_u,
+    \qquad
+    \operatorname{Ad}_u(a)=u^*au.
+\]
+\end{theorem}
+
+In other words, two pure states belong to the same representation
+sector precisely when they are related by a unitary contained in the
+quasi-local algebra. As an application, we will show that the
+all-spin-up and all-spin-down product states of the Ising chain define
+unitarily inequivalent GNS representations.
+
+Let
+\[
+A=\overline{\bigcup_{\Lambda\Subset\mathbb Z}A_\Lambda}^{\|\cdot\|},
+\qquad
+A_\Lambda=\bigotimes_{x\in\Lambda}M_2(\mathbb C),
+\]
+be the quasi-local algebra of the spin-$\frac12$ chain, where
+$\Lambda\Subset\mathbb Z$ means that $\Lambda$ is finite. Let
+$|{\uparrow}\rangle$ and $|\downarrow\rangle$ denote the eigenvectors of
+$\sigma^z$ with eigenvalues $+1$ and $-1$, respectively.
+
+Define the all-up and all-down product states
+$\omega_\uparrow,\omega_\downarrow\in S(A)$ by
+\[
+\omega_\uparrow\left(\bigotimes_{x\in\Lambda}a_x\right)
+=
+\prod_{x\in\Lambda}
+\langle\uparrow|a_x|\uparrow\rangle,
+\qquad
+\omega_\downarrow\left(\bigotimes_{x\in\Lambda}a_x\right)
+=
+\prod_{x\in\Lambda}
+\langle\downarrow|a_x|\downarrow\rangle
+\]
+for every finite $\Lambda\Subset\mathbb Z$ and
+$a_x\in M_2(\mathbb C)$. Equivalently, one may write
+\[\label{eq:SSB_gs}
+\omega_\uparrow
+=
+\bigotimes_{x\in\mathbb Z}
+\langle\uparrow|\,\cdot\,|\uparrow\rangle,
+\qquad
+\omega_\downarrow
+=
+\bigotimes_{x\in\mathbb Z}
+\langle\downarrow|\,\cdot\,|\downarrow\rangle.
+\]
+
+\begin{proposition}
+The GNS representations associated with $\omega_\uparrow$ and
+$\omega_\downarrow$ are not unitarily equivalent. In particular,
+the two states are disjoint.
+\end{proposition}
+
+\begin{proof}
+Both $\omega_\uparrow$ and $\omega_\downarrow$ are pure product
+states. Suppose, for contradiction, that their GNS representations
+are unitarily equivalent. By Kadison's transitivity theorem, there
+then exists a unitary $u\in A$ such that
+\[
+\omega_\downarrow
+=
+\omega_\uparrow\circ\operatorname{Ad}_u,
+\qquad
+\operatorname{Ad}_u(a)=u^*au.
+\]
+
+Since $A$ is quasi-local, for every $\varepsilon>0$ there exist a
+finite set $\Lambda\Subset\mathbb Z$ and a unitary
+$v\in A_\Lambda$ such that
+\[
+\|u-v\|<\varepsilon.
+\]
+Choose $x\notin\Lambda$, and let $\sigma_x^z\in A_{\{x\}}$ denote
+the Pauli $z$ operator at site $x$. Since $v$ is supported in
+$\Lambda$, it commutes with $\sigma_x^z$, and hence
+\[
+\operatorname{Ad}_v(\sigma_x^z)=\sigma_x^z.
+\]
+Consequently,
+\[
+\begin{aligned}
+\left\|
+\operatorname{Ad}_u(\sigma_x^z)-\sigma_x^z
+\right\|
+&=
+\left\|
+u^*\sigma_x^z u-v^*\sigma_x^z v
+\right\| \\
+&\leq 2\|u-v\|
+<2\varepsilon.
+\end{aligned}
+\]
+It follows that
+\[
+\begin{aligned}
+2
+&=
+\left|
+\omega_\downarrow(\sigma_x^z)
+-\omega_\uparrow(\sigma_x^z)
+\right| \\
+&=
+\left|
+\omega_\uparrow\bigl(
+\operatorname{Ad}_u(\sigma_x^z)-\sigma_x^z
+\bigr)
+\right| \\
+&\leq
+\left\|
+\operatorname{Ad}_u(\sigma_x^z)-\sigma_x^z
+\right\|
+<2\varepsilon.
+\end{aligned}
+\]
+Since $\varepsilon>0$ is arbitrary, this is impossible. Therefore,
+the GNS representations of $\omega_\uparrow$ and $\omega_\downarrow$
+are \textbf{not} unitarily equivalent.
+\end{proof}
+
+\subsection{Boundary states}
+
+The preceding discussion applies to general quasi-local
+\(C^*\)-algebras. We now specialize to a physical boundary subalgebra
+\[
+B\subseteq A,
+\]
+and denote the associated unitary fusion category of symmetries by
+\(\mathcal{C}\).
+
+Assume that \(\mathcal{C}\) acts on \(A\) by unital completely positive
+maps. More precisely, for each isomorphism class of simple objects
+\(X\in\operatorname{Irr}(\mathcal{C})\), let
+\[
+\lambda_X\colon A\longrightarrow A
+\]
+be a unital completely positive map. We require
+\[
+\lambda_{\mathbbm{1}}=\operatorname{id}_A,
+\]
+where \(\mathbbm{1}\) is the tensor unit of \(\mathcal{C}\), and that the
+maps are compatible with the fusion rules. With the standard
+normalization, this compatibility takes the form
+\[
+\lambda_X\circ\lambda_Y
+=
+\sum_{Z\in\operatorname{Irr}(\mathcal{C})}
+\frac{N_{XY}^{Z}d_Z}{d_Xd_Y}\,\lambda_Z,
+\]
+where
+\[
+X\otimes Y
+\cong
+\bigoplus_{Z\in\operatorname{Irr}(\mathcal{C})}
+N_{XY}^{Z}Z
+\]
+and \(d_X\) denotes the quantum dimension of \(X\). The identity
+\[
+d_Xd_Y
+=
+\sum_{Z\in\operatorname{Irr}(\mathcal{C})}
+N_{XY}^{Z}d_Z
+\]
+ensures that the coefficients in the above expression form a
+probability distribution.
+
+\begin{definition}
+A state \(\psi\in S(A)\) is called \(\mathcal{C}\)-symmetric if
+\[
+\psi\circ\lambda_X=\psi
+\]
+for every \(X\in\operatorname{Irr}(\mathcal{C})\).
+\end{definition}
+
+It is sufficient to impose the invariance condition on simple objects,
+since the action associated with an arbitrary object is determined by
+its decomposition into simple summands.
+
+In the special case
+\[
+\mathcal{C}=\operatorname{Vec}_G,
+\]
+where \(G\) is a finite group, the simple objects are indexed by
+\(g\in G\), all quantum dimensions are equal to \(1\), and
+\[
+g\otimes h=gh.
+\]
+The corresponding maps \(\lambda_g\) are \(^*\)-automorphisms satisfying
+\[
+\lambda_g\circ\lambda_h=\lambda_{gh}.
+\]
+Consequently, a state \(\psi\) is \(\operatorname{Vec}_G\)-symmetric
+precisely when it is \(G\)-invariant:
+\[
+\psi\circ\lambda_g=\psi,
+\qquad g\in G.
+\]
+
+We now specialize to the spin-\(\frac{1}{2}\) chain
+\[
+A=\overline{\bigcup_{\Lambda\Subset\mathbb{Z}}A_\Lambda}^{\|\cdot\|},
+\qquad
+A_\Lambda=\bigotimes_{i\in\Lambda}M_2(\mathbb{C}),
+\]
+equipped with the symmetry category
+\[
+\mathcal{C}=\operatorname{Vec}_{\mathbb{Z}_2}.
+\]
+The nontrivial element of \(\mathbb{Z}_2\) acts on each local algebra by
+\[
+\lambda|_{A_\Lambda}
+=
+\bigotimes_{i\in\Lambda}\operatorname{Ad}_{X},
+\qquad
+X=
+\begin{pmatrix}
+0 & 1\\
+1 & 0
+\end{pmatrix}.
+\]
+These local actions are compatible under inclusions of finite regions and
+therefore extend uniquely to a \(*\)-automorphism
+\(\lambda\colon A\to A\). In terms of the Pauli operators,
+\[
+\lambda(X_i)=X_i,
+\qquad
+\lambda(Z_i)=-Z_i,
+\qquad i\in\mathbb{Z}.
+\]
+Thus, \(\lambda\) defines an on-site \(\mathbb{Z}_2\)-action on \(A\).
+The corresponding SymTFT decomposition is illustrated in
+Fig.~\ref{fig:SymTFT_Z2}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/day5_Sandwich.png}
+    \caption{SymTFT description of the on-site \(\mathbb{Z}_2\)-action on
+    \(A\), with physical boundary algebra \(B=A^{\mathbb{Z}_2}\).}
+    \label{fig:SymTFT_Z2}
+\end{figure}
+
+As a motivating example, consider the one-dimensional transverse-field Ising
+model with the following Hamiltonian
+\[
+H=-\sum_{i\in\mathbb{Z}} Z_i Z_{i+1}
+  -h\sum_{i\in\mathbb{Z}} X_i,
+\qquad h\geq 0.
+\]
+The Hamiltonian is invariant under the on-site \(\mathbb{Z}_2\)-action
+\(\lambda\), since
+\[
+\lambda(Z_i Z_{i+1})=Z_i Z_{i+1},
+\qquad
+\lambda(X_i)=X_i.
+\]
+Although the Hamiltonian will not play an essential role for the SymTFT story, its phase
+diagram provides a useful physical picture; see
+Fig.~\ref{fig:phase_diagram}. See also e.g. Ref.~\cite{SciPostPhysLectNotes.82} for the derivation of such phase diagrams.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/day5_TFIM.png}
+    \caption{Phase diagram of the one-dimensional transverse-field Ising
+    model. For \(0\leq h<1\), the model lies in a gapped ferromagnetic phase
+    with two symmetry-breaking ground states. For \(h>1\), it has a unique
+    gapped paramagnetic ground state polarized along the transverse field.
+    The two phases are separated by the Ising critical point at \(h=1\).}
+    \label{fig:phase_diagram}
+\end{figure}
+
+Let \(\omega_{\uparrow}\) and \(\omega_{\downarrow}\) denote the two
+symmetry-breaking states in the ferromagnetic phase (see Eq.~(\ref{eq:SSB_gs})), related by
+\[
+\omega_{\downarrow}=\omega_{\uparrow}\circ\lambda.
+\]
+Their symmetric mixture is
+\[
+\omega=\frac{1}{2}
+\bigl(\omega_{\uparrow}+\omega_{\downarrow}\bigr).
+\]
+This state is mixed and fails to satisfy the clustering property. Indeed, if
+\[
+1=\omega_{\uparrow}(Z_0)
+  =-\omega_{\downarrow}(Z_0)\neq 0,
+\]
+then \(\omega(Z_i)=0\), whereas
+\[
+\lim_{|i-j|\to\infty}\omega(Z_iZ_j)=1
+\]
+
+Let \(B=A^{\mathbb{Z}_2}\) be the fixed-point algebra. Since every
+\(b\in B\) satisfies \(\lambda(b)=b\), one has
+\[
+\omega_{\uparrow}|_B
+=
+\omega_{\downarrow}|_B
+=
+\omega|_B.
+\]
+By Theorem~\ref{thm:irr=pure}, the restricted state \(\omega|_B\) is pure.
+
+For later use, we recall the following definitions from
+Ref.~\cite{CorOp25}.
+
+\begin{definition}\label{def:compact_connected}
+Let \(B\subseteq A\) be a physical boundary subalgebra, and let \(\phi\) be a
+symmetric state on \(A\). Denote its restriction to \(B\) by
+\[
+\phi_B:=\phi|_B.
+\]
+The state \(\phi\) is called
+\begin{enumerate}
+    \item \emph{compact} if
+    \[
+    \dim \operatorname{End}_B\!\left(L^2(B,\phi_B)\right)<\infty;
+    \]
+    \item \emph{connected} if \(\phi_B\) is pure, equivalently,
+    \[
+    \operatorname{End}_B\!\left(L^2(B,\phi_B)\right)\cong\mathbb{C}.
+    \]
+\end{enumerate}
+\end{definition}
+
+In the preceding example, \(\omega|_B\) is pure, and hence \(\omega\) is
+connected. Later, we associate to each boundary state a $Q$-system, equivalently a special commutative Frobenius algebra, and show that connected states give rise to connected $Q$-systems.
+
+
+
+\subsection{Local extension and DHR-bimodules}
+Actually, the DHR bimodule of $B=A^{\mathbb{Z_{2}}}$

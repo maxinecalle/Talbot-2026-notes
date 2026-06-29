@@ -1,0 +1,318 @@
+\section{Fusion spin chains (Frederick Mooers)}
+
+We start with the usual one-dimensional spin system. Let \(L=\ZZ\). To a
+finite interval \(I\subset L\) one assigns the local matrix algebra
+\[
+    I\longmapsto
+    \bigotimes_{v\in I}M_d(\CC)
+    \cong
+    \operatorname{End}\left((\CC^d)^{\otimes |I|}\right).
+\]
+If \(I\subseteq J\), then the corresponding inclusion
+\[
+    A_I\subseteq A_J
+\]
+is obtained by tensoring with identities on the sites in \(J\setminus I\).
+Writing \(J\setminus I=(J\setminus I)_-\sqcup(J\setminus I)_+\), this is
+schematically
+\[
+\begin{tikzpicture}[
+    baseline=-0.5ex,
+    scale=0.85,
+    >=stealth,
+    site/.style={circle, fill=black, inner sep=1.4pt},
+    interval/.style={very thick},
+    brace/.style={decorate, decoration={brace, amplitude=4pt}},
+    lower brace/.style={decorate, decoration={brace, amplitude=4pt, mirror}},
+    lab/.style={font=\scriptsize}
+]
+    \draw[interval] (-3.3,0) -- (3.3,0);
+    \foreach \x in {-2.5,-1.6,-0.55,0.35,1.20,2.05,2.80} {
+        \node[site] at (\x,0) {};
+    }
+    \draw[thick] (-3.3,-0.38) -- (-3.3,0.38);
+    \draw[thick] (3.3,-0.38) -- (3.3,0.38);
+    \draw[thick] (-0.85,-0.38) -- (-0.85,0.38);
+    \draw[thick] (1.52,-0.38) -- (1.52,0.38);
+
+    \draw[lower brace] (-3.3,-0.52) -- (-0.85,-0.52)
+        node[midway, below=5pt, lab] {\((J\setminus I)_-\)};
+    \draw[lower brace] (-0.85,-0.52) -- (1.52,-0.52)
+        node[midway, below=5pt, lab] {\(I\)};
+    \draw[lower brace] (1.52,-0.52) -- (3.3,-0.52)
+        node[midway, below=5pt, lab] {\((J\setminus I)_+\)};
+    \draw[brace] (-3.3,0.52) -- (3.3,0.52)
+        node[midway, above=5pt, lab] {\(J\)};
+\end{tikzpicture}
+\qquad
+f\longmapsto
+1_{(J\setminus I)_-}\otimes f\otimes 1_{(J\setminus I)_+}.
+\]
+
+\begin{definition}[Fusion spin chain]
+    Let \(\Cc\) be a unitary fusion category and let \(X\in\Cc\). The
+    \emph{fusion spin chain} associated to \((\Cc,X)\) is the net of finite
+    dimensional algebras
+    \[
+        A_I=A(\Cc,X)_I
+        :=
+        \operatorname{End}_{\Cc}\left(X^{\otimes I}\right),
+    \]
+    indexed by finite intervals \(I\subset\ZZ\). If
+    \(I=[a,b]\subseteq[c,d]=J\), the inclusion \(A_I\subseteq A_J\) is given by
+    tensoring with identity morphisms on the left and right complements:
+    \[
+        f\longmapsto
+        1_{X^{\otimes(c,\ldots,a-1)}}\otimes
+        f\otimes
+        1_{X^{\otimes(b+1,\ldots,d)}}.
+    \]
+\end{definition}
+
+\begin{remark}[Decomposing the chain algebra]
+    If
+    \[
+        X=\bigoplus_{c\in \operatorname{supp}(X)}c
+    \]
+    is a sum of irreducible objects, then
+    \[
+        \operatorname{End}_{\Cc}\left(X^{\otimes n}\right)
+        \cong
+        \bigoplus_{\substack{
+            c_1,\ldots,c_n\in \operatorname{supp}(X)\\
+            c'_1,\ldots,c'_n\in \operatorname{supp}(X)
+        }}
+        \Hom_{\Cc}
+        \left(
+            c_1\otimes\cdots\otimes c_n,\,
+            c'_1\otimes\cdots\otimes c'_n
+        \right).
+    \]
+    In particular, for the regular choice
+    \[
+        X_{\mathrm{tot}}:=\bigoplus_{c\in\Irr(\Cc)}c,
+    \]
+    the direct sum runs over all simple boundary labels.
+\end{remark}
+
+\begin{theorem}[Boundary algebra of the Levin--Wen model]
+    The boundary algebra of the Levin--Wen model associated to \(\Cc\) is the
+    fusion spin chain for the regular object:
+    \[
+        B(I)\cong A(\Cc,X_{\mathrm{tot}})_I
+        =
+        \operatorname{End}_{\Cc}\left(X_{\mathrm{tot}}^{\otimes I}\right).
+    \]
+\end{theorem}
+
+\paragraph{Evaluation Picture.}
+The mechanism is the evaluation map which turns the lattice degrees of freedom
+inside a collar into a boundary string diagram. Schematically,
+\[
+\begin{tikzpicture}[
+    scale=0.72,
+    line cap=round,
+    line join=round,
+    lattice/.style={very thick},
+    box/.style={draw=black, very thick, rounded corners=2pt, fill=gray!8},
+    strand/.style={very thick},
+    lab/.style={font=\scriptsize}
+]
+    \begin{scope}[xshift=-4.8cm]
+        \draw[lattice] (-1.6,-1.1) rectangle (1.6,1.1);
+        \draw[lattice] (-0.55,-1.1) -- (-0.55,1.1);
+        \draw[lattice] (0.55,-1.1) -- (0.55,1.1);
+        \draw[lattice] (-1.6,0) -- (1.6,0);
+
+        \foreach \p in {(-1.6,-1.1),(-0.55,-1.1),(0.55,-1.1),(1.6,-1.1),
+                       (-1.6,0),(-0.55,0),(0.55,0),(1.6,0),
+                       (-1.6,1.1),(-0.55,1.1),(0.55,1.1),(1.6,1.1)} {
+            \fill \p circle (1.5pt);
+        }
+
+        \node[lab, left] at (-1.6,0.55) {\(a\)};
+        \node[lab, left] at (-1.6,-0.55) {\(b\)};
+        \node[lab, below] at (-0.55,-1.1) {\(c\)};
+        \node[lab, below] at (0.55,-1.1) {\(d\)};
+        \node[lab, right] at (1.6,-0.55) {\(h\)};
+        \node[lab, right] at (1.6,0.55) {\(g\)};
+        \node[lab, above] at (-0.55,1.1) {\(e\)};
+        \node[lab, above] at (0.55,1.1) {\(f\)};
+
+        \node[lab, text=teal!70!black] at (-0.55,0.55) {\(p\)};
+        \node[lab, text=teal!70!black] at (-0.55,-0.55) {\(q\)};
+        \node[lab, text=teal!70!black] at (0.55,-0.55) {\(r\)};
+        \node[lab, text=teal!70!black] at (0.55,0.55) {\(s\)};
+    \end{scope}
+
+    \node[font=\large] at (-1.55,0) {\(\xrightarrow{\ \operatorname{eval}\ }\)};
+
+    \begin{scope}[xshift=2.4cm]
+        \draw[strand] (-1.9,-1.25) -- (-1.9,1.25);
+        \draw[strand] (-0.65,-1.25) -- (-0.65,1.25);
+        \draw[strand] (0.65,-1.25) -- (0.65,1.25);
+        \draw[strand] (1.9,-1.25) -- (1.9,1.25);
+
+        \node[box, minimum width=0.78cm, minimum height=0.42cm] (eta) at (-1.28,-0.48) {\(\eta\)};
+        \node[box, minimum width=0.78cm, minimum height=0.42cm] (eps) at (-0.02,0.02) {\(\varepsilon\)};
+        \node[box, minimum width=0.78cm, minimum height=0.42cm] (xi) at (1.28,0.48) {\(\xi\)};
+
+        \draw[strand] (eta.east) -- (eps.west);
+        \draw[strand] (eps.east) -- (xi.west);
+
+        \node[lab, below] at (-1.9,-1.25) {\(a\)};
+        \node[lab, below] at (-0.65,-1.25) {\(b\)};
+        \node[lab, below] at (0.65,-1.25) {\(c\)};
+        \node[lab, below] at (1.9,-1.25) {\(d\)};
+        \node[lab, above] at (-1.9,1.25) {\(e\)};
+        \node[lab, above] at (-0.65,1.25) {\(f\)};
+        \node[lab, above] at (0.65,1.25) {\(g\)};
+        \node[lab, above] at (1.9,1.25) {\(h\)};
+    \end{scope}
+\end{tikzpicture}
+\]
+The result is a morphism in
+\[
+    \Hom_{\Cc}\left(a\otimes b\otimes c\otimes d,\,
+    e\otimes f\otimes g\otimes h\right).
+\]
+
+\paragraph{Plaquette Projections.}
+For a finite region \(\Lambda\), the plaquette projection imposes the local
+fusion constraints. A vector in
+\[
+    P_\Lambda\bigotimes_{v\in\Lambda}H_v
+\]
+can be represented by a string diagram with boundary labels. Equivalently, for
+boundary words
+\[
+    \mathbf x=x_1\cdots x_m,\quad
+    \mathbf y=y_1\cdots y_m,\quad
+    \mathbf z=z_1\cdots z_m,\quad
+    \mathbf w=w_1\cdots w_m,
+\]
+one obtains summands of the form
+\[
+    \Hom_{\Cc}\left(
+        x_1\otimes\cdots\otimes x_m\otimes
+        y_1\otimes\cdots\otimes y_m,\,
+        z_1\otimes\cdots\otimes z_m\otimes
+        w_1\otimes\cdots\otimes w_m
+    \right).
+\]
+The exact boundary word depends on the chosen collar convention, but the
+important point is that the plaquette projection removes the interior labels
+and leaves only the boundary string-net data.
+
+\begin{example}[\(\# I=3\)]
+    For a three-site interval, the map from the fusion chain into the local
+    Levin--Wen algebra is represented by inserting the boundary morphism into a
+    collar:
+    \[
+        \Gamma\colon F(I)\longrightarrow A(\Lambda_I),
+        \qquad
+        \phi,\psi\otimes t\longmapsto x\otimes y\otimes z.
+    \]
+    Diagrammatically,
+    \[
+    \begin{tikzpicture}[
+        scale=0.66,
+        line cap=round,
+        line join=round,
+        strand/.style={very thick},
+        box/.style={draw=black, very thick, rounded corners=2pt, fill=gray!8},
+        lab/.style={font=\scriptsize}
+    ]
+        \begin{scope}[xshift=-4.6cm]
+            \draw[strand] (-1.5,-1.1) -- (-1.5,1.1);
+            \draw[strand] (0,-1.1) -- (0,1.1);
+            \draw[strand] (1.5,-1.1) -- (1.5,1.1);
+            \node[box, minimum width=0.72cm, minimum height=0.42cm] at (-0.75,0.35) {\(\phi\)};
+            \node[box, minimum width=0.72cm, minimum height=0.42cm] at (0.75,-0.35) {\(\psi\)};
+            \draw[strand] (-1.5,0.35) -- (-0.75,0.35) -- (0,0.35);
+            \draw[strand] (0,-0.35) -- (0.75,-0.35) -- (1.5,-0.35);
+            \node[lab, below] at (-1.5,-1.1) {\(a\)};
+            \node[lab, below] at (0,-1.1) {\(b\)};
+            \node[lab, below] at (1.5,-1.1) {\(c\)};
+            \node[lab, above] at (-1.5,1.1) {\(e\)};
+            \node[lab, above] at (0,1.1) {\(f\)};
+            \node[lab, above] at (1.5,1.1) {\(g\)};
+        \end{scope}
+
+        \node[font=\large] at (-1.25,0) {\(\xrightarrow{\ \Gamma\ }\)};
+
+        \begin{scope}[xshift=2.4cm]
+            \draw[strand] (-1.8,-1.2) -- (-1.8,1.2);
+            \draw[strand] (0,-1.2) -- (0,1.2);
+            \draw[strand] (1.8,-1.2) -- (1.8,1.2);
+            \node[box, minimum width=0.72cm, minimum height=0.42cm] at (-1.0,-0.62) {\(x\)};
+            \node[box, minimum width=0.72cm, minimum height=0.42cm] at (0.0,0.05) {\(y\)};
+            \node[box, minimum width=0.72cm, minimum height=0.42cm] at (1.0,0.62) {\(z\)};
+            \draw[strand] (-1.8,-0.62) -- (-1.0,-0.62) -- (0,0.05)
+                -- (1.0,0.62) -- (1.8,0.62);
+            \node[lab, below] at (-1.8,-1.2) {\(a\)};
+            \node[lab, below] at (0,-1.2) {\(b\)};
+            \node[lab, below] at (1.8,-1.2) {\(c\)};
+            \node[lab, above] at (-1.8,1.2) {\(e\)};
+            \node[lab, above] at (0,1.2) {\(f\)};
+            \node[lab, above] at (1.8,1.2) {\(g\)};
+        \end{scope}
+    \end{tikzpicture}
+    \]
+    Applying \(P_\Lambda\) and then evaluating gives the same boundary
+    morphism, with Kronecker deltas forcing the intermediate labels to match.
+\end{example}
+
+\begin{claim}
+    If \(\Lambda_I\Subset_s\Delta_I\), then
+    \[
+        P_{\Delta_I}A_{\Lambda_I}P_{\Delta_I}
+        =
+        P_{\Delta_I}F(I)P_{\Delta_I}
+        \cong
+        P_{\Lambda_I}A_{\Lambda_I}P_{\Lambda_I}.
+    \]
+\end{claim}
+
+\begin{proof}[Idea of proof]
+    Let \(m=\# I\). The boundary Hilbert space appearing after applying the
+    plaquette projection is
+    \[
+        F(I)
+        \cong
+        \bigoplus_{\substack{x_1,\ldots,x_m\in\Irr(\Cc)\\
+                             z_1,\ldots,z_m\in\Irr(\Cc)}}
+        \Hom_{\Cc}\left(
+            x_1\otimes\cdots\otimes x_m,\,
+            z_1\otimes\cdots\otimes z_m
+        \right).
+    \]
+    It is enough to show that
+    \[
+        P_{\Delta_I}\bigotimes_{v\in\Delta_I}H_v
+        \cong
+        \Hom_{\Cc}\left(
+            X_{\mathrm{tot}}^{\otimes(\partial\Delta_I\setminus I)},\,
+            X_{\mathrm{tot}}^{\otimes I}
+        \right),
+    \]
+    in a way compatible with the \(F(I)\)-action.
+
+    If \(x\in A_{\Lambda_I}\), then the compressed operator
+    \(P_{\Delta_I}xP_{\Delta_I}\) commutes with
+    \[
+        \operatorname{End}_{\Cc}
+        \left(X_{\mathrm{tot}}^{\otimes(\partial\Delta_I\setminus I)}\right).
+    \]
+    Therefore
+    \[
+        P_{\Delta_I}xP_{\Delta_I}\in F(I)P_{\Delta_I}.
+    \]
+    Conversely, elements of \(F(I)\) are realized by operators supported in
+    \(\Lambda_I\), so
+    \[
+        P_{\Delta_I}A_{\Lambda_I}P_{\Delta_I}
+        \subseteq F(I)P_{\Delta_I}
+        \subseteq P_{\Delta_I}A_{\Lambda_I}P_{\Delta_I}.
+    \]
+\end{proof}

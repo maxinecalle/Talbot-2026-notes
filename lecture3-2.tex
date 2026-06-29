@@ -1,0 +1,213 @@
+\section{The braiding on DHR bimodules (Ariel Rosenfield)}
+
+The main reference for this talk is \cite{Jon24}.
+
+\subsection*{ From Whence Came We?}
+
+\begin{itemize}
+    \item \textbf{Topological Order:} ``What patterns of long-range entanglement does a given quantum system exhibit?''
+    \item \textbf{Holography:} Given a locally topologically ordered system, what is its boundary algebra? Given a boundary algebra, can we reconstruct the whole TQFT? (Mathematically, described by a TQFT attached to a $C^*$-algebra on the boundary).
+    \item \textbf{Until Now:} Basics of AQFT, UFCs, UMTCs (Toric code example). Full definitions on local topological order, boundary algebras (Levin-Wen, Walker-Wang examples).
+    \item \textbf{Now:} DHR Bimodules. Given a boundary algebra, construct a braided tensor category $\text{DHR}(A)$ of DHR bimodules which encodes the corresponding bulk TQFT of the system.
+    \item $\hookrightarrow$ \textit{Last talk:} Constructed $\text{DHR}(A)$ as a tensor category.
+    \item $\hookrightarrow$ \textit{This talk:} Show that it's braided. Say something about QCA.
+\end{itemize}
+
+\subsection{ Some New Assumptions}
+
+We restrict to considering lattices in $\mathbb{R}^n$. Else, unique braiding on $\text{DHR}(A)$ is not guaranteed.
+
+\begin{definition}
+An $n$-dimensional discrete lattice $L \subseteq \mathbb{R}^n$ is a uniformly discrete net with a uniform lower bound on $d(x,y)$ and $d(x,L) < C$ for all $x \in \mathbb{R}^n$ (lattice constant).
+\end{definition}
+
+\noindent\textbf{Reminder: Weak Algebraic Haag Duality.} A net $A \in \text{DiscNet}(L)$ satisfies Weak Algebraic Haag Duality (W.A.H.D.) with constants $R, D \ge 0$ if for all $F = B_r(x)$ with $r \ge R, x \in L$, we have
+\[Z_A(A_{F^c}) \subseteq A_G \]
+where $G = B_{r+D}(x)$.
+
+\noindent\textbf{Idea:} W.A.H.D. implies operators in a finite region ``relative commutant'' ($[x,y]=0 \;\forall y \in \text{comp}$) are localized in $G$, since they commute with operators on the complement of it.
+
+\vspace{0.5cm}
+\noindent\textbf{Assumptions:}
+\begin{itemize}
+    \item $L$ is a lattice with constant $C$.
+    \item $A \in \text{DiscNet}(L)$ satisfying W.A.H.D. with constants $R, D$; $T_0 := 2C + 2D + 2R$.
+    \item $X, Y \in \text{DHR}(A)$.
+\end{itemize}
+
+\subsection{Strategy to Construct a Braiding}
+
+\textbf{Reminder:} The objects of $\text{DHR}(A)$ are localizable right-finite Hilbert $A$-modules with a left $A$-action compatible with the $*$-structure on $A$! (i.e., localizable right-finite correspondences).
+
+Ultimately, we want to write down a braiding to find a natural family of unitary bimodule intertwiners
+\[ u_{XY} : X \boxtimes_A Y \longrightarrow Y \boxtimes_A X \]
+on $\text{DHR}(A)$ which satisfy the hexagon identities and which are compatible with localizability \& right-finiteness.
+
+\textbf{Idea:} $u_{XY}$ lives in $\text{DHR}(A)$ and plays nice with the associator there.
+
+\subsection*{General Strategy}
+\begin{enumerate}
+    \item[(i)] Given $F, G \in B(L)$ (bounded subsets of $L$) and bases for $X, Y$, write down a unitary map of right Hilbert modules:
+    \[ u_{XY}^{FG} : X \boxtimes_A Y \longrightarrow Y \boxtimes_A X \]
+    \item[(ii)] Show that the definition of this map is independent of the choice of basis.
+    \item[(iii)] The map in (i) also depends on a choice of $F, G \in B(L)$. Show that its definition is independent of that choice.
+    \item[(iv)] Show that the map in (i) is a morphism of bimodules.
+    \item[(v)] Together, (i)-(iii) let us define a morphism
+    \[ {u}_{XY} : X \boxtimes_A Y \longrightarrow Y \boxtimes_A X \]
+    of localizable right-finite correspondences (DHR Bimodules) over $A$.
+    \item[(vi)] Show that $\{u_{XY}\}$ is a natural family satisfying the hexagon identities.
+    \item[(vii)] \textbf{Bonus:} It's a symmetric braiding!
+\end{enumerate}
+
+\subsection{ Let's See the Proof}
+
+\textbf{Reminder:} A right-finite correspondence $X$ is localizable if there exists $R_X \ge 0$ such that $X$ is $F$-localizable $\forall F \in B(L)$ of radius at least $R_X$ (localization radius of $X$).
+
+
+\begin{lemma}[Step (i)]
+Given $X, Y \in L$ with $d(x,y) > T_0 + R_X + R_Y$, $F = B_{R_X}(x)$ and $G = B_{R_Y}(y)$, and $F$-$G$-localizing bases $\{b_i\}, \{c_j\}$ for $X$ and $Y$, the map
+\[ u_{XY}^{FG} : \sum b_i \boxtimes_A c_j a_{ij} \longrightarrow \sum c_j \boxtimes_A b_i a_{ij} \]
+is a unitary operator of right Hilbert modules independent of choice of bases.
+\end{lemma}
+
+\begin{proof}
+\textbf{(i) Does $u_{XY}^{FG}$ preserve the inner product on $X \boxtimes_A Y$?} (Right Hilbert module structure)
+
+Clearly a right $A$-module hom. Yes:
+\[ \braket{x_1 \boxtimes y_1 | x_2 \boxtimes y_2} := \braket{y_1 | \braket{x_1 | x_2}_X y_2}_Y \]
+
+Properties of basis:
+\begin{itemize}
+    \item $\sum b_i \braket{b_i | x} = x$
+    \item Localizable in $F$: $\forall a \in A_{F^c}, \forall i$, $a b_i = b_i a$
+    \item $\{b_i\} \subset A_G$, $G = B_{r=R+D}(x)$
+    \item $\forall a \in A_{F = B_{r\ge R}(x)} \implies \braket{b_i | a b_j} \in A_G$
+\end{itemize}
+
+Calculate:
+\begin{align*}
+\langle u_{XY}^{FG}&\left(\sum b_i \boxtimes c_j a_{ij}\right) | u_{XY}^{FG}\left(\sum b_i \boxtimes c_j a_{ij}\right) \rangle \\
+&= \left\langle \sum c_j \boxtimes_A b_i a_{ij} \bigg| \sum c_j \boxtimes_A b_i a_{ij} \right\rangle \\
+&= \sum a_{ij}^* \braket{ b_i | \braket{c_j | c_k}_Y b_l }_X a_{lk} \\
+&= \sum a_{ij}^* \braket{b_i | b_l}_X \braket{c_j | c_k}_Y a_{lk} \\
+&= \sum \braket{c_j a_{ij} | \braket{b_i | b_l}_X c_k a_{lk}}_Y \\
+&= \left\langle \sum b_i \boxtimes c_j a_{ij} \bigg| \sum b_i \boxtimes c_j a_{ij} \right\rangle
+\end{align*}
+
+\textbf{(ii) Is $u_{XY}^{FG}$ Unitary?}
+Yes: note that we can find $(u_{XY}^{FG})^*(c_l \boxtimes b_k)$ such that:
+\begin{align*}
+\braket{u_{XY}^{FG}(b_i \boxtimes c_j) | c_l \boxtimes b_k}_{Y \boxtimes X} &= \braket{b_i \boxtimes c_j | (u_{XY}^{FG})^*(c_l \boxtimes b_k)}_{X \boxtimes Y} \\
+\braket{c_j \boxtimes b_i | c_l \boxtimes b_k}_{Y \boxtimes X} &= \braket{c_j | \braket{b_i | b_k}_X c_l}_Y
+\end{align*}
+Also note:
+\[ \braket{b_i \boxtimes c_j | b_k \boxtimes c_l}_{X \boxtimes Y} = \braket{c_j | \braket{b_i | b_k}_X c_l}_Y \]
+Thus, the map is unitary.
+
+
+
+
+Calculate:
+\begin{align*}
+&= \braket{c_j | c_l}_Y \braket{b_i | b_k}_X  \\
+&= \braket{b_i | \braket{c_j | c_l}_Y b_k}_X \\
+&=: \braket{c_j \boxtimes b_i | c_l \boxtimes b_k}_{Y \boxtimes X}
+\end{align*}
+So,
+\[ (u_{XY}^{FG})^*(c_l \boxtimes b_k) = b_k \boxtimes c_l = (u_{XY}^{FG})^{-1}(c_l \boxtimes b_k). \]
+
+\subsection*{Step (ii) Basis Independence}
+
+\begin{align*}
+u_{XY}^{FG}(b_i' \boxtimes c_j') &= u_{XY}^{FG} \left( \sum_{l,k} b_l \braket{b_l | b_i'} \boxtimes c_k \braket{c_k | c_j'} \right) \quad \text{(Def / Proj. Basis)} \\
+&= u_{XY}^{FG} \left( \sum_{l,k} b_l \boxtimes c_k \braket{b_l | b_i'} \braket{c_k | c_j'} \right) \quad \text{(Prop's of } \boxtimes) \\
+&= \sum_{l,k} c_k \boxtimes b_l \braket{b_l | b_i'} \braket{c_k | c_j'} \quad \text{(Def } u_{XY}^{FG}) \\
+&= c_j' \boxtimes b_i' \quad \text{(Proj. Basis)}
+\end{align*}
+(And $= \braket{c_k \boxtimes b_l | c_j' \boxtimes b_i'}_{Y \boxtimes X}$)
+\end{proof}
+\vspace{0.5cm}
+\noindent\textbf{Why did we need $d(x,y) > T_0 + R_X + R_Y$?}
+To make W.A.H.D. kick in: roughly to make sure all the operators we want to commute, commute.
+
+\subsection*{Steps (iii), (iv):}
+
+
+\begin{lemma}
+For $m(x_1, y_1), (x_2, y_2) \in L^2$ with $d(x_i, y_i) > R_X + R_Y + T_0$, $x_i < y_i$ (also $m=1$), $F = B_{R_X}(x_1)$, $G = B_{R_Y}(y_1)$, $F' = B_{R_X}(x_2)$, $G' = B_{R_Y}(y_2)$, then $u_{XY}^{FG} = u_{XY}^{F'G'}$.
+\end{lemma}
+
+\begin{proof}
+First, prove the claim when $F \cup F' \subseteq H$ and $G \cup G' \subseteq K$, for $H,K$ balls of radii $\ge R_X, R_Y$, and s.t. when their radii are increased by $D$ the resulting balls are still disjoint.
+
+Then, argue that for any pair as in the statement, we can find a sequence of pairwise points $(x_i, y_i)$ starting at $(x_1, y_1)$ \& ending at $(x_2, y_2)$ where the balls $H, K$ satisfy *.
+
+ So, it makes sense to define
+\[ u_{XY} := u_{XY}^{FG} \]
+where $F = B_{R_X}(x)$, $G = B_{R_Y}(y)$, where $d(x,y) > R_X + R_Y + T_0$. (ii) shows this is independent of the choice of $(x,y)$.
+\end{proof}
+
+In other words, it always makes sense to define $u_{XY}$ to be the map which swaps the order of the entries of $a \boxtimes b$.
+
+\
+\begin{lemma}
+$u_{XY}$ is a bimodule intertwiner.
+\end{lemma}
+
+\begin{proof}
+We want to show that $u_{XY}(at) = a u_{XY}(t)$, $t \in X \boxtimes_A Y$.
+Work with $t$ algebraic -- ally, need to choose $(x,y) \in L^2$ sufficiently far apart.
+For $F = B_{R_X}(x)$, $G = B_{R_Y}(y)$, and $F$- and $G$-localizing bases for $X, Y$: $\{b_i\}, \{c_j\}$.
+We know that  $\braket{b_j | a b_i} \in A_F$, so these each commute with $A_G$.
+\end{proof}
+
+For a complete proof see \cite{Jon24}.
+
+\subsection*{Finally, Step (v):}
+
+
+\begin{theorem}
+$\{u_{XY}\}$ is a unitary braiding on $\text{DHR}(A)$.
+\end{theorem}
+
+\begin{proof}
+\textbf{(Naturality)} Given $f: X \rightarrow X'$, $g: Y \rightarrow Y'$, show
+\[ u_{X'Y'}(f \boxtimes g) = (g \boxtimes f)u_{XY} \]
+Take $d(x,y) > R_X + R_Y + R_{X'} + R_{Y'} + T_0$,
+$B_{R_X + R_{X'} + D}(x) = H$,
+$B_{R_Y + R_{Y'} + D}(y) = K$,
+$H \cap K = \emptyset$, so $[A_H, A_K] = 0$.
+
+If $\{b_i\}, \{b_i'\}$ are $B_{R_X}(x)$, $B_{R_{X'}}(x)$-loc. bases,
+$\{c_j\}, \{c_j'\}$ are $B_{R_Y}(y)$, $B_{R_{Y'}}(y)$-loc. bases.
+
+Again, $\braket{b_i' | f(b_i)} \in A_H$, and $\braket{c_k' | g(c_j)} \in A_K$.
+
+STS on Proj. Basis elements:
+\begin{align*}
+u_{X'Y'} \circ (f \boxtimes g)(b_i \boxtimes c_j) &= \sum_{l,k} u_{X'Y'} \left( b_l' \braket{b_l' | f(b_i)} \boxtimes c_k' \braket{c_k' | g(c_j)} \right) \quad \text{(Def. / Interchange Law)} \\
+&= \sum_{l,k} u_{X'Y'}(b_l' \boxtimes c_k') \braket{b_l' | f(b_i)} \braket{c_k' | g(c_j)} \quad (u_{XY} \; A-\text{hom}) \\
+&= \sum_{l,k} c_k' \braket{c_k' | g(c_j)} \boxtimes b_l' \braket{b_l' | f(b_i)} \quad ([A_H, A_K] = 0) \\
+&= g(c_j) \boxtimes f(b_i) \quad \text{(Proj. Basis)} \\
+&= (g \boxtimes f) \circ u_{XY}(b_i \boxtimes c_j) \quad \text{(Def.)}
+\end{align*}
+
+\textbf{(Hexagon Identity)} Take $X,Y,Z \in \text{DHR}(A)$.
+Take $x,y,z \in L$ with pairwise distance $> R_X + R_Y + R_Z + T_0$, such that there is a ball $K$ around $z$ and $y$ with
+$B_{R_Y}(y) \cup B_{R_Z}(z) \subseteq K$ and $K \cap B_{R_X}(x) = \emptyset$.
+
+Suppose $\{b_i\}, \{c_j\}, \{d_k\}$ localize $X, Y, Z$ in $B_{R_X}(x)$, $B_{R_Y}(y)$, $B_{R_Z}(z)$.
+Then $\{c_j \boxtimes d_k\}$ localizes $Y \boxtimes Z$ in $K$ (since $\text{Rad}(K) \ge \text{Max}\{R_Y, R_Z\}$).
+
+If $F := B_{R_X}(x)$,
+\begin{align*}
+(1_Y \boxtimes u_{XZ}) \circ (u_{XY} \boxtimes 1_Z) (b_i \boxtimes c_j \boxtimes d_k) &= c_j \boxtimes d_k \boxtimes b_i \\
+&= u_{X, Y \boxtimes Z}^{F,K} (b_i \boxtimes c_j \boxtimes d_k) \\
+&= u_{X, Y \boxtimes Z} (b_i \boxtimes c_j \boxtimes d_k)
+\end{align*}
+(The associator is just the identity, so it is suppressed.)
+\end{proof}
+
+\begin{corollary}
+$u_{XY} = u_{YX}^{-1}$ (Symmetric).
+\end{corollary}
